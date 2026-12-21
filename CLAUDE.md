@@ -4,12 +4,16 @@
 
 Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` (tests and their helpers). These rules are short on purpose; those files hold the detail.
 
-Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
+Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. Milestone 2 ("Catalogue data") is under way (`docs/specs/catalogue-data.md`): the schema, the pipeline and the first roses. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
 
 | Path | What it is |
 |---|---|
 | `src/App.svelte`, `src/screens/`, `src/components/` | the screens (one per tab), the tab bar and shared pieces |
 | `src/lib/` | plain TypeScript logic with its Vitest tests: tabs and links (`tabs.ts`), theme choice (`theme.ts`), texts (`i18n.ts`) |
+| `src/lib/catalogue/` | the catalogue schema (zod), the image licence rules, Commons parsing and the catalogue build, with tests |
+| `data/curated/` | hand-curated data: one YAML file per rose in `roses/`, plus classes, breeders, awards and colours |
+| `data/sources/` | Wikidata and Commons snapshots written by `npm run fetch:data` (by hand, with network); committed |
+| `tools/data/` | `fetch-data.ts` and `build-data.ts`: `npm run build:data` writes `public/data/catalogue.json` (not committed) and `DATA-LICENSES.md`, offline, and fails on bad data |
 | `src/bg.json` | every visible text, in Bulgarian, read through `t('key')` |
 | `src/app.css` | design tokens for both themes (CSS custom properties) and page basics |
 | `public/favicon.svg`, `public/icons/` | the icon drawing and its PNG sizes, rendered by `node tools/icons.mjs` |
@@ -17,7 +21,7 @@ Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with 
 | `tests/features/`, `tests/steps/` | behaviour scenarios in Bulgarian and their steps (`tests/README.md`) |
 | `.github/workflows/` | CI (`tools/check.sh` on every PR) and deploy to GitHub Pages on merge to `main` |
 | `tools/check.sh`, `tools/checks/` | the one way to verify a change |
-| Planned (milestones 2 and 4): `data/curated/*.yaml`, pipeline scripts, `DATA-LICENSES.md`, the catalogue and user stores | see `docs/plan.md` |
+| Planned (milestones 3 and 4): the catalogue and user stores | see `docs/plan.md` |
 
 ## Git and pull requests
 - **Every task starts on a new, descriptively named branch from the latest `origin/main`** (`git fetch origin main && git switch -c <name> origin/main`), even when the session names a fixed branch such as `ccr-…`: that branch may hold old, already-merged commits. Skill: `/new-task`.

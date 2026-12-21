@@ -1,0 +1,86 @@
+# Rose classes (the codes follow the American Rose Society's classification).
+# group decides where a rose sits in the catalogue: species, old-garden or modern.
+- id: species
+  code: Sp
+  group: species
+  name: { bg: Дива (видова) роза, en: Species }
+- id: gallica
+  code: Gal
+  group: old-garden
+  name: { bg: Галика, en: Gallica }
+- id: damask
+  code: D
+  group: old-garden
+  name: { bg: Дамаска роза, en: Damask }
+- id: alba
+  code: A
+  group: old-garden
+  name: { bg: Алба, en: Alba }
+- id: centifolia
+  code: C
+  group: old-garden
+  name: { bg: Центифолия, en: Centifolia }
+- id: moss
+  code: M
+  group: old-garden
+  name: { bg: Мъхеста роза, en: Moss }
+- id: china
+  code: Ch
+  group: old-garden
+  name: { bg: Китайска роза, en: China }
+- id: tea
+  code: T
+  group: old-garden
+  name: { bg: Чайна роза, en: Tea }
+- id: bourbon
+  code: B
+  group: old-garden
+  name: { bg: Бурбонска роза, en: Bourbon }
+- id: noisette
+  code: N
+  group: old-garden
+  name: { bg: Нуазетова роза, en: Noisette }
+- id: hybrid-perpetual
+  code: HP
+  group: old-garden
+  name: { bg: Хибридна ремонтантна, en: Hybrid Perpetual }
+- id: hybrid-tea
+  code: HT
+  group: modern
+  name: { bg: Чайно-хибридна, en: Hybrid Tea }
+- id: floribunda
+  code: F
+  group: modern
+  name: { bg: Флорибунда, en: Floribunda }
+- id: grandiflora
+  code: Gr
+  group: modern
+  name: { bg: Грандифлора, en: Grandiflora }
+- id: shrub
+  code: S
+  group: modern
+  name: { bg: Храстовидна (шръб), en: Shrub }
+- id: english
+  code: S (Aus)
+  group: modern
+  name: { bg: Английска роза (Дейвид Остин), en: English Rose (David Austin) }
+- id: hybrid-rugosa
+  code: HRg
+  group: modern
+  name: { bg: Ругоза хибрид, en: Hybrid Rugosa }
+- id: climber
+  code: LCl
+  group: modern
+  name: { bg: Едроцветна катерлива, en: Large-flowered Climber }
+- id: rambler
+  code: HWich
+  group: modern
+  name: { bg: Рамблер (катерлива с гъвкави стъбла), en: Rambler }
+- id: miniature
+  code: Min
+  group: modern
+  name: { bg: Миниатюрна, en: Miniature }
+- id: groundcover
+  code: S (GC)
+  group: modern
+  name: { bg: Почвопокривна, en: Ground cover }

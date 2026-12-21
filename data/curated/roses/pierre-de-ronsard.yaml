@@ -1,0 +1,56 @@
+name: Pierre de Ronsard
+registrationName: MEIviolin
+synonyms: [Eden, Eden Rose 85, Eden Climber]
+bgNames: [Пиер дьо Ронсар, Пиер де Ронсар, Иден]
+class: climber
+breeder: meilland
+year: 1985
+country: FR
+colors: [cream, light-pink, pink]
+colorDescription:
+  bg: Кремавобели външни венчелистчета и розов, по-наситен център.
+  en: Creamy white outer petals with a deeper pink centre.
+bloomForm: very-double
+petalCount: [55, 60]
+bloomSizeCm: [10, 12]
+fragrance: 1
+heightCm: [100, 365]
+widthCm: [150, 180]
+habit: climber
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 4
+awards:
+  - { award: wfrs-hall-of-fame, year: 2006 }
+description:
+  bg: >-
+    Създадена от Мари-Луиз Мейан и пусната през 1985 г. за 400-годишнината от смъртта на френския поет Пиер дьо Ронсар,
+    чието име носи. Тежките, гъсто изпълнени цветове приличат на старинни
+    рози и висят на гроздове по цялото растение. Първият цъфтеж в края на май е най-обилен, следват по-слаби вълни
+    до есента. Една от най-обичаните катерливи рози в Европа, в Залата на славата на розите от 2006 г.
+  en: >-
+    Bred by Marie-Louise Meilland and introduced in 1985 for the 400th anniversary of the death of the poet it is named after. Heavy, densely filled blooms in an old-fashioned style hang in
+    clusters along the plant. The first flush in late May is the richest, with smaller flushes until autumn. One of
+    Europe's best-loved climbers, in the Rose Hall of Fame since 2006.
+careNotes:
+  bg: >-
+    Засажда се до ограда, пергола или стена с опора. Главните клони се извиват хоризонтално или ветрилообразно,
+    за да цъфти по цялата им дължина. Напролет страничните клонки се скъсяват до 2–3 пъпки, а главните клони се
+    режат само ако са стари или повредени. Продължителният дъжд може да попречи на тежките пъпки да се разтворят.
+  en: >-
+    Plant by a fence, pergola or wall with support. Train the main stems horizontally or in a fan so it flowers
+    along their length. In spring shorten side shoots to 2–3 buds; cut main stems only when old or damaged.
+    Long rain can stop the heavy buds from opening.
+textStatus: draft
+wikidata: Q489991
+images:
+  - "File:Rosa 'Eden 85' Rosengarten Köln 2017 02.jpg"
+  - "File:Rosa 'Eden 85' Rosengarten Köln 2017 06.jpg"
+  - "File:Rosa 'Eden 85' Rosengarten Köln 2017 08.jpg"
+  - "File:Rosa 'Eden Rose' J1.JPG"
+  - "File:Deux roses Pierre de Ronsard.jpg"
+  - "File:Rosa 'Eden 85' Rosengarten Köln 2017 12.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Eden%27
+addedAt: 2026-12-21

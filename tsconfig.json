@@ -9,8 +9,9 @@
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": ["vite/client", "vite-plugin-pwa/client", "node"]
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", "src/**/*.json", "tests/**/*.ts", "*.config.ts"]
+  "include": ["src/**/*.ts", "tools/**/*.ts", "src/**/*.svelte", "src/**/*.json", "tests/**/*.ts", "*.config.ts"]
 }

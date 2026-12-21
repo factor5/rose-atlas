@@ -21,8 +21,19 @@ tools/check.sh       # everything CI runs: commit checks, lint, types, unit and 
 tools/check.sh fast  # without the browser tests
 ```
 
+Catalogue data (see [docs/specs/catalogue-data.md](docs/specs/catalogue-data.md)):
+
+```sh
+npm run build:data                          # data/ → public/data/catalogue.json and DATA-LICENSES.md, offline
+npm run fetch:data                          # refresh data/sources/ from Wikidata and Commons (network; commit the result)
+npm run fetch:data -- find "Rosa 'Peace'"   # look up a rose's Wikidata id
+npm run fetch:data -- files "Rosa canina"   # list a Commons category's images and licences, to pick from
+```
+
+Behind an HTTPS proxy, run `fetch:data` with `NODE_USE_ENV_PROXY=1`.
+
 Tests are described in [tests/README.md](tests/README.md). App icons are rendered from `public/favicon.svg` with `node tools/icons.mjs`.
 
 ## Licences
 
-Code under MIT. Fonts (Cormorant Garamond, Inter, Great Vibes) under the SIL Open Font License, bundled through Fontsource. Catalogue text and images will carry their own licences, listed in the app and in `DATA-LICENSES.md`.
+Code under MIT. Fonts (Cormorant Garamond, Inter, Great Vibes) under the SIL Open Font License, bundled through Fontsource. Catalogue text under CC BY 4.0; each catalogue image keeps its own licence, listed in [DATA-LICENSES.md](DATA-LICENSES.md) (and, from milestone 3, in the app).

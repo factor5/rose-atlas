@@ -1,0 +1,52 @@
+{
+  "Q146066": {
+    "commonsCategory": "Rosa canina",
+    "labels": {
+      "bg": "шипка",
+      "en": "Rosa canina"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B0_%D1%88%D0%B8%D0%BF%D0%BA%D0%B0",
+      "en": "https://en.wikipedia.org/wiki/Rosa_canina"
+    }
+  },
+  "Q1532080": {
+    "commonsCategory": "Rosa 'Mme A. Meilland'",
+    "labels": {
+      "bg": "Мадам Мейланд",
+      "en": "Rosa 'Peace'"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%9C%D0%B0%D0%B4%D0%B0%D0%BC_%D0%9C%D0%B5%D0%B9%D0%BB%D0%B0%D0%BD%D0%B4",
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Peace%27"
+    }
+  },
+  "Q1541976": {
+    "commonsCategory": "Rosa 'Graham Thomas'",
+    "labels": {
+      "bg": "Rosa ‘Graham Thomas’",
+      "en": "Rosa 'Graham Thomas'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Graham_Thomas%27"
+    }
+  },
+  "Q25474876": {
+    "labels": {
+      "bg": "Казанлъшка роза"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%BB%D1%8A%D1%88%D0%BA%D0%B0_%D1%80%D0%BE%D0%B7%D0%B0"
+    }
+  },
+  "Q489991": {
+    "commonsCategory": "Rosa 'Pierre de Ronsard'",
+    "labels": {
+      "bg": "Rosa ‘Pierre de Ronsard’",
+      "en": "Rosa 'Eden'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Eden%27"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+name: Rosa canina
+synonyms: [Dog rose]
+bgNames: [Шипка, Обикновена шипка, Кучешка роза]
+class: species
+colors: [white, light-pink]
+colorDescription:
+  bg: Бледорозова до бяла.
+  en: Pale pink to white.
+bloomForm: single
+petalCount: [5, 5]
+bloomSizeCm: [4, 5]
+fragrance: 1
+heightCm: [150, 300]
+widthCm: [150, 300]
+habit: bush
+repeatFlowering: once
+hardinessZone: 3
+shadeTolerant: true
+diseaseResistance: 5
+description:
+  bg: >-
+    Дивата шипка, която расте по горски окрайнини, синори и храсталаци в цяла България. Цъфти през май и юни
+    с прости бледорозови цветове, а наесен дава червени плодове – шипки, богати на витамин C, от които се правят
+    чай, мармалад и сироп. Често служи за подложка, на която се присаждат културните рози.
+  en: >-
+    The wild dog rose of woodland edges, field margins and thickets across Bulgaria. Simple pale pink flowers in
+    May and June, then red hips rich in vitamin C, used for tea, jam and syrup. Often used as rootstock for
+    garden roses.
+careNotes:
+  bg: >-
+    Почти не иска грижи: расте на слънце и в полусянка, понася суша и бедни почви. Не се подрязва редовно;
+    през зимата само се прореждат старите клони, за да не се сгъсти. Шипките се берат след първите слани,
+    когато омекнат.
+  en: >-
+    Needs almost no care: sun or part shade, drought and poor soil. No regular pruning; thin old stems in winter.
+    Pick the hips after the first frosts, when they soften.
+textStatus: draft
+wikidata: Q146066
+images:
+  - "File:Rosa canina in Donetsk.jpg"
+  - "File:Šípková růže 01.JPG"
+  - "File:Šípková růže 04.JPG"
+  - "File:West Sussex dog rose.JPG"
+  - "File:Rosa canina 001.JPG"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_canina
+  - https://bg.wikipedia.org/wiki/%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B0_%D1%88%D0%B8%D0%BF%D0%BA%D0%B0
+addedAt: 2026-12-21
