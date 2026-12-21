@@ -1,0 +1,56 @@
+name: Rosa spinosissima
+synonyms: [Rosa pimpinellifolia, Burnet rose, Scotch rose]
+bgNames: [Роза спинозисима, Роза пимпинелифолия, Шотландска роза]
+class: species
+colors: [white, cream]
+colorDescription:
+  bg: Кремавобяла, рядко бледорозова.
+  en: Creamy white, rarely pale pink.
+bloomForm: single
+petalCount: [5, 5]
+bloomSizeCm: [2, 4]
+fragrance: 1
+fragranceNotes: { bg: Лек., en: Light. }
+heightCm: [30, 150]
+widthCm: [100, 200]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+description:
+  bg: >-
+    Ниска дива роза, разпространена в голяма част от Европа и Азия – от Исландия и Норвегия до Северна Африка, а
+    на Балканите – в северните им части. Расте по пясъчни дюни, варовикови скали и сухи храсталаци. Стъблата ѝ са
+    гъсто покрити с бодли и четинки, откъдето идва и името „spinosissima“ – „най-бодлива“. През май и юни цъфти с
+    дребни кремавобели цветове, а наесен дава почти черни, кълбести шипки. Особено обичана е в Шотландия, където е
+    растение символ след магарешкия бодил.
+  en: >-
+    A low wild rose found across much of Europe and Asia, from Iceland and Norway to North Africa, and in the
+    northern Balkans. It grows on sand dunes, limestone and in dry scrub. Its stems are densely covered in prickles
+    and bristles, hence the name spinosissima, "most prickly". It flowers in May and June with small creamy white
+    blooms, followed by nearly black, round hips. Especially loved in Scotland, where it is a symbol second only to
+    the thistle.
+careNotes:
+  bg: >-
+    Иска пълно слънце – на сянка расте слабо и почти не цъфти. Предпочита бедна, суха, добре дренирана почва и не
+    се тори; понася добре сухото лято на Русе и не се нуждае от зимна защита. Разраства се с дълги подземни
+    издънки, затова е подходяща за укрепване на склонове, но в малка градина трябва да се ограничава. Подрязва се
+    само при нужда, след цъфтежа, като се изрязват най-старите стъбла.
+  en: >-
+    Needs full sun; in shade it grows weakly and hardly flowers. It prefers poor, dry, well-drained soil and no
+    feeding; it copes well with Ruse's dry summers and needs no winter protection. It spreads by long underground
+    suckers, so it is good for holding slopes but needs containing in a small garden. Prune only when needed, after
+    flowering, removing the oldest stems.
+textStatus: draft
+wikidata: Q158359
+images:
+  - "File:Rosa spinosissima Róża gęstokolczasta 2019-05-19 01.jpg"
+  - "File:KAR 2020 NSG Saupurzel 05.13. 15.jpg"
+  - "File:Rosa spinosissima inflorescence (59).jpg"
+  - "File:Rosa spinosissima inflorescence (11).jpg"
+  - "File:Rosa spinosissima stem (02).jpg"
+  - "File:Burnet Rose (Rosa spinosissima) - Bærum, Norway 2021-09-22.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_pimpinellifolia
+  - https://de.wikipedia.org/wiki/Bibernell-Rose
+addedAt: 2026-12-21

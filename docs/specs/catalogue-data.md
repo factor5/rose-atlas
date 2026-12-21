@@ -33,7 +33,7 @@ Claude drafts each description and care note in Bulgarian from the English sourc
 
 ## The first 50 roses
 
-Claude proposes the mix, and the author reviews the list in the second PR: about 15 popular modern roses (hybrid teas, floribundas, climbers), 10 David Austin English roses, 8 ADR winners, 10 old garden roses including the Kazanlak rose (Rosa × damascena 'Trigintipetala'), and 7 species, among them Rosa canina (шипка). Only roses with good, openly licensed Commons photos are picked.
+Claude proposed the mix and the author reviews it in the second PR. As built: 15 modern roses (hybrid teas, floribundas, a grandiflora, shrubs, climbers and a rambler), 11 David Austin English roses, 6 ADR winners (Heidetraum, Aspirin-Rose, Yesterday, Elbflorenz, Schloss Ippenburg, Sirius; Fragrant Cloud, Bonica and Elina among the modern roses also hold the ADR), 11 old garden roses including the Kazanlak rose (Rosa × damascena 'Trigintipetala') and the white oil rose (Rosa × alba), and 7 species, among them Rosa canina (шипка). An award is recorded only when an open source states it (Wikipedia, Wikidata); an ADR that was later withdrawn, as for Iceberg, is told in the description, not listed. Photos are picked by eye from each rose's Commons category, up to 6 per rose.
 
 ## Pull requests
 

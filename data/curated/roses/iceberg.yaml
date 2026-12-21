@@ -1,0 +1,65 @@
+name: Iceberg
+registrationName: KORbin
+synonyms: [Schneewittchen, Fée des Neiges]
+bgNames: [Айсберг, Шневитхен, Фе де Неж]
+class: floribunda
+breeder: kordes
+year: 1958
+country: DE
+colors: [white]
+colorDescription:
+  bg: Чисто бяла; в хладно време по външните венчелистчета понякога се появява лек розов оттенък.
+  en: Pure white; in cool weather the outer petals sometimes show a faint pink flush.
+bloomForm: double
+petalCount: [25, 35]
+bloomSizeCm: [5, 8]
+fragrance: 1
+fragranceNotes: { bg: Лек и сладък., en: Light and sweet. }
+heightCm: [100, 150]
+widthCm: [80, 100]
+habit: bush
+repeatFlowering: continuous
+hardinessZone: 4
+shadeTolerant: true
+diseaseResistance: 3
+parentage: "'Robin Hood' × 'Virgo'"
+awards:
+  - { award: wfrs-hall-of-fame, year: 1983 }
+description:
+  bg: >-
+    Създадена от Раймер Кордес в Германия през 1958 г. и продавана там като Schneewittchen („Снежанка“), а по
+    света като Iceberg. Една от най-разпространените рози изобщо: малки бели цветове на гроздове върху дълги
+    стъбла, почти без прекъсване от май до есента. Светлозелените листа са дребни и лъскави. През 1983 г. е обявена
+    за световна любима роза; получава и знака ADR през 1960 г., но той ѝ е отнет през 2004 г., защото по-новите бели
+    сортове се оказват по-устойчиви на болести. Родител е на много английски рози на Дейвид Остин.
+  en: >-
+    Bred by Reimer Kordes in Germany in 1958, sold there as 'Schneewittchen' ("Snow White") and elsewhere as
+    'Iceberg'. One of the most widely grown roses: small white blooms in clusters on long stems, almost without a
+    break from May to autumn, with small glossy light green leaves. Named World's Favourite Rose in 1983; it was
+    given the ADR mark in 1960 but lost it in 2004, as newer white varieties proved healthier. A parent of many of
+    David Austin's English roses.
+careNotes:
+  bg: >-
+    Най-добре цъфти на пълно слънце, но понася и полусянка. Подрязва се напролет, когато цъфти форзицията: махат се
+    слабите и старите клони, а здравите се скъсяват с около една трета. Махайте прецъфтелите гроздове, за да
+    продължи цъфтежът през лятото. В горещините на Русе поливайте обилно в основата веднъж-два пъти седмично; на
+    задушно място без проветрение може да получи черни петна и брашнеста мана. Зимува добре, достатъчно е леко
+    загърляне в края на ноември.
+  en: >-
+    Flowers best in full sun but tolerates part shade. Prune in spring when the forsythia flowers: remove weak and
+    old stems and shorten strong ones by about a third. Deadhead spent clusters to keep it flowering through
+    summer. In the Ruse heat water deeply at the base once or twice a week; in a stuffy spot without air flow it
+    can get black spot and mildew. Hardy; a light mound of soil in late November is enough.
+textStatus: draft
+wikidata: Q488716
+images:
+  - "File:Rosa 'Schneewittchen' Róża 2019-05-26 06.jpg"
+  - "File:Rose, Iceberg (Schneewittchen)3.jpg"
+  - "File:Rosa floribunda 'Fée des Neiges' in Jardin des 5 sens (2).jpg"
+  - "File:Rosa 'Schneewittchen' Róża 2019-05-26 04.jpg"
+  - "File:Rosengarten-A-12-a-Schneewittchen.jpg"
+  - "File:Rose, Iceberg (Schneewittchen)7.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27KORbin%27
+  - https://de.wikipedia.org/wiki/Schneewittchen_(Rose)
+addedAt: 2026-12-21

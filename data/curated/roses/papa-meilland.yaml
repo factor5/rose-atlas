@@ -1,0 +1,59 @@
+name: Papa Meilland
+registrationName: MEIcesar
+synonyms: [MEIsar]
+bgNames: [Папа Мейан, Папа Мейланд]
+class: hybrid-tea
+breeder: meilland
+year: 1963
+country: FR
+colors: [dark-red]
+colorDescription:
+  bg: Кадифено тъмночервена, почти черна в пъпка.
+  en: Velvety dark crimson, almost black in bud.
+bloomForm: double
+petalCount: [35, 35]
+bloomSizeCm: [11, 13]
+fragrance: 4
+fragranceNotes: { bg: "Много силен, сладък, с медена и свежа зелена нотка.", en: "Very strong and sweet, with honey and a fresh green note." }
+heightCm: [80, 120]
+widthCm: [60, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 7
+shadeTolerant: false
+diseaseResistance: 2
+parentage: "'Chrysler Imperial' × 'Charles Mallerin'"
+awards:
+  - { award: wfrs-hall-of-fame, year: 1988 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена от Ален Мейан във Франция и пусната през 1963 г., кръстена в чест на дядо му
+    Антоан Мейан. Родителите ѝ са две силно ароматни тъмночервени рози, а тя съчетава и цвета, и аромата им:
+    изящни, почти черни пъпки се разтварят в едри, кадифени тъмночервени цветове, поединично на здрави стъбла.
+    Ароматът ѝ е отличаван с награди многократно; през 1988 г. е обявена за световна любима роза. Подходяща е за рязане.
+  en: >-
+    A hybrid tea bred by Alain Meilland in France and released in 1963, named in honour of his grandfather Antoine
+    Meilland. Both parents are strongly scented dark red roses, and it shares their colour and scent: elegant,
+    almost black buds open to large, velvety dark red blooms, singly on strong stems. Its scent has won awards
+    several times; named World's Favourite Rose in 1988. Good for cutting.
+careNotes:
+  bg: >-
+    Нуждае се от пълно слънце, топло място и богата почва. Подрязва се напролет, когато цъфти форзицията, до 3–5
+    здрави пъпки на клон. Склонна е към брашнеста мана и черни петна: оставете ѝ място за проветрение, поливайте
+    в основата и пръскайте превантивно във влажни периоди. Чувствителна е на студ: в Русе я загърлете високо в края
+    на ноември и в студени зими покрийте с клонки или агротекстил.
+  en: >-
+    Needs full sun, a warm spot and rich soil. Prune in spring when the forsythia flowers, to 3–5 strong buds. Prone
+    to mildew and black spot: give it room for air, water at the base and spray preventively in wet spells. Tender
+    to cold: in Ruse mound up the base high in late November and in cold winters cover with conifer branches or fleece.
+textStatus: draft
+wikidata: Q2050490
+images:
+  - "File:Rose Papa Meilland on black background.jpg"
+  - "File:Rose, Papa Meilland - Flickr - nekonomania.jpg"
+  - "File:Rosa Papa Meilland bud.jpg"
+  - "File:Rosa Papa Meilland 2019-06-05 6421.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Papa_Meilland%27
+  - https://de.wikipedia.org/wiki/Papa_Meilland
+addedAt: 2026-12-21

@@ -1,0 +1,63 @@
+name: Abraham Darby
+registrationName: AUScot
+synonyms: [Candy Rain, Country Darby]
+bgNames: [Абрахам Дарби, Ейбрахам Дарби]
+class: english
+breeder: david-austin
+year: 1985
+country: GB
+colors: [apricot, pink, yellow]
+colorDescription:
+  bg: >-
+    Кайсиевророзова, променлива според климата: в топло време отвътре мека кайсиева, отвън бледожълта, в
+    хладно – наситено прасковенорозова със светли краища. Избледнява с прецъфтяването.
+  en: >-
+    Apricot-pink, changing with the climate: soft apricot inside and pale yellow outside in warm weather, rich
+    peachy pink with lighter edges in cool weather. Pales as it ages.
+bloomForm: very-double
+bloomSizeCm: [10, 11]
+fragrance: 3
+fragranceNotes: { bg: Силен плодов аромат., en: Strong fruity scent. }
+heightCm: [150, 300]
+widthCm: [90, 150]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: true
+diseaseResistance: 3
+parentage: "'Aloha' × 'Yellow Cushion'"
+description:
+  bg: >-
+    Английска роза на Дейвид Остин от 1985 г., кръстена на Абрахам Дарби – индустриалеца, построил първия железен
+    мост в света, недалеч от розовия разсадник на Остин. Необичайна е с това, че е получена от две модерни рози:
+    катерливата 'Aloha' и флорибундата 'Yellow Cushion'. Едрите чашковидни цветове с до 70 венчелистчета са
+    подредени в класическа четвъртита розетка и цъфтят на вълни до есента. Самата тя е родител на по-нови сортове
+    като 'Golden Celebration' и 'Pat Austin'.
+  en: >-
+    A David Austin English rose of 1985, named after Abraham Darby, the industrialist who built the world's first
+    iron bridge, near Austin's nursery. Unusually, both parents are modern roses: the climber 'Aloha' and the
+    floribunda 'Yellow Cushion'. Large cupped blooms of up to 70 petals in a classic quartered shape, in flushes
+    until autumn. Itself a parent of newer varieties such as 'Golden Celebration' and 'Pat Austin'.
+careNotes:
+  bg: >-
+    Расте на слънце или в лека полусянка; следобедната сянка в Русе пази цветовете да не избледняват бързо.
+    Тежките цветове навеждат глави, затова е добре дългите клони да се вържат за опора или храстът да се води
+    като ниска катерлива роза. Подрязва се напролет, когато цъфти форзицията. Може да се разболее от ръжда:
+    поливайте в основата, проветрявайте храста и махайте заразените листа. Студоустойчива е до около −20 °C,
+    но в сурова зима загърлянето с компост е полезно.
+  en: >-
+    Grows in sun or light part shade; afternoon shade in Ruse keeps the blooms from fading fast. The heavy blooms
+    nod, so tie long canes to a support or train it as a short climber. Prune in spring when the forsythia
+    flowers. It can get rust: water at the base, keep the bush airy and remove affected leaves. Hardy to about
+    −20 °C, but mounding compost at the base helps in a hard winter.
+textStatus: draft
+wikidata: Q329915
+images:
+  - "File:Rosa 'Abraham Darby' 2022 06.jpg"
+  - "File:Rosa Abraham Darby 2022-08-07 7922.jpg"
+  - "File:Rosa Abraham Darby 2019-06-14 2121.jpg"
+  - "File:Rosa 'Abraham Darby' 2022 03.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Abraham_Darby%27
+  - https://de.wikipedia.org/wiki/Abraham_Darby_(Rose)
+addedAt: 2026-12-21

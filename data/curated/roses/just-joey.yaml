@@ -1,0 +1,60 @@
+name: Just Joey
+registrationName: CANjujo
+synonyms: [Just Joeye]
+bgNames: [Джъст Джоуи, Джъст Джои]
+class: hybrid-tea
+breeder: cants
+year: 1972
+country: GB
+colors: [apricot, orange, cream]
+colorDescription:
+  bg: Кайсиева до медно-оранжева, с по-светли краища; с времето избледнява до кремаво. Най-наситена е в хладно време.
+  en: Apricot to coppery orange with paler edges, fading to cream with age; richest in cool weather.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [10, 12]
+fragrance: 3
+fragranceNotes: { bg: Силен и сладък., en: Strong and sweet. }
+heightCm: [100, 180]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 7
+shadeTolerant: false
+parentage: "'Fragrant Cloud' × 'Dr. A.J. Verhage'"
+awards:
+  - { award: rhs-agm, year: 1993 }
+  - { award: wfrs-hall-of-fame, year: 1994 }
+description:
+  bg: >-
+    Чайно-хибридна роза, пусната през 1972 г. от английския разсадник Cants of Colchester и наречена на Джоуи от
+    семейство Поузи, собственици на разсадника. Едрите цветове с леко вълнисти венчелистчета са в топли
+    кайсиеви и медни тонове и красиви във всеки етап – от изящната пъпка до напълно разтворения цвят. Ароматът е
+    силен и сладък. През 1994 г. е обявена за световна любима роза.
+  en: >-
+    A hybrid tea released in 1972 by the English nursery Cants of Colchester and named after Joey of the Pawsey
+    family, who ran the nursery. The large blooms with slightly wavy petals come in warm apricot and copper tones
+    and are lovely at every stage, from the elegant bud to the fully open flower. Strong, sweet scent. Named
+    World's Favourite Rose in 1994.
+careNotes:
+  bg: >-
+    Обича слънце, но в лятната жега цветовете бледнеят бързо, затова място със сянка след обяд е подходящо.
+    Подрязва се напролет, когато цъфти форзицията, до 3–5 здрави пъпки на клон. Поливайте обилно в основата през
+    сухите месеци и мулчирайте. По-чувствителна е на студ от повечето чайно-хибридни рози: в Русе я загърлете
+    високо с пръст или компост в края на ноември и в сурови зими покрийте с клонки или агротекстил.
+  en: >-
+    Likes sun, but in summer heat the blooms fade fast, so afternoon shade helps. Prune in spring when the forsythia
+    flowers, to 3–5 strong buds. Water deeply at the base in dry months and mulch. More tender than most hybrid teas:
+    in Ruse mound soil or compost high at the base in late November, and in hard winters add conifer branches or fleece.
+textStatus: draft
+wikidata: Q16626359
+images:
+  - "File:Portland, Oregon (August 7, 2022) - 025.jpg"
+  - "File:SB MissionParkRoseJustJoey 20150917.jpg"
+  - "File:Rosa 'Just Joey' 1.jpg"
+  - "File:Abbaye de Beaulieu - Roseraie 04.jpg"
+  - "File:Just Joey (10177811073).jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Just_Joey%27
+  - https://de.wikipedia.org/wiki/Just_Joey
+addedAt: 2026-12-21

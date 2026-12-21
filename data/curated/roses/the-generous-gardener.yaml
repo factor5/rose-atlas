@@ -1,0 +1,51 @@
+name: The Generous Gardener
+registrationName: AUSdrawn
+bgNames: [Дъ Дженеръс Гардънър, Щедрият градинар]
+class: english
+breeder: david-austin
+year: 2002
+country: GB
+colors: [light-pink]
+colorDescription:
+  bg: Нежна, бледа розова, по-светла към краищата на венчелистчетата.
+  en: Soft pale pink, lighter towards the petal edges.
+bloomForm: double
+fragrance: 3
+heightCm: [150, 300]
+widthCm: [120, 150]
+habit: climber
+repeatFlowering: repeat
+shadeTolerant: false
+description:
+  bg: >-
+    Английска роза на Дейвид Остин от 2002 г., която се отглежда най-често като катерлива. Бледорозовите
+    цветове са чашковидни, с ясно видим център, и имат силен аромат. Дългите, гъвкави клони лесно се водят по
+    стена, ограда или пергола, а като свободен храст растението става едро и разперено. Цъфти повторно през
+    сезона.
+  en: >-
+    A David Austin English rose of 2002, most often grown as a climber. Pale pink cupped blooms with a visible
+    centre and a strong scent. The long, flexible canes are easy to train on a wall, fence or pergola; as a
+    free-standing shrub it grows large and spreading. Repeats through the season.
+careNotes:
+  bg: >-
+    Засажда се на слънчево място до опора; главните клони се извиват хоризонтално или ветрилообразно, за да
+    цъфти по цялата им дължина. Напролет, когато цъфти форзицията, страничните клонки се скъсяват до 2–3 пъпки,
+    а старите или повредени клони се изрязват. През лятото се полива рядко, но обилно, в основата, особено ако
+    расте до топла стена. В края на есента загърлете основата с компост.
+  en: >-
+    Plant in a sunny spot by a support; train the main canes horizontally or in a fan so it flowers along their
+    length. In spring, when the forsythia flowers, shorten side shoots to 2–3 buds and remove old or damaged
+    canes. In summer water deeply but less often, at the base, especially by a warm wall. In late autumn mound
+    compost at the base.
+textStatus: draft
+wikidata: Q83671945
+images:
+  - "File:Rosa The Generous Gardener 2019-06-04 5914.jpg"
+  - "File:Rosarium Baden Rosa 'The Generous Gardener' Austin 2002 01.jpg"
+  - "File:Rosa 'The Generous Gardener' David Austin 02 (cropped).jpg"
+  - "File:Rosa 'The Generous Gardener' David Austin 01.jpg"
+  - "File:Rosa The Generous Gardener 2019-06-07 1235.jpg"
+  - "File:Rosa 'The Generous Gardener' David Austin 02.jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27The_Generous_Gardener%27
+addedAt: 2026-12-21

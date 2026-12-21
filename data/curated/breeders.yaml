@@ -14,3 +14,48 @@
   name: Rosen Tantau
   country: DE
   website: https://www.rosen-tantau.com/
+- id: poulsen
+  name: Poulsen Roser
+  country: DK
+- id: dickson
+  name: Dickson Roses
+  country: GB
+- id: harkness
+  name: Harkness Roses
+  country: GB
+- id: noack
+  name: Noack Rosen (Werner Noack)
+  country: DE
+- id: cants
+  name: Cants of Colchester
+  country: GB
+- id: lammerts
+  name: Walter E. Lammerts
+  country: US
+- id: swim
+  name: Herbert C. Swim
+  country: US
+- id: barbier
+  name: Barbier et Compagnie
+  country: FR
+- id: somerset-rose-nursery
+  name: Somerset Rose Nursery
+  country: US
+- id: hardy
+  name: Julien-Alexandre Hardy
+  country: FR
+- id: jacotot
+  name: Henri Jacotot
+  country: FR
+- id: parmentier
+  name: Louis-Joseph-Ghislain Parmentier
+  country: BE
+- id: beluze
+  name: Jean Béluze
+  country: FR
+- id: garcon
+  name: Garçon
+  country: FR
+- id: bizot
+  name: Bizot
+  country: FR

@@ -1,0 +1,58 @@
+name: Souvenir de la Malmaison
+synonyms: [Queen of Beauty and Fragrance, Guanabara]
+bgNames: [Сувенир дьо ла Малмезон, Сувенир де ла Малмезон, Спомен от Малмезон]
+class: bourbon
+breeder: beluze
+year: 1843
+country: FR
+colors: [light-pink, cream]
+colorDescription:
+  bg: Много бледо, кремаво розово, по-светло към краищата.
+  en: Very pale, creamy pink, lighter towards the edges.
+bloomForm: very-double
+fragrance: 3
+fragranceNotes: { bg: Доста силен аромат на чаена роза., en: Moderately strong tea-rose scent. }
+heightCm: [100, 200]
+widthCm: [90, 110]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: false
+awards:
+  - { award: wfrs-hall-of-fame, year: 1988 }
+parentage: "'Mme Desprez' × a tea rose (probably 'Devoniensis')"
+description:
+  bg: >-
+    Бурбонска роза, създадена през 1843 г. от Жан Белюз в Лион и кръстена в памет на розовата градина на
+    императрица Жозефина в двореца Малмезон край Париж. Наричат я „кралицата на бурбонските рози“. Едрите, плоски
+    цветове са много бледорозови, гъсто изпълнени и подредени на четвъртини, с аромат на чаена роза. Цъфти от юни
+    до есента. От 1988 г. е в Залата на славата на старинните рози; от нея произлиза и 'Gloire de Dijon'.
+  en: >-
+    A bourbon rose raised in 1843 by Jean Béluze in Lyon and named in memory of Empress Joséphine's rose garden at
+    Malmaison near Paris; called the queen of the bourbons. Large, flat, very pale pink, densely filled, quartered
+    blooms with a tea-rose scent, from June until autumn. In the Old Rose Hall of Fame since 1988; 'Gloire de Dijon'
+    descends from it.
+careNotes:
+  bg: >-
+    Засажда се на слънчево, проветриво място. Не обича силно подрязване: напролет, когато цъфти форзицията, се
+    махат само сухите и слабите клони и леко се скъсяват останалите. Плътните пъпки гният при продължителен дъжд,
+    но сухото лято в Русе ѝ понася, ако се полива редовно в основата. Във влажни години може да получи черни петна
+    и брашнеста мана. Студоустойчивостта ѝ е умерена, затова за зимата основата се загърля с пръст или компост.
+  en: >-
+    Plant in a sunny, airy spot. It dislikes hard pruning: in spring when the forsythia flowers remove only dead
+    and weak stems and lightly shorten the rest. The solid buds rot in long rain, but the dry Ruse summer suits it
+    if watered regularly at the base. In wet years it may get black spot and mildew. Only moderately hardy, so mound
+    up soil or compost at the base for winter.
+textStatus: draft
+wikidata: Q2304833
+images:
+  - "File:Rosa 'Souvenir de la Malmaison' 1.jpg"
+  - "File:Souvenir de la Malmaison (Béluze 1843) 01.jpg"
+  - "File:Souvenir de la Malmaison (Béluze 1843) 02.jpg"
+  - "File:Rosa 'Souvenir de la Malmaison' - Los Angeles County Arboretum and Botanic Garden - Arcadia, CA - DSC02745.jpg"
+  - "File:Rosa 'Souvenir de la Malmaison' (Beluze 1843).jpg"
+  - "File:Favourite flowers of garden and greenhouse (Pl. 77) (7789133906).jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Souvenir_de_la_Malmaison%27
+  - https://de.wikipedia.org/wiki/Souvenir_de_la_Malmaison_(Rose)
+addedAt: 2026-12-21

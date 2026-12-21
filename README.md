@@ -8,7 +8,9 @@ An installable phone web app, in Bulgarian, about roses: a catalogue of rose var
 
 ## What works now
 
-Milestone 1, the foundation: the app installs and works offline, follows the phone's light or dark theme (with a switch in Профил), and has its five tabs (Открий, Каталог, Градина, Съвети, Профил) with empty screens. The catalogue and the rest arrive in the next milestones.
+Milestone 1, the foundation: the app installs and works offline, follows the phone's light or dark theme (with a switch in Профил), and has its five tabs (Открий, Каталог, Градина, Съвети, Профил) with empty screens.
+
+Milestone 2, the catalogue data: 50 roses (modern, David Austin English roses, ADR winners, old garden roses and species, among them the Kazanlak rose and the white oil rose), with openly licensed photos from Wikimedia Commons and Bulgarian texts still to be proofread. The screens that show them arrive in milestone 3.
 
 ## Develop
 

@@ -1,0 +1,53 @@
+name: Mary Rose
+registrationName: AUSmary
+bgNames: [Мери Роуз]
+class: english
+breeder: david-austin
+year: 1983
+country: GB
+colors: [pink]
+colorDescription:
+  bg: Чисто розова.
+  en: Clear pink.
+bloomForm: double
+bloomSizeCm: [6, 8]
+fragrance: 2
+heightCm: [120, 150]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+diseaseResistance: 3
+parentage: "'Wife of Bath' × 'The Miller'"
+description:
+  bg: >-
+    Английска роза на Дейвид Остин от 1983 г., наречена на „Мери Роуз“ – флагманския кораб на крал Хенри VIII,
+    изваден от морето през 1982 г., след повече от четири века под водата. Розовите ароматни цветове са средно
+    големи и се повтарят добре през целия сезон. От нея са произлезли два спорта: бледорозовият 'Redouté' и
+    белият 'Winchester Cathedral', пуснати през 1992 г.
+  en: >-
+    A David Austin English rose of 1983, named after the Mary Rose, Henry VIII's flagship, raised from the sea in
+    1982 after more than four centuries. Medium-sized, fragrant pink blooms that repeat well through the season.
+    Two sports came from it: pale pink 'Redouté' and white 'Winchester Cathedral', both introduced in 1992.
+careNotes:
+  bg: >-
+    Обича слънце и рохкава, хранителна почва. Подрязва се напролет, когато цъфти форзицията, с около една трета,
+    а прецъфтелите цветове се махат за нови вълни. Листата са податливи на черни петна: поливайте в основата,
+    рано сутрин, и събирайте опадалите листа. Студоустойчива е; в Русе е достатъчно загърляне с компост в края на
+    есента.
+  en: >-
+    Likes sun and loose, rich soil. Prune by about a third in spring when the forsythia flowers and deadhead for
+    new flushes. The leaves are prone to black spot: water at the base early in the morning and clear fallen
+    leaves. Hardy; in Ruse a mound of compost in late autumn is enough.
+textStatus: draft
+wikidata: Q15919292
+images:
+  - "File:Rosa 'Mary Rose' 2017 03.jpg"
+  - "File:Rose, Mary Rose - Flickr - nekonomania.jpg"
+  - "File:Rosa 'Mary Rose' kz1.jpg"
+  - "File:Rose Mary Rose.jpg"
+  - "File:Rosa Mary Rose 2021-09-09 1744.jpg"
+  - "File:Rose, Mary Rose - Flickr - nekonomania (1).jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Mary_Rose_(Rose)
+addedAt: 2026-12-21

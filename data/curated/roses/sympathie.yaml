@@ -1,0 +1,52 @@
+name: Sympathie
+bgNames: [Симпатия, Симпати]
+class: climber
+breeder: kordes
+year: 1964
+country: DE
+colors: [red]
+colorDescription:
+  bg: Наситено, кадифено червено, което държи цвета си и на силно слънце.
+  en: Rich velvety red that keeps its colour even in strong sun.
+bloomForm: double
+fragrance: 2
+heightCm: [250, 400]
+widthCm: [150, 250]
+habit: climber
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 4
+description:
+  bg: >-
+    Катерлива роза на германската фирма „Кордес“ от 1964 г., и до днес една от най-разпространените червени
+    катерливи рози в Европа. Едрите, гъсто изпълнени цветове са с класическа форма и се появяват на малки гроздове.
+    Силен, изправен растеж и здрави тъмнозелени листа. След обилния първи цъфтеж в началото на лятото следват
+    по-слаби вълни до есента.
+  en: >-
+    A climber from the German firm Kordes, introduced in 1964 and still one of the most widely grown red climbers in
+    Europe. Large, full blooms of classic form come in small clusters. Strong, upright growth and healthy dark
+    green leaves. After a generous first flush in early summer, smaller flushes follow until autumn.
+careNotes:
+  bg: >-
+    Засажда се на слънце, до ограда, стена или пергола с опора. Клоните са доста твърди, затова се извиват и
+    връзват хоризонтално още докато са млади. Напролет, когато цъфти форзицията, страничните клонки се скъсяват
+    до 2–3 пъпки, а старите и сухите клони се махат. В горещото лято поливайте обилно в основата и мулчирайте.
+    Студоустойчива е; в Русе стига загърляне на основата в края на ноември.
+  en: >-
+    Plant in sun by a fence, wall or pergola with support. The canes are fairly stiff, so bend and tie them
+    horizontally while young. In spring, when the forsythia flowers, shorten side shoots to 2–3 buds and remove old
+    and dead canes. Water deeply at the base and mulch in summer heat. Hardy; in Ruse mounding up the base in late
+    November is enough.
+textStatus: draft
+wikidata: Q52634165
+images:
+  - "File:Rose, Sympathie, バラ, シンパティー, シンパシー, (23726463899).jpg"
+  - "File:Rosa Sympathie 2019-06-05 6477.jpg"
+  - "File:Kletterrose \"Sympathie\" (Kordes 1965) (38897921845).jpg"
+  - "File:Rosa Sympathie 2019-06-05 6476.jpg"
+  - "File:Rosa Sympathie 2019-06-05 6475.jpg"
+  - "File:Rose, Sympathie, バラ, シンパティー, シンパシー, (24068197156).jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Sympathie%27
+addedAt: 2026-12-21

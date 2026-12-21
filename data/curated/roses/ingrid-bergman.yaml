@@ -1,0 +1,63 @@
+name: Ingrid Bergman
+registrationName: POUlman
+synonyms: [Love You Mum]
+bgNames: [Ингрид Бергман]
+class: hybrid-tea
+breeder: poulsen
+year: 1984
+country: DK
+colors: [red, dark-red]
+colorDescription:
+  bg: Топло, кадифено тъмночервено, от касисово до кардиналскочервено.
+  en: Warm, velvety dark red, from currant to cardinal red.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [8, 10]
+fragrance: 2
+fragranceNotes: { bg: Лек до умерен., en: Light to moderate. }
+heightCm: [60, 100]
+widthCm: [60, 70]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 4
+shadeTolerant: false
+diseaseResistance: 4
+parentage: "'Precious Platinum' × unnamed seedling"
+awards:
+  - { award: rhs-agm, year: 1993 }
+  - { award: wfrs-hall-of-fame, year: 2000 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена от Пернил и Моенс Олесен и пусната през 1984 г. от датския разсадник Poulsen
+    Roser. Носи името на шведската актриса Ингрид Бергман. Тъмночервените кадифени цветове се разтварят от почти
+    черни пъпки, растат поединично или на малки групи на дълги стъбла и се задържат дълго както на храста, така и
+    във вазата. Компактен, изправен храст, необичайно студоустойчив за чайно-хибридна роза; през 2000 г. е обявена
+    за световна любима роза.
+  en: >-
+    A hybrid tea bred by Pernille and Mogens Olesen and released in 1984 by the Danish nursery Poulsen Roser, named
+    after the Swedish actress Ingrid Bergman. The velvety dark red blooms open from almost black buds, singly or in
+    small groups on long stems, and last long on the bush and in a vase. A compact, upright bush, unusually cold
+    hardy for a hybrid tea; named World's Favourite Rose in 2000.
+careNotes:
+  bg: >-
+    Засадете я на пълно слънце; понася добре и жега, и дъжд. Подрязва се напролет, когато цъфти форзицията, до 3–5
+    здрави пъпки на клон; махайте прецъфтелите цветове, за да цъфти отново. Обикновено е здрава, но в сухото лято
+    на Русе се нуждае от редовно поливане в основата. Издържа на студ, затова е достатъчно леко загърляне в края на
+    ноември. Подходяща е и за голям съд.
+  en: >-
+    Plant in full sun; it copes well with both heat and rain. Prune in spring when the forsythia flowers, to 3–5
+    strong buds, and deadhead to keep it flowering. Usually healthy, but in dry Ruse summers needs regular watering
+    at the base. Cold hardy, so a light mound of soil in late November is enough. Also suits a large container.
+textStatus: draft
+wikidata: Q488088
+images:
+  - "File:Rosa Ingrid Bergman 2019-05-29 4016.jpg"
+  - "File:Rosa Ingrid Bergman 2018-07-16 6646.jpg"
+  - "File:Rosa 'Ingrid Bergman' kz03.jpg"
+  - "File:Rosa Ingrid Bergman 2018-07-16 6615.jpg"
+  - "File:Rosa Ingrid Bergman Wien 2014.jpg"
+  - "File:Rosa Ingrid Bergman 2018-07-16 6612.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Ingrid_Bergman%27
+  - https://de.wikipedia.org/wiki/Ingrid_Bergman_(Rose)
+addedAt: 2026-12-21

@@ -1,0 +1,60 @@
+name: Sirius
+registrationName: TAN05415
+synonyms: [RT 05-415, Martin Luther Rose, Dronning Dorothea]
+bgNames: [Сириус]
+class: floribunda
+breeder: tantau
+year: 2013
+country: DE
+colors: [white, cream, apricot]
+colorDescription:
+  bg: Пъпките са светлорозови с кайсиев оттенък, а разтворените цветове са кремави до чисто бели, с жълт център.
+  en: Buds light pink with an apricot tint, opening cream to pure white with a yellow centre.
+bloomForm: semi-double
+petalCount: [17, 25]
+bloomSizeCm: [6, 8]
+fragrance: 1
+fragranceNotes: { bg: Лек и мек., en: Light and mild. }
+heightCm: [70, 120]
+widthCm: [60, 80]
+habit: bush
+repeatFlowering: continuous
+shadeTolerant: true
+diseaseResistance: 4
+awards:
+  - { award: adr, year: 2013 }
+description:
+  bg: >-
+    Германска флорибунда, създадена от Ханс Юрген Еверс през 2005 г. и пусната от фирма „Тантау“ през 2013 г.
+    Същата година получава отличието ADR за здрави и издръжливи рози. Цветовете са полуизпълнени, плоски, на
+    малки гъсти гроздове: от светлорозови пъпки с кайсиев оттенък се разтварят бели цветове с жълти тичинки.
+    Компактен храст с едри, лъскави тъмнозелени листа, който цъфти непрекъснато от юни до октомври.
+  en: >-
+    A German floribunda bred by Hans Jürgen Evers in 2005 and introduced by Tantau in 2013, the year it received
+    the ADR rating for healthy, hardy roses. Semi-double, flat blooms in small dense clusters: light pink buds
+    with an apricot tint open to white flowers with yellow stamens. A compact bush with large, glossy dark
+    leaves, flowering continuously from June to October.
+careNotes:
+  bg: >-
+    Расте добре на слънце и в полусянка, в рохкава, богата на хумус почва. Подходяща е за лехи, групи и смесени
+    градини с трайни насаждения. Подрязва се напролет, когато цъфти форзицията, до около половината височина;
+    прецъфтелите гроздове се махат през лятото за нови цветове. В горещите сухи седмици се полива рядко, но
+    обилно, в основата. Устойчива е на болести и зимува добре; достатъчно е загърляне с компост в края на есента.
+  en: >-
+    Grows well in sun or part shade, in loose, humus-rich soil; suits beds, groups and mixed perennial plantings.
+    Prune in spring when the forsythia flowers, to about half its height; remove spent clusters in summer for new
+    flowers. In hot dry weeks water deeply but less often, at the base. Disease resistant and hardy; a mound of
+    compost at the base in late autumn is enough.
+textStatus: draft
+wikidata: Q28925502
+images:
+  - "File:Rosa 'Sirius' kz03.jpg"
+  - "File:Rosa Sirius 2022-07-04 3230.jpg"
+  - "File:Rosa Martin Luther Rose 2021-09-09 2517.jpg"
+  - "File:Beetrose ´Sirius´ Tantau 2013.jpg"
+  - "File:Rosa 'Sirius' kz01.jpg"
+  - "File:Rosa Sirius 2022-07-04 3225.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Sirius_(Rose)
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Sirius%27
+addedAt: 2026-12-21

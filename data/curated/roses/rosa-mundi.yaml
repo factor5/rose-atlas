@@ -1,0 +1,50 @@
+name: Rosa gallica 'Versicolor'
+synonyms: [Rosa Mundi, Rosa gallica versicolor]
+bgNames: [Роза Мунди, Пъстра галска роза, Пъстра френска роза]
+class: gallica
+colors: [pink, white, red]
+colorDescription:
+  bg: Светлорозова до бяла, на неравни ивици и петна в наситено розово до пурпурночервено.
+  en: Pale pink to white, irregularly striped and splashed with deep pink to crimson.
+bloomForm: semi-double
+fragrance: 2
+heightCm: [80, 120]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+description:
+  bg: >-
+    Една от най-старите шарени рози, позната поне от XVI век. Възникнала е като спонтанна мутация (спорт) на
+    аптекарската роза Rosa gallica var. officinalis, от която се различава само по цвета. Полукичестите цветове са
+    на розови и бели ивици, с жълти тичинки в средата. Според легендата е наречена на Розамънд, любимата на
+    английския крал Хенри II. Нисък, гъст храст, който цъфти веднъж, в началото на лятото.
+  en: >-
+    One of the oldest striped roses, known since at least the 16th century. It arose as a spontaneous sport of the
+    apothecary's rose, Rosa gallica var. officinalis, and differs from it only in colour. Semi-double flowers
+    striped pink and white around yellow stamens. Legend says it is named after Rosamund, the beloved of King
+    Henry II of England. A low, dense shrub that flowers once, in early summer.
+careNotes:
+  bg: >-
+    Много издръжлива на студ, в Русе не иска зимна защита. Засажда се на слънце; подходяща е и за нисък жив плет.
+    Подрязва се след цъфтежа, като се изрязват старите клони и се оформя храстът. Понякога дава клони с
+    едноцветни розови цветове – те се изрязват, за да не надделеят. След цъфтежа листата често хващат брашнеста
+    мана, затова се полива в основата, а не по листата. Издънките от собствени корени дават нови растения.
+  en: >-
+    Very cold-hardy; needs no winter protection in Ruse. Plant in sun; good for a low hedge. Prune after
+    flowering, removing old stems and shaping the shrub. It sometimes throws stems with plain pink flowers; cut them
+    out so they do not take over. Leaves often get mildew after flowering, so water at the base, not over the
+    leaves. Suckers on own-root plants give new plants.
+textStatus: draft
+wikidata: Q10636265
+images:
+  - "File:Rosarium Baden Rosa 'Versicolor' 1583.jpg"
+  - "File:Rosa Mundi 162 365 (42732457901).jpg"
+  - "File:Rosa Mundi North Yorkshire 7 July 2023 (2).jpg"
+  - "File:Rosa Mundi North Yorkshire 7 July 2023 (3).jpg"
+  - "File:法國玫瑰 Rosa gallica 'Versicolor' -溫哥華哥倫比亞大學植物園 UBC Botanical Garden, Vancouver- (9171282329).jpg"
+  - "File:Rosa Mundi North Yorkshire 7 July 2023 (1).jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Rosa_Mundi%27
+addedAt: 2026-12-21

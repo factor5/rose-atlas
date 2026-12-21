@@ -1,0 +1,55 @@
+name: Old Blush
+synonyms: [Parsons' Pink China, Old Blush China, Old China Monthly, Common Monthly, Monthly Rose]
+bgNames: [Олд Блъш, Олд Блъш Чайна, Парсънс Пинк Чайна]
+class: china
+colors: [light-pink, pink]
+colorDescription:
+  bg: Сребристо светлорозова, с времето потъмнява до по-наситено розово.
+  en: Silvery light pink, darkening with age.
+bloomForm: semi-double
+bloomSizeCm: [6, 8]
+fragrance: 2
+fragranceNotes: { bg: "Лек до силен, на чаена роза.", en: "Light to strong, of tea." }
+heightCm: [100, 150]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: continuous
+hardinessZone: 7
+shadeTolerant: true
+awards:
+  - { award: wfrs-hall-of-fame, year: 1988 }
+description:
+  bg: >-
+    Китайска роза, отглеждана в Китай от векове и смятана за първия източноазиатски сорт, достигнал Европа: в
+    Швеция е отбелязана през 1752 г., а в Англия малко след това. Заедно с още няколко китайски и чайни рози тя
+    донася в европейските градини способността да цъфтят отново и отново и така поставя началото на бурбонските,
+    нуазетовите и по-късно на модерните рози. Полуизпълнените светлорозови цветове се появяват на гроздове почти
+    без прекъсване от юни до сланите. Сред първите четири рози в Залата на славата на старите рози от 1988 г.
+  en: >-
+    A China rose grown in China for centuries and taken to be the first East Asian variety to reach Europe:
+    recorded in Sweden in 1752 and in England soon after. With a few other China and tea roses it brought
+    repeat flowering to European gardens and so led to the bourbons, noisettes and later the modern roses.
+    Semi-double light pink blooms come in clusters almost without pause from June to the frosts. One of the
+    first four roses in the Old Rose Hall of Fame, in 1988.
+careNotes:
+  bg: >-
+    Обича слънце, но понася и полусянка и по-бедни почви. Подрязва се леко напролет, когато цъфти форзицията:
+    махат се изсъхналите и слабите клонки, а останалите се скъсяват с около една трета. Издържа до около −18 °C,
+    затова в Русе е добре в края на ноември основата да се загърли с пръст или компост, а в студени зими храстът
+    да се покрие с чувал или клони. В летните жеги се полива рядко, но обилно.
+  en: >-
+    Likes sun but takes part shade and poorer soil. Prune lightly in spring when the forsythia flowers: remove dead
+    and weak twigs and shorten the rest by about a third. Hardy to about −18 °C, so in Ruse mound soil or compost
+    at the base in late November and cover the bush with fleece or branches in cold winters. In summer heat water
+    seldom but deeply.
+textStatus: draft
+wikidata: Q7367000
+images:
+  - "File:Rosa Old Blush 2019-06-04 5390.jpg"
+  - "File:Rosa Old Blush in Lyon BG (2).jpg"
+  - "File:Rosa Old Blush in Lyon BG (1).jpg"
+  - "File:Sangerhausen, Rosarium, Rosa 'Old Blush'.jpg"
+  - "File:Rosa 'Old Blush' - Los Angeles County Arboretum and Botanic Garden - Arcadia, CA - DSC02921.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Old_Blush%27
+addedAt: 2026-12-21

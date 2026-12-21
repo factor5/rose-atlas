@@ -1,0 +1,63 @@
+name: Fragrant Cloud
+registrationName: TANellis
+synonyms: [Duftwolke, Nuage Parfumé]
+bgNames: [Фрагрант Клауд, Дуфтволке]
+class: hybrid-tea
+breeder: tantau
+year: 1963
+country: DE
+colors: [orange, red]
+colorDescription:
+  bg: Яркокоралова до оранжевочервена; с времето придобива лилав оттенък.
+  en: Bright coral to orange-red, taking on a purplish tinge with age.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [13, 15]
+fragrance: 4
+fragranceNotes: { bg: "Много силен, плодов, с цитрусова нотка.", en: "Very strong and fruity, with a citrus note." }
+heightCm: [90, 150]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 7
+shadeTolerant: true
+diseaseResistance: 3
+parentage: "'Prima Ballerina' × 'Montezuma'"
+awards:
+  - { award: adr, year: 1964 }
+  - { award: wfrs-hall-of-fame, year: 1981 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена от Матиас Тантау-младши в Германия и пусната през 1963 г.; в Германия е позната
+    като Duftwolke („облак от аромат“). Името ѝ е заслужено: ароматът е силен и плодов, с цитрусова нотка.
+    Тъмночервените пъпки се разтварят в едри коралови цветове, често по 3–7 заедно, които се държат добре във вазата.
+    Храстът е бодлив, с едри тъмнозелени листа. Получава знака ADR през 1964 г., а през 1981 г. е обявена за
+    световна любима роза.
+  en: >-
+    A hybrid tea bred by Mathias Tantau Jr. in Germany and released in 1963; known in Germany as 'Duftwolke'
+    ("cloud of scent"). The name is earned: a strong, fruity scent with a citrus note. Dark red buds open to large
+    coral blooms, often 3–7 together, that last well in a vase. A prickly bush with large dark green leaves. ADR
+    rose in 1964, named World's Favourite Rose in 1981.
+careNotes:
+  bg: >-
+    Най-добре цъфти на слънце, но понася и полусянка. Подрязва се напролет, когато цъфти форзицията, до 3–5 здрави
+    пъпки на клон; носете ръкавици, защото е много бодлива. Малко е склонна към брашнеста мана, затова
+    поливайте редовно в основата и мулчирайте. Чувствителна е на силен студ: в Русе я загърлете
+    високо в края на ноември, а в сурови зими покрийте и с клонки.
+  en: >-
+    Flowers best in sun but tolerates part shade. Prune in spring when the forsythia flowers, to 3–5 strong buds;
+    wear gloves, it is very prickly. Somewhat prone to mildew, so water regularly at the base
+    and mulch. Tender to hard frost: in Ruse mound up the base high in late November and add conifer branches in
+    hard winters.
+textStatus: draft
+wikidata: Q66738067
+images:
+  - "File:Rosa 'Duftwolke' kz02.jpg"
+  - "File:Rosa 'Duftwolke' kz01.jpg"
+  - "File:Hybrid Tea - Fragrant Cloud 2 (cr).JPG"
+  - "File:Hybrid Tea - Fragrant Cloud 3 (cr).JPG"
+  - "File:Hybrid Tea - Fragrant Cloud 4 (cr).JPG"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Fragrant_Cloud%27
+  - https://de.wikipedia.org/wiki/Duftwolke
+addedAt: 2026-12-21

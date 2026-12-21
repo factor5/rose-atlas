@@ -1,0 +1,59 @@
+name: Double Delight
+registrationName: ANDeli
+synonyms: [Andeli]
+bgNames: [Дабъл Дилайт, Дабъл Делайт]
+class: hybrid-tea
+breeder: swim
+year: 1977
+country: US
+colors: [cream, red]
+colorDescription:
+  bg: Кремавобяла, като на слънце ръбовете на венчелистчетата се оцветяват в карминеночервено.
+  en: Creamy white, the petal edges turning carmine red in the sun.
+bloomForm: double
+bloomSizeCm: [10, 15]
+fragrance: 4
+fragranceNotes: { bg: Силен и сладък., en: Strong and sweet. }
+heightCm: [90, 150]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 2
+parentage: "'Granada' × 'Garden Party'"
+awards:
+  - { award: aars, year: 1977 }
+  - { award: wfrs-hall-of-fame, year: 1985 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена в САЩ от Суим и Елис и пусната през 1977 г. Едрите цветове с висок
+    център се разтварят кремавобели, а слънцето постепенно оцветява ръбовете им в червено – откъдето идва и
+    името „двойна наслада“. Червеното се появява под действието на ултравиолетовата светлина, затова в оранжерия
+    цветовете остават бели. Ароматът е силен и сладък; през 1985 г. е обявена за световна любима роза.
+  en: >-
+    A hybrid tea bred in the United States by Swim and Ellis and released in 1977. The large, high-centred blooms
+    open creamy white, and the sun gradually colours their edges red, hence the name. The red comes from
+    ultraviolet light, so under glass the blooms stay white. Strong, sweet scent; named World's Favourite Rose in 1985.
+careNotes:
+  bg: >-
+    Нуждае се от пълно слънце и топло място – колкото повече слънце, толкова по-наситен червен ръб. Подрязва се
+    напролет, когато цъфти форзицията, до 3–5 здрави пъпки на клон. Склонна е към брашнеста мана и черни петна:
+    засадете я на проветриво място, поливайте в основата и събирайте опадалите листа. През лятото поливайте
+    обилно в жегите. В края на ноември загърлете основата с пръст или компост.
+  en: >-
+    Needs full sun and a warm spot; the more sun, the deeper the red edge. Prune in spring when the forsythia
+    flowers, to 3–5 strong buds. Prone to mildew and black spot: plant where air moves, water at the base and clear
+    fallen leaves. Water deeply in summer heat. Mound up soil or compost at the base in late November.
+textStatus: draft
+wikidata: Q1251399
+images:
+  - "File:MaplewoodRoseFestival2018DoubleDelightHybridTeaFull.jpg"
+  - "File:Rosa Double Delight 20200923 134436.jpg"
+  - "File:Rose, Double Delight, ダブルデライト, (14184335908).jpg"
+  - "File:Portland, Oregon (August 7, 2022) - 084.jpg"
+  - "File:Portland, Oregon (August 7, 2022) - 083.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Double_Delight%27
+  - https://de.wikipedia.org/wiki/Double_Delight_(Rose)
+addedAt: 2026-12-21

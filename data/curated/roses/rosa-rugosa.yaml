@@ -1,0 +1,56 @@
+name: Rosa rugosa
+synonyms: [Rugosa rose, Japanese rose, Beach rose, Ramanas rose]
+bgNames: [Сбръчкана роза, Японска роза, Роза ругоза]
+class: species
+colors: [pink]
+colorDescription:
+  bg: Наситено розова до пурпурнорозова; има и бяла форма.
+  en: Deep pink to purplish pink; there is also a white form.
+bloomForm: single
+petalCount: [5, 5]
+bloomSizeCm: [6, 9]
+fragrance: 3
+fragranceNotes: { bg: Сладък и приятен., en: Sweet and pleasant. }
+heightCm: [100, 200]
+widthCm: [150, 250]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 3
+shadeTolerant: false
+diseaseResistance: 5
+description:
+  bg: >-
+    Дива роза от Източна Азия – Североизточен Китай, Корея, Япония и Далечния изток на Русия, където расте по
+    пясъчните морски брегове. Името ѝ означава „сбръчкана“ заради набразденото ѝ тъмнозелено листо. Цъфти от юни
+    до септември с ароматни розови цветове, а едрите ѝ тъмночервени шипки приличат на малки доматчета и стават за
+    сладко и чай. Почти не боледува и понася солени ветрове, затова е родител на много устойчиви сортове. В някои
+    крайбрежни области на Европа се е разпространила толкова, че се смята за инвазивен вид.
+  en: >-
+    A wild rose of East Asia (north-east China, Korea, Japan and the Russian Far East), where it grows on sandy
+    seashores. Its name means "wrinkled", for its furrowed dark green leaves. It flowers from June to September with
+    fragrant pink blooms, and its large dark red hips look like small tomatoes and are good for jam and tea. It hardly
+    gets sick and takes salt winds, so it is the parent of many tough varieties. In some coastal areas of Europe it
+    has spread so much that it counts as invasive.
+careNotes:
+  bg: >-
+    Изключително издръжлива: понася студ, вятър, сол и бедни песъчливи почви и не се нуждае от зимна защита.
+    Засажда се на слънце. Почти не се подрязва; на няколко години в края на зимата се изрязват най-старите клони
+    от основата. На варовита почва листата ѝ може да пожълтеят поради липса на желязо. Разраства се с издънки,
+    затова ѝ дайте място или ги изкопавайте навреме.
+  en: >-
+    Extremely tough: takes cold, wind, salt and poor sandy soil and needs no winter protection. Plant in sun. Hardly
+    any pruning; every few years, in late winter, cut the oldest stems at the base. On chalky soil its leaves may turn
+    yellow from lack of iron. It spreads by suckers, so give it room or dig them out in time.
+textStatus: draft
+wikidata: Q634975
+images:
+  - "File:Flower of Rosa rugosa.jpg"
+  - "File:Rosa rugosa 10.jpg"
+  - "File:Kartoffelrose Blüte und Hagebutte.JPG"
+  - "File:Rugosa rose.jpg"
+  - "File:Rosa rugosa 2022-06-09 0661.jpg"
+  - "File:Rosa rugosa 02.JPG"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_rugosa
+  - https://de.wikipedia.org/wiki/Kartoffel-Rose
+addedAt: 2026-12-21

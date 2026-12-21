@@ -1,0 +1,55 @@
+name: Rosa banksiae
+synonyms: [Lady Banks' rose, Banksia rose, Banks' rose]
+bgNames: [Роза на лейди Банкс, Банксиева роза, Роза банксие]
+class: species
+colors: [white, yellow]
+colorDescription:
+  bg: Бяла или бледожълта, според формата.
+  en: White or pale yellow, depending on the form.
+bloomForm: double
+bloomSizeCm: [1.5, 2.5]
+fragrance: 2
+fragranceNotes: { bg: "Нежен, на теменужки; жълтата изпълнена форма почти не ухае.", en: "Delicate, of violets; the double yellow form has hardly any scent." }
+heightCm: [400, 700]
+widthCm: [300, 600]
+habit: climber
+repeatFlowering: once
+hardinessZone: 7
+shadeTolerant: false
+description:
+  bg: >-
+    Катерлива дива роза от Централен и Западен Китай, кръстена на Доротея Банкс, съпругата на ботаника сър Джоузеф
+    Банкс. Почти няма бодли, а листата ѝ са вечнозелени в мек климат. В Европа е пренесена през 1807 г.
+    изпълнената бяла форма, отглеждана отдавна в китайските градини; през 1824 г. следва жълтата изпълнена форма
+    'Lutea'. Цъфти сред първите рози, през май, с гроздове от дребни цветове. Много буйна и дълголетна – екземпляр в
+    Тумстоун, Аризона, засаден през 1885 г., се смята за най-големия розов храст в света.
+  en: >-
+    A climbing wild rose from central and western China, named after Dorothea Banks, wife of the botanist Sir Joseph
+    Banks. It is almost thornless, and its leaves are evergreen in mild climates. The double white form, long grown in
+    Chinese gardens, reached Europe in 1807, followed in 1824 by the double yellow 'Lutea'. One of the earliest roses
+    to flower, in May, with clusters of small blooms. Very vigorous and long-lived: a plant in Tombstone, Arizona,
+    set out in 1885, is said to be the largest rose bush in the world.
+careNotes:
+  bg: >-
+    Чувствителна към студ: видът издържа до около −18 °C, а жълтата форма – до около −23 °C. В Русе я засадете
+    само до топла, защитена стена с южно изложение и пригответе зимна защита; в сурова зима надземната част може
+    да измръзне. Обича слънце и топлина и понася горещи, сухи места. Цъфти на миналогодишните клони, затова се
+    подрязва само след цъфтежа, като се прореждат старите клони; пролетната резитба отнема цветовете.
+  en: >-
+    Tender: the species is hardy to about −18 °C and the yellow form to about −23 °C. In Ruse plant it only against
+    a warm, sheltered south-facing wall and be ready to protect it in winter; in a harsh winter the top growth can
+    freeze. It loves sun and warmth and takes hot, dry spots. It flowers on last year's wood, so prune only after
+    flowering, thinning old stems; spring pruning removes the flowers.
+textStatus: draft
+wikidata: Q140415
+images:
+  - "File:Rosa banksiae bei der Kirche Sankt-Georg in Hattingen 2.jpg"
+  - "File:Rosa banksiae bei der Kirche Sankt-Georg in Hattingen.jpg"
+  - "File:Rosa banksiae bei der Kirche Sankt-Georg in Hattingen 1.jpg"
+  - "File:Banks rose.jpg"
+  - "File:Rose, Rosa banksiae var. lutescens, バラ, ロサ バンクシアエ ルテスケンス, (13965870679).jpg"
+  - "File:Roses at the San Antonio Botanical Garden.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_banksiae
+  - https://de.wikipedia.org/wiki/Rosa_banksiae
+addedAt: 2026-12-21

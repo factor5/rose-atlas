@@ -1,0 +1,53 @@
+name: Madame Isaac Pereire
+synonyms: [Mme Isaac Pereire]
+bgNames: [Мадам Исак Перейр, Мадам Исаак Перейра, Мадам Перейр]
+class: bourbon
+breeder: garcon
+year: 1881
+country: FR
+colors: [pink, mauve]
+colorDescription:
+  bg: Наситено малиновочервено розово с лилав оттенък.
+  en: Deep raspberry-cerise pink with a mauve tint.
+bloomForm: very-double
+fragrance: 4
+fragranceNotes: { bg: "Много силен, сладък, с малинови нотки.", en: "Very strong, sweet, with a raspberry note." }
+heightCm: [150, 250]
+widthCm: [120, 180]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+description:
+  bg: >-
+    Бурбонска роза, създадена от Гарсон във Франция през 1881 г. и кръстена на съпругата на парижкия банкер Исак
+    Перейр. Едрите, гъсто изпълнени цветове са подредени на четвъртини, в наситено малиново розово, и се смятат за
+    едни от най-ароматните сред всички рози. Висок, силен храст, който може да се води и като ниска катерлива роза
+    по ограда или колона. Цъфти отново през лятото, а есенните цветове често са най-хубави.
+  en: >-
+    A bourbon rose raised by Garçon in France in 1881 and named after the wife of the Paris banker Isaac Pereire.
+    Large, densely filled, quartered blooms in deep raspberry pink, counted among the most fragrant of all roses. A
+    tall, vigorous shrub that can also be trained as a short climber on a fence or pillar. It repeats through the
+    summer, and the autumn flowers are often the best.
+careNotes:
+  bg: >-
+    Обича слънце и богата почва. Дългите клони може да се прегънат по опора или ограда, за да цъфти по цялата им
+    дължина. Подрязва се напролет, когато цъфти форзицията: старите клони се изрязват, страничните се скъсяват до
+    2–3 пъпки. Податлива е на черни петна и брашнеста мана: поливайте в основата и събирайте опадалите листа. В
+    горещото лято на Русе се полива обилно, а за зимата основата се загърля.
+  en: >-
+    Likes sun and rich soil. Long stems can be bent along a support or fence so it flowers along their length.
+    Prune in spring when the forsythia flowers: cut out old stems and shorten side shoots to 2–3 buds. Prone to
+    black spot and mildew: water at the base and clear fallen leaves. Water deeply in the hot Ruse summer and mound
+    up the base for winter.
+textStatus: draft
+wikidata: Q3275287
+images:
+  - "File:Rosa 'Madame Isaac Pereire', Château d'Eu -76-Fr.jpg"
+  - "File:Rosa Mme Isaac Pereire 2021-09-10 3335.jpg"
+  - "File:Rosa Mme Isaac Pereire 2021-09-09 2830.jpg"
+  - "File:Rosa Mme Isaac Pereire 2021-09-09 2831.jpg"
+  - "File:Rosa Mme Isaac Pereire 2021-09-09 2829.jpg"
+  - "File:`Madame Isaac Pereire` at Chenonceau 舍農索的漪莎夫人玫瑰 - panoramio.jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Madame_Isaac_Pereire%27
+addedAt: 2026-12-21

@@ -1,0 +1,58 @@
+name: Heritage
+registrationName: AUSblush
+synonyms: [English Heritage, Roberta]
+bgNames: [Херитидж, Херитаж]
+class: english
+breeder: david-austin
+year: 1984
+country: GB
+colors: [light-pink]
+colorDescription:
+  bg: Нежнорозова, с по-светли, почти бели външни венчелистчета.
+  en: Soft pink, the outer petals lighter, almost white.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [10, 12]
+fragrance: 3
+fragranceNotes: { bg: "Силен, плодов, с нотки на лимон, мед и карамфил.", en: "Strong, fruity, with notes of lemon, honey and clove." }
+heightCm: [120, 150]
+widthCm: [60, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+parentage: "Seedling × ('Iceberg' × 'Wife of Bath')"
+description:
+  bg: >-
+    Английска роза на Дейвид Остин, пусната през 1984 г. и една от най-обичаните в колекцията му. Сред родителите
+    ѝ е флорибундата 'Iceberg' (Айсберг), а чрез нея дава името си на цяла подгрупа английски рози. Чашковидните
+    цветове са нежнорозови розетки, на малки гроздове от три до седем, с ароматна смес от плодови нотки, лимон и
+    мед. Почти без бодли, с тъмнозелени лъскави листа; цъфти повторно до ранната зима.
+  en: >-
+    A David Austin English rose introduced in 1984 and one of the best loved in his collection. The floribunda
+    'Iceberg' is among its parents, and it gives its name to a whole subgroup of English roses. Cupped, soft
+    pink rosettes in small clusters of three to seven, with a scent of fruit, lemon and honey. Nearly thornless,
+    with dark glossy leaves; repeats until early winter.
+careNotes:
+  bg: >-
+    Най-добре се чувства в хладен климат, затова в Русе ѝ изберете място със сянка следобед и поливайте редовно и
+    обилно в горещините. Цветовете бързо се ронят и не са подходящи за ваза; прецъфтелите е добре да се махат.
+    Подрязва се напролет, когато цъфти форзицията, с около една трета. Студоустойчива е, но загърлянето с компост
+    в края на есента не пречи.
+  en: >-
+    It does best in cool climates, so in Ruse choose a spot with afternoon shade and water deeply and regularly in
+    the heat. The blooms shatter quickly and are poor for cutting; deadhead them. Prune by about a third in spring
+    when the forsythia flowers. Hardy, but a mound of compost in late autumn does no harm.
+textStatus: draft
+wikidata: Q4048479
+images:
+  - "File:Heritage fin août.jpg"
+  - "File:Rose Heritage juin.jpg"
+  - "File:Trois roses Heritage.jpg"
+  - "File:English rose Heritage.jpg"
+  - "File:Rose anglaise Heritage août.jpg"
+  - "File:Rose Héritage.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Heritage%27
+  - https://de.wikipedia.org/wiki/Heritage_(Rose)
+addedAt: 2026-12-21

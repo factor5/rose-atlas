@@ -1,0 +1,56 @@
+name: Rosa gallica
+synonyms: [Gallic rose, French rose, Rose of Provins]
+bgNames: [Галска роза, Френска роза, Роза галика]
+class: species
+colors: [pink, red]
+colorDescription:
+  bg: Наситено розова до пурпурночервена, с по-светла основа на венчелистчетата.
+  en: Deep pink to purplish red, paler at the petal base.
+bloomForm: single
+petalCount: [5, 5]
+bloomSizeCm: [4, 6]
+fragrance: 3
+fragranceNotes: { bg: Приятно ароматна., en: Fragrant. }
+heightCm: [60, 120]
+widthCm: [100, 200]
+habit: bush
+repeatFlowering: once
+hardinessZone: 5
+shadeTolerant: true
+description:
+  bg: >-
+    Дива роза от Южна и Централна Европа, чийто ареал стига на изток до Турция и Кавказ. Нисък храст, който се
+    разраства с подземни издънки и образува гъсти петна; цъфти през юни и юли с ароматни наситенорозови цветове,
+    а наесен дава оранжеви до кафеникави шипки. Отглеждана е още от гърците и римляните, а до XIX век е най-важната
+    култивирана роза в Европа. От нея произлизат галиките, сред които аптекарската роза и пъстрата Rosa Mundi, и
+    повечето европейски градински рози носят частица от нея.
+  en: >-
+    A wild rose of southern and central Europe, its range reaching east to Turkey and the Caucasus. A low shrub that
+    spreads by suckers into dense patches; it flowers in June and July with fragrant deep pink blooms, followed by
+    orange to brownish hips. Grown by the Greeks and Romans and, until the 19th century, the most important
+    cultivated rose in Europe. The gallicas, among them the apothecary's rose and the striped Rosa Mundi, come from
+    it, and most European garden roses carry a little of it.
+careNotes:
+  bg: >-
+    Лесна за отглеждане на добре дренирана почва, на слънце или в полусянка; издържа до около −25 °C и не се нуждае
+    от зимна защита. Цъфти веднъж, затова се подрязва след цъфтежа, като се прореждат най-старите клони. Разраства
+    се с издънки, които трудно се махат после – засадете я там, където има място да се разпростре, или ограничете
+    корените. След вкореняване понася сухото лято, но в дълги горещини се полива.
+  en: >-
+    Easy on well-drained soil in sun or part shade; hardy to about −25 °C and needs no winter protection. It flowers
+    once, so prune after flowering, thinning the oldest stems. It spreads by suckers that are hard to remove later:
+    plant it where it has room to spread, or contain the roots. Once established it copes with dry summers, but water
+    in long hot spells.
+textStatus: draft
+wikidata: Q157668
+images:
+  - "File:Rosa gallica sl28.jpg"
+  - "File:Rosa gallica sl32.jpg"
+  - "File:Rosa gallica sl27.jpg"
+  - "File:Rosa gallica sl92.jpg"
+  - "File:Rosa gallica sl101.jpg"
+  - "File:Rosa gallica sl8.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_gallica
+  - https://de.wikipedia.org/wiki/Essig-Rose
+addedAt: 2026-12-21

@@ -1,0 +1,55 @@
+name: Munstead Wood
+registrationName: AUSbernard
+bgNames: [Мънстед Ууд, Мънстед Уд]
+class: english
+breeder: david-austin
+year: 2007
+country: GB
+colors: [dark-red, red]
+colorDescription:
+  bg: Наситено пурпурночервена, с по-светли външни венчелистчета.
+  en: Deep crimson with lighter outer petals.
+bloomForm: double
+bloomSizeCm: [8, 10]
+fragrance: 4
+fragranceNotes: { bg: Силен аромат на старинна роза., en: Strong old-rose scent. }
+heightCm: [60, 90]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+awards:
+  - { award: rhs-agm, year: 2007 }
+description:
+  bg: >-
+    Английска роза на Дейвид Остин, пусната през 2007 г. и наречена на Мънстед Ууд – дома на градинарката
+    Гертруд Джекил в Съри. Тъмните, пурпурночервени чашковидни цветове със старинна форма са по-светли по
+    външните венчелистчета и имат силен аромат, отличен с награда за аромат в САЩ през 2017 г. Цъфти на малки
+    гроздове през целия сезон. Нисък, гъст и разклонен храст, подходящ и за малки градини.
+  en: >-
+    A David Austin English rose introduced in 2007 and named after Munstead Wood, Gertrude Jekyll's home in
+    Surrey. Deep crimson cupped blooms of old-fashioned form, lighter on the outer petals, with a strong scent
+    that won an American fragrance award in 2017. Flowers in small clusters all season. A short, dense, bushy
+    shrub that suits small gardens too.
+careNotes:
+  bg: >-
+    Тъмните цветове могат да прегорят на силното обедно слънце в Русе, затова е подходящо място със сянка
+    следобед. Подрязва се напролет, когато цъфти форзицията, с около една трета, а прецъфтелите цветове се махат
+    за нова вълна. През горещите седмици се полива обилно в основата, а мулчът задържа влагата. Ниският храст
+    е удобен и за голям съд, но тогава зимата се нуждае от защита на корените.
+  en: >-
+    The dark blooms can scorch in Ruse's strong midday sun, so afternoon shade helps. Prune by about a third in
+    spring when the forsythia flowers and deadhead for a new flush. Water deeply at the base in hot weeks; mulch
+    keeps moisture in. The short bush also suits a large pot, but then the roots need winter protection.
+textStatus: draft
+wikidata: Q83665720
+images:
+  - "File:英國玫瑰(English rose) Rosa Munstead Wood -奧克蘭玫瑰園 Parnell Rose Garden, Auckland- (46647689721).jpg"
+  - "File:Munstead Wood Rose-14381965006.jpg"
+  - "File:Rosa 'Munstead Wood' David Austin.jpg"
+  - "File:玫瑰 Rosa Munstead Wood -奧克蘭玫瑰園 Parnell Rose Garden, Auckland- (45717404285).jpg"
+  - "File:Rosa Munstead Wood 2019-06-04 6238.jpg"
+  - "File:Munstead Wood.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Munstead_Wood%27
+addedAt: 2026-12-21

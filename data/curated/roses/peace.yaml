@@ -21,6 +21,7 @@ repeatFlowering: repeat
 hardinessZone: 6
 shadeTolerant: false
 diseaseResistance: 3
+parentage: Unnamed seedling × 'Margaret McGredy'
 awards:
   - { award: aars, year: 1946 }
   - { award: wfrs-hall-of-fame, year: 1976 }
@@ -38,11 +39,12 @@ description:
 careNotes:
   bg: >-
     Обича пълно слънце и дълбока, богата почва. Подрязва се напролет, когато цъфти форзицията, до 3–5 здрави
-    пъпки на клон. Склонна е към черни петна: поливайте в основата, не по листата, и събирайте опадалите листа.
+    пъпки на клон. Сравнително устойчива на болести, но във влажни години може да получи черни петна: поливайте
+    в основата, не по листата, и събирайте опадалите листа.
     В Русе е достатъчно загърляне с пръст или компост в края на ноември.
   en: >-
-    Full sun and deep, rich soil. Prune in spring when the forsythia flowers, to 3–5 strong buds. Prone to black
-    spot: water at the base and clear fallen leaves. Mound up soil or compost at the base in late November.
+    Full sun and deep, rich soil. Prune in spring when the forsythia flowers, to 3–5 strong buds. Fairly disease resistant, but may get black
+    spot in wet years: water at the base and clear fallen leaves. Mound up soil or compost at the base in late November.
 textStatus: draft
 wikidata: Q1532080
 images:

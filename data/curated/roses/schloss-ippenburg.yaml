@@ -1,0 +1,60 @@
+name: Schloss Ippenburg
+registrationName: MEItroni
+synonyms: [Francis Meilland, Prince Jardinier, Pretty Woman, Alexandre Pouchkine]
+bgNames: [Шлос Ипенбург, Франсис Мейан, Принс Жардиние]
+class: hybrid-tea
+breeder: meilland
+year: 2006
+country: FR
+colors: [light-pink, white]
+colorDescription:
+  bg: Много светло розово, почти бяло.
+  en: Very pale pink, almost white.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [12, 13]
+fragrance: 3
+fragranceNotes: { bg: "Силен, цитрусов и плодов, с аромат на старинна роза.", en: "Strong, citrus and fruity, with an old-rose scent." }
+heightCm: [90, 180]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+diseaseResistance: 4
+parentage: "'Wimi' × 'Rouge Meilland'"
+awards:
+  - { award: adr, year: 2008 }
+  - { award: aars, year: 2013 }
+description:
+  bg: >-
+    Чайно-хибридна роза на Ален Мейан, пусната през 2006 г. и регистрирана като 'Francis Meilland'; германското
+    ѝ име идва от замъка Ипенбург в Долна Саксония, известен с градинските си фестивали. Много едрите, бледорозови
+    до почти бели цветове растат поединично или на малки групи и имат силен цитрусов аромат. Цъфти на вълни през
+    целия сезон. Силен, здрав храст с лъскави тъмнозелени листа.
+  en: >-
+    A hybrid tea by Alain Meilland, introduced in 2006 and registered as 'Francis Meilland'; the German name comes
+    from Ippenburg Castle in Lower Saxony, known for its garden festivals. Very large, pale pink to almost white
+    blooms come singly or in small groups and have a strong citrus scent. It flowers in flushes all season. A
+    vigorous, healthy bush with glossy dark green leaves.
+careNotes:
+  bg: >-
+    Обича пълно слънце и дълбока, богата почва. Напролет, когато цъфти форзицията, клоните се съкращават до 3–5
+    здрави пъпки, а прецъфтелите цветове се режат през лятото. В горещото лято поливайте обилно в основата и
+    мулчирайте. Във влажни години наглеждайте за черни петна и събирайте опадалите листа. В Русе основата се
+    загърля с пръст или компост в края на ноември.
+  en: >-
+    Likes full sun and deep, rich soil. In spring, when the forsythia flowers, cut stems back to 3–5 strong buds,
+    and deadhead in summer. Water deeply at the base and mulch in hot summers. In wet years watch for black spot and
+    clear fallen leaves. In Ruse mound up the base with soil or compost in late November.
+textStatus: draft
+wikidata: Q83670343
+images:
+  - "File:International Rose Test Garden, Portland, Oregon (2022) - 140.jpg"
+  - "File:Prince Jardinier by Iris Fonk.jpg"
+  - "File:RosaCultivarPrinceJardinier-RosetoRoma.JPG"
+  - "File:Edelrose Schloss Ippenburg2006.jpg"
+  - "File:Rosa 'Francis Meilland' - Rose Garden, Golden Gate Park - San Francisco, CA.jpg"
+  - "File:Rosa 'MEItroni' Francis Meilland - Los Angeles County Arboretum and Botanic Garden - Arcadia, CA - DSC02987.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Schloss_Ippenburg_(Rose)
+addedAt: 2026-12-21

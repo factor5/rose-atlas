@@ -1,0 +1,50 @@
+name: Cardinal de Richelieu
+synonyms: [Rose Van Sian]
+bgNames: [Кардинал дьо Ришельо, Кардинал де Ришельо, Кардинал Ришельо]
+class: gallica
+breeder: parmentier
+country: BE
+colors: [mauve, dark-red]
+colorDescription:
+  bg: Тъмно виолетово-пурпурна, със сребрист оттенък от опаката страна на венчелистчетата.
+  en: Deep violet-purple, with a silvery tint on the petal reverse.
+bloomForm: double
+fragrance: 2
+heightCm: [90, 150]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+description:
+  bg: >-
+    Галска роза, създадена от белгийския селекционер Луи Парментие през първата половина на XIX век и кръстена на
+    кардинал Ришельо. Една от най-тъмните старинни рози: средно големите цветове се разтварят в топка
+    от виолетово-пурпурни венчелистчета, които с времето потъмняват. Цъфти веднъж, в края на пролетта и началото на лятото.
+    Гъст, почти безбоден храст с тъмнозелени листа.
+  en: >-
+    A gallica rose raised by the Belgian breeder Louis Parmentier in the first half of the 19th century and named
+    after Cardinal Richelieu. One of the darkest old roses: medium-sized blooms open into a ball of violet-purple
+    petals that darken with age. It flowers once, in late spring and early summer. A dense, nearly thornless shrub
+    with dark green leaves.
+careNotes:
+  bg: >-
+    Като всички галски рози е много издръжлива на студ и в Русе не се нуждае от зимна защита. Засажда се на
+    слънце; в горещите следобеди лека сянка пази тъмния цвят. Подрязва се след цъфтежа: изрязват се старите и
+    слабите клони и се скъсяват дългите. Полива се в основата в летните жеги; по листата понякога се появява
+    брашнеста мана, затова е добре мястото да е проветриво.
+  en: >-
+    Like all gallicas it is very cold-hardy and needs no winter protection in Ruse. Plant in sun; light shade on
+    hot afternoons keeps the dark colour. Prune after flowering: cut out old and weak stems and shorten long ones.
+    Water at the base in summer heat; mildew sometimes appears, so give it an airy spot.
+textStatus: draft
+images:
+  - "File:Rose Cardinal de Richelieu épanouie.jpg"
+  - "File:Rosa Cardinal de Richelieu 2022-06-04 0196.jpg"
+  - "File:Rosa Cardinal de Richelieu.jpg"
+  - "File:Roses Cardinal de Richelieu.jpg"
+  - "File:Rosa 'Cardinal de Richelieu' at Ishida Rose Garden in Odate, Akita, Japan (June 2024).jpg"
+  - "File:Cardinal de Richelieu rose.jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Cardinal_de_Richelieu%27
+addedAt: 2026-12-21

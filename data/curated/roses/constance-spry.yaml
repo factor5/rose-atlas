@@ -1,0 +1,62 @@
+name: Constance Spry
+registrationName: AUSfirst
+synonyms: [AUStance]
+bgNames: [Констанс Спрай]
+class: english
+breeder: david-austin
+year: 1961
+country: GB
+colors: [light-pink, pink]
+colorDescription:
+  bg: Бледорозови външни венчелистчета и по-наситено розова вътрешност.
+  en: Pale pink outer petals and a deeper pink inside.
+bloomForm: double
+bloomSizeCm: [10, 13]
+fragrance: 4
+fragranceNotes: { bg: Силен аромат на смирна., en: Strong myrrh scent. }
+heightCm: [180, 350]
+widthCm: [180, 240]
+habit: bush
+repeatFlowering: once
+shadeTolerant: false
+diseaseResistance: 2
+parentage: "'Belle Isis' × 'Dainty Maid'"
+awards:
+  - { award: rhs-agm, year: 1993 }
+description:
+  bg: >-
+    Първата роза на Дейвид Остин, пусната през 1961 г. и смятана за начало на английските рози. Получена е от
+    галската роза 'Belle Isis' и флорибундата 'Dainty Maid' и е наречена на английската флористка Констанс Спрай.
+    В години, когато в градините царуват чайно-хибридните рози, тя връща интереса към старинния вид роза.
+    Големите кълбовидни цветове са бледорозови отвън и по-наситени отвътре, със силен аромат на смирна, който
+    предава на много свои потомци. Цъфти еднократно, обилно, около четири седмици в началото на лятото.
+  en: >-
+    David Austin's first rose, introduced in 1961 and seen as the start of the English roses. Bred from the
+    Gallica 'Belle Isis' and the floribunda 'Dainty Maid', and named after the English florist Constance Spry. At
+    a time when hybrid teas ruled the garden, it revived interest in the old-fashioned rose. Large globular blooms,
+    pale pink outside and deeper inside, with a strong myrrh scent passed on to many descendants. Flowers once,
+    profusely, for about four weeks in early summer.
+careNotes:
+  bg: >-
+    Расте едро, с дълги гъвкави клони, затова е най-хубава подпряна на стена, ограда или арка, като катерлива
+    роза. Като еднократно цъфтяща се подрязва след цъфтежа, през юли: изрязват се няколко стари клона от основата,
+    а младите се извиват и връзват. Чувствителна е към черни петна и брашнеста мана: осигурете ѝ слънце и
+    проветриво място, поливайте в основата и събирайте опадалите листа. През лятото се полива обилно в жегите.
+  en: >-
+    It grows large with long, flexible canes, so it is best against a wall, fence or arch as a climber. As a
+    once-flowering rose it is pruned after flowering, in July: remove a few old canes at the base and bend and tie
+    in the young ones. Prone to black spot and mildew: give it sun and an airy spot, water at the base and clear
+    fallen leaves. Water deeply in summer heat.
+textStatus: draft
+wikidata: Q16626285
+images:
+  - "File:ConstanceSpry 5.jpg"
+  - "File:ConstanceSpry 4.jpg"
+  - "File:Rose Constance Spry Austin.jpg"
+  - "File:Rose Constance Spry.JPG"
+  - "File:Rose Constance Spry バラ コンスタンス スプライ (8053959415).jpg"
+  - "File:Rosa 'Constance Spry' kz01.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Constance_Spry%27
+  - https://de.wikipedia.org/wiki/Constance_Spry_(Rose)
+addedAt: 2026-12-21

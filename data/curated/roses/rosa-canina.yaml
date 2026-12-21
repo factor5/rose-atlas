@@ -8,9 +8,10 @@ colorDescription:
   en: Pale pink to white.
 bloomForm: single
 petalCount: [5, 5]
-bloomSizeCm: [4, 5]
-fragrance: 1
-heightCm: [150, 300]
+bloomSizeCm: [4, 6]
+fragrance: 2
+fragranceNotes: { bg: Сладък и нежен., en: Sweet. }
+heightCm: [100, 500]
 widthCm: [150, 300]
 habit: bush
 repeatFlowering: once
@@ -19,12 +20,12 @@ shadeTolerant: true
 diseaseResistance: 5
 description:
   bg: >-
-    Дивата шипка, която расте по горски окрайнини, синори и храсталаци в цяла България. Цъфти през май и юни
-    с прости бледорозови цветове, а наесен дава червени плодове – шипки, богати на витамин C, от които се правят
+    Дивата шипка, която расте по горски окрайнини, синори и храсталаци в цяла България. Цъфти от май до юли
+    с прости ароматни бледорозови цветове, а наесен дава червени плодове – шипки, богати на витамин C, от които се правят
     чай, мармалад и сироп. Често служи за подложка, на която се присаждат културните рози.
   en: >-
-    The wild dog rose of woodland edges, field margins and thickets across Bulgaria. Simple pale pink flowers in
-    May and June, then red hips rich in vitamin C, used for tea, jam and syrup. Often used as rootstock for
+    The wild dog rose of woodland edges, field margins and thickets across Bulgaria. Simple, sweet-scented pale pink flowers from
+    May to July, then red hips rich in vitamin C, used for tea, jam and syrup. Often used as rootstock for
     garden roses.
 careNotes:
   bg: >-

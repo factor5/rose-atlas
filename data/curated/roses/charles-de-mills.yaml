@@ -1,0 +1,58 @@
+name: Charles de Mills
+synonyms: [Bizarre Triomphante, Rose Bleue, Ardoisée, Maheca de Dupont, Violette Bronzée, Charles Mills, Charles Wills, Rosa gallica atropurpurea]
+bgNames: [Шарл дьо Мил, Шарл де Мил, Чарлз дьо Милс]
+class: gallica
+colors: [dark-red, mauve]
+colorDescription:
+  bg: Пурпурночервена до пурпурна, по-светла към ръба, понякога с алени точици и тънък белезникав кант.
+  en: Crimson to purple, paler towards the edge, sometimes flecked scarlet and with a thin whitish rim.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [8, 10]
+fragrance: 2
+fragranceNotes: { bg: Нежен аромат на старинна роза., en: Delicate old-rose scent. }
+heightCm: [100, 180]
+widthCm: [120, 150]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: true
+diseaseResistance: 4
+awards:
+  - { award: rhs-agm, year: 1993 }
+  - { award: wfrs-hall-of-fame, year: 2015 }
+description:
+  bg: >-
+    Галска роза с неизвестен създател, вероятно от Нидерландия и вероятно отпреди 1700 г.; под сегашното си име
+    се появява в каталог през 1840 г., а произходът на името е спорен. Плоските, сякаш срязани с нож цветове са
+    подредени на четвъртини, от кадифени пурпурночервени до пурпурни венчелистчета. Цъфти веднъж, от юни, с нежен
+    аромат на старинна роза. Компактен, изправен храст с дълги, леко надвиснали клони; от 2015 г. е в Залата на
+    славата на старинните рози.
+  en: >-
+    A gallica of unknown breeder, probably Dutch and probably from before 1700; it appears under its present name
+    in a catalogue in 1840, and the origin of the name is disputed. Flat, quartered blooms of velvety crimson to
+    purple petals. It flowers once, from June, with a delicate old-rose scent. A compact, upright shrub with long,
+    slightly arching stems; in the Old Rose Hall of Fame since 2015.
+careNotes:
+  bg: >-
+    Много издръжлива на студ (до зона 4) и в Русе не иска зимна защита. Расте на слънце и в полусянка, а в
+    горещото лято сянката следобед пази цвета. Подрязва се след цъфтежа: изрязват се старите клони и се скъсяват
+    твърде дългите. Устойчива е на повечето болести, но е податлива на брашнеста мана: полива се в основата и
+    мястото трябва да е проветриво. Подходяща е за ниски бордюри и селски градини.
+  en: >-
+    Very cold-hardy (to zone 4); needs no winter protection in Ruse. Grows in sun and part shade; afternoon shade
+    in hot summers keeps the colour. Prune after flowering: cut out old stems and shorten very long ones. Resistant
+    to most diseases but prone to mildew: water at the base and give it an airy spot. Suits low borders and
+    cottage gardens.
+textStatus: draft
+wikidata: Q2960642
+images:
+  - "File:Rosa 'Charles de Mills' J1.JPG"
+  - "File:Rosa 'Charles de Mills' J2.jpg"
+  - "File:Rosa gallica \"Charles de Mills\" (Niederlander vor 1700) (25924200838).jpg"
+  - "File:Rose Charles de Mils.JPG"
+  - "File:Rosa 'Charles de Mills' (Gallica) (35012765166).jpg"
+  - "File:Rosa 'Charles de Mills' kz02.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Charles_de_Mills_(Rose)
+addedAt: 2026-12-21
