@@ -1,6 +1,6 @@
-# Rosarium: rules for agents
+# Розов атлас: rules for agents
 
-An installable phone web app (PWA), in Bulgarian, for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists (Favourites, My roses, Wish list) with notes. Vite + TypeScript + Svelte 5, static files on GitHub Pages; Firebase (Google sign-in, Firestore, Storage) for personal data; the catalogue is static JSON built in this repo from openly licensed sources. `AGENTS.md` is a link to this file, so every agent reads the same rules.
+Розов атлас ("Rose Atlas") is an installable phone web app (PWA), in Bulgarian, for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists (Favourites, My roses, Wish list) with notes. Vite + TypeScript + Svelte 5, static files on GitHub Pages; Firebase (Google sign-in, Firestore, Storage) for personal data; the catalogue is static JSON built in this repo from openly licensed sources. `AGENTS.md` is a link to this file, so every agent reads the same rules.
 
 Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` once it exists. These rules are short on purpose; those files hold the detail.
 

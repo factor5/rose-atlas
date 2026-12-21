@@ -1,6 +1,6 @@
 ---
 name: new-task
-description: Start any new task in the rose-atlas (Rosarium) repo on a fresh branch from origin/main. Use at the start of every task that will change files, before the first edit.
+description: Start any new task in the rose-atlas (Розов атлас) repo on a fresh branch from origin/main. Use at the start of every task that will change files, before the first edit.
 ---
 
 1. `git status --porcelain`. If there are uncommitted changes that are not yours, stop and ask the author.

@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Finish a change in the rose-atlas (Rosarium) repo - docs, full checks, commits in house style, push to the task branch. Use when the work for a task is done.
+description: Finish a change in the rose-atlas (Розов атлас) repo - docs, full checks, commits in house style, push to the task branch. Use when the work for a task is done.
 ---
 
 1. Confirm you are on the task's own branch, not `main` or a fixed `ccr-…` branch (otherwise run `/new-task` and move your changes).
