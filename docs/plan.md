@@ -117,7 +117,7 @@ The look is a quiet botanical journal: large photos, soft colours, generous whit
 | Text | #2B2326 | #F2E9EC | Body |
 | Muted text | #7A6A70 | #A8979D | Labels, captions |
 
-- Typography: Playfair Display or Cormorant Garamond for headings; Inter or Source Sans 3 for body text. Both support Cyrillic.
+- Typography: Cormorant Garamond for headings (Light for large titles, Regular or Medium for smaller ones); Inter for body text, labels and lists; Great Vibes only for the app's name (header and splash screen). All three support Cyrillic, are under the SIL Open Font License and are bundled with the app so they work offline.
 - Shapes: 16 px card corners, 24 px for bottom sheets, pill-shaped chips; soft shadows in light theme, none in dark.
 - Imagery: 4:5 portrait photos in cards; a thin hand-drawn rose line illustration for empty states and the splash screen.
 - Motion: shared-element transition from card to detail photo; subtle heart “bloom” animation when favouriting; respects reduced-motion settings.
@@ -266,6 +266,9 @@ Decisions:
 
 - Framework: Svelte 5.
 - App name: Розов атлас (decided 2026-12-21); the repository stays `rose-atlas`.
+- Fonts: Cormorant Garamond for headings, Inter for body text, Great Vibes for the app's name (decided 2026-12-21, from a sample page of open-source Cyrillic fonts).
+- Tab names: Открий (Discover), Каталог (Catalogue), Градина (My garden), Съвети (Guides), Профил (Profile).
+- Theme: follows the phone's light or dark setting by default; Профил has a switch Автоматично, Светла, Тъмна, remembered on the device.
 - Accounts: she uses her own account only; no shared editing.
 - Language: Bulgarian only, all content translated. Location: Ruse, Bulgaria, for weather and calendar timing.
 
