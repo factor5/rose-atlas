@@ -1,0 +1,45 @@
+name: Rosa × damascena 'Trigintipetala'
+synonyms: [Kazanlik, Kazanlak, Rosa damascena 'Kazanlik']
+bgNames: [Казанлъшка роза, Казанлъшка маслодайна роза, Маслодайна роза, Дамаска роза]
+class: damask
+colors: [pink]
+colorDescription:
+  bg: Розова, по-светла към краищата на венчелистчетата.
+  en: Pink, paler towards the petal edges.
+bloomForm: semi-double
+petalCount: [25, 35]
+bloomSizeCm: [6, 8]
+fragrance: 4
+fragranceNotes: { bg: "Силен, класически аромат на розово масло.", en: "Strong, the classic scent of rose oil." }
+heightCm: [150, 200]
+widthCm: [120, 180]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+diseaseResistance: 3
+description:
+  bg: >-
+    Маслодайната роза, от която се добива българското розово масло. Отглежда се в Розовата долина около Казанлък
+    от векове. Цъфти веднъж в годината, през май и юни, а цветовете се берат рано сутрин, когато ароматът е най-силен.
+    За един килограм розово масло са нужни около три тона цветове. Името „Trigintipetala“ означава „с трийсет
+    венчелистчета“.
+  en: >-
+    The oil-bearing rose behind Bulgarian rose oil, grown in the Rose Valley around Kazanlak for centuries. It
+    flowers once, in May and June, and is picked early in the morning when the scent is strongest; about three
+    tonnes of petals give one kilogram of oil. 'Trigintipetala' means "thirty petals".
+careNotes:
+  bg: >-
+    Издръжлива и непретенциозна, подходяща за климата на Русе. Цъфти на миналогодишните клони, затова се подрязва
+    след цъфтежа, а не напролет: махат се старите и изсъхналите клони и се скъсяват прекалено дългите. След като
+    се вкорени, понася добре суша. Подходяща е за жив плет, а издънките ѝ дават нови растения.
+  en: >-
+    Hardy and undemanding. It flowers on last year's wood, so prune after flowering, not in spring: remove old
+    and dead stems and shorten long ones. Drought-tolerant once established. Good for hedges; suckers give new plants.
+textStatus: draft
+wikidata: Q25474876
+images:
+  - "File:Bulgarian Rosa damascena.JPG"
+sources:
+  - https://bg.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%BB%D1%8A%D1%88%D0%BA%D0%B0_%D1%80%D0%BE%D0%B7%D0%B0
+addedAt: 2026-12-21

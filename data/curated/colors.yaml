@@ -1,0 +1,11 @@
+# The fixed palette for the colour filter; a rose lists every colour it shows.
+- { id: white, name: бяло, hex: "#F7F3EC" }
+- { id: cream, name: кремаво, hex: "#F3E5C0" }
+- { id: yellow, name: жълто, hex: "#F2C94C" }
+- { id: apricot, name: кайсиево, hex: "#F4B183" }
+- { id: orange, name: оранжево, hex: "#E8803A" }
+- { id: light-pink, name: светлорозово, hex: "#F4C2D1" }
+- { id: pink, name: розово, hex: "#E07AA0" }
+- { id: red, name: червено, hex: "#C8283C" }
+- { id: dark-red, name: тъмночервено, hex: "#7E1428" }
+- { id: mauve, name: лилаво, hex: "#9C6B9E" }

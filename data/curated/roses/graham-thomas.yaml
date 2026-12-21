@@ -1,0 +1,56 @@
+name: Graham Thomas
+registrationName: AUSmas
+synonyms: [English Yellow, Graham Stuart Thomas]
+bgNames: [Греъм Томас]
+class: english
+breeder: david-austin
+year: 1983
+country: GB
+colors: [yellow]
+colorDescription:
+  bg: Чисто, наситено жълто, рядко при рози със старинна форма на цвета.
+  en: Pure, rich yellow, rare among roses of old-fashioned form.
+bloomForm: double
+petalCount: [35, 40]
+bloomSizeCm: [8, 10]
+fragrance: 3
+fragranceNotes: { bg: Свеж аромат на чаена роза., en: Fresh tea-rose scent. }
+heightCm: [120, 300]
+widthCm: [90, 150]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 4
+awards:
+  - { award: rhs-agm, year: 1993 }
+  - { award: wfrs-hall-of-fame, year: 2009 }
+description:
+  bg: >-
+    Носи името на известния английски градинар и автор Греъм Стюарт Томас. Една от първите английски рози на
+    Дейвид Остин с истинско жълто и до днес сред най-обичаните. Чашковидни цветове на гроздове, с аромат на чаена
+    роза; с времето избледняват до лимоненожълто. Изправен, висок храст – в горещ климат достига до 3 м.
+  en: >-
+    Named after the English plantsman and writer Graham Stuart Thomas. One of David Austin's first true yellow
+    English roses and still among the most loved. Cupped blooms in clusters with a tea-rose scent, fading to
+    lemon with age. An upright, tall shrub that can reach 3 m in hot climates.
+careNotes:
+  bg: >-
+    В горещото лято на Русе цветовете бледнеят бързо на обедното слънце, затова е подходящо място със сянка след
+    обяд. Подрязва се напролет с около една трета, за да остане гъст храст. Цветовете са краткотрайни и не
+    стават за ваза. Редовно поливане в жегите и мулч около основата.
+  en: >-
+    In hot summers the blooms fade fast in midday sun; afternoon shade helps. Prune by about a third in spring for
+    a dense shrub. Short-lived blooms, poor for cutting. Water regularly in heat and mulch the base.
+textStatus: draft
+wikidata: Q1541976
+images:
+  - "File:Englische Rosen ´Graham Thomas´.jpg"
+  - "File:Rosa 'Graham Thomas' Mainau.jpg"
+  - "File:Rosa Graham Thomas 2019-06-04 5529.jpg"
+  - "File:Rosa 'Graham Thomas' J1.JPG"
+  - "File:Rosa 'Graham Thomas' at Ishida Rose Garden in Odate, Akita, Japan.jpg"
+  - "File:Rosa Graham Thomas 2019-06-04 5607.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Graham_Thomas%27
+addedAt: 2026-12-21

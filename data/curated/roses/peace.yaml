@@ -1,0 +1,58 @@
+name: Peace
+synonyms: [Madame A. Meilland, Gloria Dei, Gioia, Mme A. Meilland]
+bgNames: [Пийс, Мир, Глория Дей, Мадам Мейланд, Мадам А. Мейан]
+class: hybrid-tea
+breeder: meilland
+year: 1945
+country: FR
+colors: [yellow, light-pink]
+colorDescription:
+  bg: Светложълта до кремава, с розов ръб на венчелистчетата, който се засилва на слънце.
+  en: Light yellow to cream, the petals edged pink, deepening in the sun.
+bloomForm: double
+petalCount: [40, 45]
+bloomSizeCm: [12, 15]
+fragrance: 1
+fragranceNotes: { bg: "Лек, плодов.", en: "Light, fruity." }
+heightCm: [120, 150]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: false
+diseaseResistance: 3
+awards:
+  - { award: aars, year: 1946 }
+  - { award: wfrs-hall-of-fame, year: 1976 }
+description:
+  bg: >-
+    Може би най-известната роза на XX век. Създадена е от Франсис Мейан във Франция в края на 30-те години;
+    малко преди войната пъпки от нея са изпратени в САЩ, където през 1945 г., в последните дни на Втората
+    световна война, тя излиза в продажба под името Peace („Мир“). Едрите ѝ, класически оформени цветове са
+    светложълти с розов ръб. Силен, стабилен храст с тъмнозелени лъскави листа; родител на стотици по-нови сортове.
+  en: >-
+    Perhaps the best-known rose of the 20th century. Bred by Francis Meilland in France in the late 1930s, sent
+    to the United States shortly before the war and released there in 1945, in the last days of the Second World
+    War, as 'Peace'. Large, classic blooms of light yellow edged pink on a vigorous bush with glossy dark leaves;
+    parent of hundreds of later varieties.
+careNotes:
+  bg: >-
+    Обича пълно слънце и дълбока, богата почва. Подрязва се напролет, когато цъфти форзицията, до 3–5 здрави
+    пъпки на клон. Склонна е към черни петна: поливайте в основата, не по листата, и събирайте опадалите листа.
+    В Русе е достатъчно загърляне с пръст или компост в края на ноември.
+  en: >-
+    Full sun and deep, rich soil. Prune in spring when the forsythia flowers, to 3–5 strong buds. Prone to black
+    spot: water at the base and clear fallen leaves. Mound up soil or compost at the base in late November.
+textStatus: draft
+wikidata: Q1532080
+images:
+  - "File:Kulturrose \"Gloria Dei\".JPG"
+  - "File:Gloria Dei Kulturrose.JPG"
+  - "File:Blüten \"Gloria Dei\" Rose.JPG"
+  - "File:Hybrid Tea Rose (Rosa ) 'Peace'.jpg"
+  - "File:Peace Rose - Botanic Gardens - Belfast - Northern Ireland - UK (41810488500).jpg"
+  - "File:Gloria Dei bud.JPG"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Peace%27
+  - https://bg.wikipedia.org/wiki/%D0%9C%D0%B0%D0%B4%D0%B0%D0%BC_%D0%9C%D0%B5%D0%B9%D0%BB%D0%B0%D0%BD%D0%B4
+addedAt: 2026-12-21

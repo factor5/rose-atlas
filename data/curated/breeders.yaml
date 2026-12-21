@@ -1,0 +1,16 @@
+- id: meilland
+  name: Meilland International
+  country: FR
+  website: https://www.meilland.com/
+- id: david-austin
+  name: David Austin Roses
+  country: GB
+  website: https://www.davidaustinroses.com/
+- id: kordes
+  name: W. Kordes' Söhne
+  country: DE
+  website: https://www.kordes-rosen.com/
+- id: tantau
+  name: Rosen Tantau
+  country: DE
+  website: https://www.rosen-tantau.com/

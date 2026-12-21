@@ -1,0 +1,13 @@
+# Awards as issued; the year a rose got one sits on the rose.
+- id: wfrs-hall-of-fame
+  name: { bg: Зала на славата на розите (Световна федерация на розовите общества), en: WFRS Rose Hall of Fame }
+  issuer: WFRS
+- id: rhs-agm
+  name: { bg: Награда за градинска стойност на Кралското градинарско дружество, en: RHS Award of Garden Merit }
+  issuer: RHS
+- id: adr
+  name: { bg: Сертификат ADR (Германия), en: ADR certificate }
+  issuer: ADR
+- id: aars
+  name: { bg: Избор на американските розови селекционери (AARS), en: All-America Rose Selections }
+  issuer: AARS
