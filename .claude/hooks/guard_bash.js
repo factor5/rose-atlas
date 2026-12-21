@@ -5,7 +5,7 @@
 // - force pushes of any kind, remote branch deletions, and pushes to main,
 // - commits made while on main,
 // - merges and pulls that could create a merge commit (main is linear, PRs merge by rebase).
-const { execFileSync } = require('child_process');
+import { execFileSync } from 'node:child_process';
 
 function block(why) {
   process.stderr.write(`Blocked by .claude/hooks/guard_bash.js: ${why} See CLAUDE.md, "Git and pull requests".\n`);
@@ -29,9 +29,9 @@ let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
   let cmd = '';
-  try { cmd = (JSON.parse(input).tool_input || {}).command || ''; } catch (_) { process.exit(0); }
+  try { cmd = (JSON.parse(input).tool_input || {}).command || ''; } catch { process.exit(0); }
   let branch = '';
-  try { branch = execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (_) {}
+  try { branch = execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch {}
 
   for (const part of cmd.split(/&&|\|\||;|\||\n/)) {
     let w = words(part);

@@ -2,17 +2,22 @@
 
 Розов атлас ("Rose Atlas") is an installable phone web app (PWA), in Bulgarian, for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists (Favourites, My roses, Wish list) with notes. Vite + TypeScript + Svelte 5, static files on GitHub Pages; Firebase (Google sign-in, Firestore, Storage) for personal data; the catalogue is static JSON built in this repo from openly licensed sources. `AGENTS.md` is a link to this file, so every agent reads the same rules.
 
-Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` once it exists. These rules are short on purpose; those files hold the detail.
+Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` (tests and their helpers). These rules are short on purpose; those files hold the detail.
 
-The app is not built yet: roadmap milestone 1 ("Foundation") in `docs/plan.md` sets up the app, tests and CI. Until then, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
+Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
 
-| Path (planned, see `docs/plan.md`) | What it is |
+| Path | What it is |
 |---|---|
-| `src/` | the Svelte app: screens, the catalogue store (search, filter, sort), the user store (Firestore, offline first) |
-| `bg.json` | every visible text, in Bulgarian |
-| `data/curated/*.yaml`, pipeline scripts | hand-curated rose facts and the scripts that build `catalogue.json` |
-| `DATA-LICENSES.md` | licences of the catalogue data and images |
+| `src/App.svelte`, `src/screens/`, `src/components/` | the screens (one per tab), the tab bar and shared pieces |
+| `src/lib/` | plain TypeScript logic with its Vitest tests: tabs and links (`tabs.ts`), theme choice (`theme.ts`), texts (`i18n.ts`) |
+| `src/bg.json` | every visible text, in Bulgarian, read through `t('key')` |
+| `src/app.css` | design tokens for both themes (CSS custom properties) and page basics |
+| `public/favicon.svg`, `public/icons/` | the icon drawing and its PNG sizes, rendered by `node tools/icons.mjs` |
+| `vite.config.ts` | build, base path `/rose-atlas/`, the PWA manifest and offline cache |
+| `tests/features/`, `tests/steps/` | behaviour scenarios in Bulgarian and their steps (`tests/README.md`) |
+| `.github/workflows/` | CI (`tools/check.sh` on every PR) and deploy to GitHub Pages on merge to `main` |
 | `tools/check.sh`, `tools/checks/` | the one way to verify a change |
+| Planned (milestones 2 and 4): `data/curated/*.yaml`, pipeline scripts, `DATA-LICENSES.md`, the catalogue and user stores | see `docs/plan.md` |
 
 ## Git and pull requests
 - **Every task starts on a new, descriptively named branch from the latest `origin/main`** (`git fetch origin main && git switch -c <name> origin/main`), even when the session names a fixed branch such as `ccr-…`: that branch may hold old, already-merged commits. Skill: `/new-task`.
@@ -21,11 +26,12 @@ The app is not built yet: roadmap milestone 1 ("Foundation") in `docs/plan.md` s
 - Commit subjects: `Add <feature>`, `<Screen>: <what changed>` with the screen's name (`Catalogue: filter by fragrance`, `My garden: …`), `Fix …`, `docs: …` for docs only, `tests: …` for tests only, `ci: …` for CI only. Write the decision or reason, not "update file". `tools/checks/commits.js` checks the form.
 
 ## Every app change
-- **Bulgarian only.** Every visible text goes through `bg.json`; no language switch. Rose names stay in their registered (Latin) form, with a Bulgarian transliteration as a search synonym. Dates and numbers are formatted with `Intl` for `bg-BG`.
+- **Bulgarian only.** Every visible text goes through `t('key')` and `src/bg.json`; no language switch. Rose names stay in their registered (Latin) form, with a Bulgarian transliteration as a search synonym. Dates and numbers are formatted with `Intl` for `bg-BG`.
 - **Licences.** Every catalogue image carries author, licence and source, and only CC0, CC BY, CC BY-SA or public domain are used. Never copy text or photos from HelpMeFind, ARS, RHS or breeder sites; link to them. The data build fails on missing licence data or missing Bulgarian text.
 - **Offline.** The catalogue, guides and personal lists work without network. Anything that writes personal data goes through the user store, which works offline and syncs later.
 - **Personal data** lives only in Firestore and Storage under the user's own `uid`, behind the security rules in the plan. Screens never talk to Firestore directly. Never point code, tests or prototypes at the real Firebase project; use the emulator.
-- Light and dark themes both work; check both.
+- Light and dark themes both work; check both. Colours come from the tokens in `src/app.css`, never hard-coded in a component.
+- A new file the app serves is picked up by the offline cache through the patterns in `vite.config.ts`; check that a new kind of file (a new extension, data under a new folder) is covered.
 
 ## Features
 - **No code before decisions.** `docs/plan.md` decides version 1. A new feature, or a behaviour change the plan and specs don't cover, starts with a Q&A with the author, written to `docs/specs/<feature>.md` and committed on its own as `docs: <feature> spec from the author's Q&A`; the build follows. Skill: `/feature-spec`. Bug fixes and exact instructions from the author need no spec.
@@ -34,6 +40,7 @@ The app is not built yet: roadmap milestone 1 ("Foundation") in `docs/plan.md` s
 
 ## Tests
 - Logic is tested with Vitest; what a person does on screen with Playwright BDD scenarios. Behaviour changes update or add the test in the same PR.
+- Scenarios are in Bulgarian Gherkin and run on a phone and a desktop window; see `tests/README.md`.
 - **No fixed waits.** Wait for a condition (`await expect(...)`, `expect.poll`), never `waitForTimeout`. The clock is fixed in tests.
 - Firebase is tested against the emulator only.
 - Known app bugs are marked `test.fail()` with a comment. Never skip, delete or weaken a test to get green.

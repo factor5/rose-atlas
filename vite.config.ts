@@ -1,0 +1,46 @@
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { VitePWA } from 'vite-plugin-pwa';
+import pkg from './package.json' with { type: 'json' };
+
+// Served by GitHub Pages at https://factor5.github.io/rose-atlas/
+const base = '/rose-atlas/';
+
+export default defineConfig({
+  base,
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  plugins: [
+    svelte(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      includeAssets: ['favicon.svg', 'icons/apple-touch-icon-180.png'],
+      manifest: {
+        id: base,
+        name: 'Розов атлас',
+        short_name: 'Розов атлас',
+        description: 'Каталог на розите, съвети за отглеждане и твоята градина',
+        lang: 'bg',
+        dir: 'ltr',
+        start_url: base,
+        scope: base,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FBF7F4',
+        theme_color: '#B23A5B',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // The app shell and only the Latin and Cyrillic font files: the app is Bulgarian only.
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}', '**/*-{latin,cyrillic}-*.woff2'],
+        globIgnores: ['**/*-{latin-ext,cyrillic-ext,greek,greek-ext,vietnamese}-*'],
+        navigateFallback: `${base}index.html`,
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
+});

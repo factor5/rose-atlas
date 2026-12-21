@@ -40,9 +40,9 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## In this repo
 
-The overrides below win over anything above (CLAUDE.md "Tests", and `tests/README.md` once it exists). The test stack arrives with roadmap milestone 1 in `docs/plan.md`; until then, set it up the way the plan describes rather than inventing another.
+The overrides below win over anything above (CLAUDE.md "Tests", `tests/README.md`).
 
-- **Two kinds of test.** Logic (catalogue search and filters, the data pipeline and its schema, store functions, calendar and weather rules) is tested with **Vitest** next to the code. What a person does on screen is a **Playwright BDD scenario** in a feature file, in Bulgarian screen terms. A behaviour change updates its existing test or scenario in the same PR rather than adding a near-duplicate.
+- **Two kinds of test.** Logic (catalogue search and filters, the data pipeline and its schema, store functions, calendar and weather rules) is tested with **Vitest** next to the code. What a person does on screen is a **Playwright BDD scenario** in `tests/features/*.feature`, in Bulgarian Gherkin, with steps in `tests/steps/`. A behaviour change updates its existing test or scenario in the same PR rather than adding a near-duplicate.
 - **The seams:** the screens through the Playwright step helpers (what a person taps and reads), the catalogue through its store's public functions and `catalogue.json`, the pipeline through its scripts' inputs and outputs, personal data through the user store's interface. Don't reach into a component's internals or Firestore documents past those.
 - **What earns a test:** behaviour that could break silently: search in Latin and Cyrillic, every filter, anything that writes personal data, offline use, and the pipeline's refusal of images without licence data or roses without Bulgarian text.
 - **Boundaries:** Firebase is tested against the Firebase emulator, never the real project; the clock is fixed in tests; network for catalogue images is stubbed. Don't add other mocks.
