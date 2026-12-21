@@ -44,6 +44,14 @@
   code: HP
   group: old-garden
   name: { bg: Хибридна ремонтантна, en: Hybrid Perpetual }
+- id: polyantha
+  code: Pol
+  group: modern
+  name: { bg: Полиантова роза, en: Polyantha }
+- id: hybrid-musk
+  code: HMsk
+  group: modern
+  name: { bg: Мускусен хибрид, en: Hybrid Musk }
 - id: hybrid-tea
   code: HT
   group: modern

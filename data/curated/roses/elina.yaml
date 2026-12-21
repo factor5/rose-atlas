@@ -1,0 +1,63 @@
+name: Elina
+registrationName: DICjana
+synonyms: [Peaudouce]
+bgNames: [Елина, Подус]
+class: hybrid-tea
+breeder: dickson
+year: 1983
+country: GB
+colors: [yellow, cream]
+colorDescription:
+  bg: Светложълта; в хладно време лимоненожълта, в топло – до слоновокостено кремава.
+  en: Light yellow; lemon in cool weather, ivory cream in warm weather.
+bloomForm: double
+petalCount: [17, 35]
+bloomSizeCm: [13, 15]
+fragrance: 1
+fragranceNotes: { bg: Лек., en: Light. }
+heightCm: [100, 150]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: false
+diseaseResistance: 4
+parentage: "'Nana Mouskouri' × 'Lolita'"
+awards:
+  - { award: adr, year: 1987 }
+  - { award: wfrs-hall-of-fame, year: 2006 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена от Патрик Диксън в Северна Ирландия през 1983 г.; продава се и под името
+    Peaudouce. Едрите, изящно оформени цветове растат предимно поединично на дълги, здрави стъбла и са подходящи
+    за рязане. Цветът зависи от времето: от лимоненожълт в хладно до кремав в горещо. Започва да цъфти по-късно,
+    но после почти без прекъсване. Получава знака ADR за устойчивост през 1987 г., а през 2006 г. е обявена за
+    световна любима роза.
+  en: >-
+    A hybrid tea bred by Patrick Dickson in Northern Ireland in 1983, also sold as 'Peaudouce'. The large, elegant
+    blooms grow mostly singly on long, firm stems and are good for cutting. Their colour depends on the weather,
+    from lemon in cool weather to cream in heat. It starts flowering late, but then almost without a break. ADR
+    rose in 1987 for its health, named World's Favourite Rose in 2006.
+careNotes:
+  bg: >-
+    Засадете я на слънчево и проветриво място. Подрязва се напролет, когато цъфти форзицията, до 3–5 здрави пъпки на
+    клон. Устойчива е на болести, но във влажно и задушно време може да получи брашнеста мана, а трипсът често
+    напада цветовете ѝ. В жегите поливайте обилно в основата. Студоустойчивостта ѝ е умерена: в Русе загърлете
+    основата с пръст или компост в края на ноември.
+  en: >-
+    Plant in a sunny, airy spot. Prune in spring when the forsythia flowers, to 3–5 strong buds. Disease resistant,
+    but in humid, close weather may get mildew, and thrips often attack the blooms. Water deeply at the base in hot
+    spells. Only moderately hardy: in Ruse mound up soil or compost at the base in late November.
+textStatus: draft
+wikidata: Q1329510
+images:
+  - "File:MaplewoodRoseFestival2018ElinaHybridTea.jpg"
+  - "File:MaplewoodRoseFestival2018ElinaHybridTea (cropped).jpg"
+  - "File:Rosenblüte Peaudouce alias Elina.jpg"
+  - "File:Rosa Elina 2022-07-05 5332.jpg"
+  - "File:Portland, Oregon (August 7, 2022) - 075.jpg"
+  - "File:International Rose Test Garden, Portland, Oregon (2022) - 497.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Elina%27
+  - https://de.wikipedia.org/wiki/Elina_(Rose)
+addedAt: 2026-12-21

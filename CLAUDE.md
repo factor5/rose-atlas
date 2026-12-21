@@ -4,7 +4,7 @@
 
 Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` (tests and their helpers). These rules are short on purpose; those files hold the detail.
 
-Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. Milestone 2 ("Catalogue data") is under way (`docs/specs/catalogue-data.md`): the schema, the pipeline and the first roses. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
+Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. Milestone 2 ("Catalogue data") is built (`docs/specs/catalogue-data.md`): the schema, the pipeline and 50 curated roses. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
 
 | Path | What it is |
 |---|---|

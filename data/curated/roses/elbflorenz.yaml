@@ -1,0 +1,59 @@
+name: Elbflorenz
+registrationName: MEIclusif
+synonyms: [Line Renaud, Alive, Dee-Lish, Forget-Me-Not, Sweet Parfum de Provence, Tchekhov]
+bgNames: [Елбфлоренц, Елбфлоренция, Лин Рено]
+class: hybrid-tea
+breeder: meilland
+year: 2006
+country: FR
+colors: [pink]
+colorDescription:
+  bg: Старинно розово до наситено розово-червено, често с тънък светъл ръб на венчелистчетата.
+  en: Old rose to deep pink-red, often with a thin pale edge to the petals.
+bloomForm: very-double
+bloomSizeCm: [9, 10]
+fragrance: 4
+fragranceNotes: { bg: "Силен: цитрус, малина и кайсия с аромат на дамаска роза.", en: "Strong: citrus, raspberry and apricot with a damask-rose scent." }
+heightCm: [80, 120]
+widthCm: [60, 80]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+diseaseResistance: 4
+parentage: "'Aachener Dom' × ('Louis de Funès' × 'Graham Thomas')"
+awards:
+  - { award: adr, year: 2007 }
+description:
+  bg: >-
+    Чайно-хибридна роза на Ален Мейан, пусната през 2006 г.; във Франция се продава като 'Line Renaud', на
+    името на френската актриса, а германското име идва от прякора на Дрезден. Гъсто изпълнените цветове
+    напомнят старинна роза или божур и имат силен плодов аромат, отличаван с награди за аромат в няколко страни.
+    Венчелистчетата са плътни и издържат на дъжд, а във ваза цветът трае около седмица. Изправен храст до 120 см
+    с едри, здрави листа.
+  en: >-
+    A hybrid tea by Alain Meilland, introduced in 2006; sold in France as 'Line Renaud' after the French actress,
+    while the German name comes from Dresden's nickname. The densely filled blooms recall an old rose or a peony
+    and have a strong fruity scent that has won fragrance awards in several countries. The firm petals stand up to
+    rain and a cut stem lasts about a week. An upright bush to 120 cm with large, healthy leaves.
+careNotes:
+  bg: >-
+    Засадете я на слънце, близо до място за сядане, за да се усеща ароматът. Напролет, когато цъфти форзицията,
+    клоните се съкращават до 3–5 здрави пъпки; прекалено дългите летни издънки се скъсяват. В жегите поливайте
+    обилно в основата и мулчирайте. Листата са здрави, но при влажно време наглеждайте за черни петна. В Русе
+    основата се загърля с пръст или компост в края на ноември.
+  en: >-
+    Plant in sun near a seat so the scent can be enjoyed. In spring, when the forsythia flowers, cut stems back to
+    3–5 strong buds; shorten over-long summer shoots. Water deeply at the base and mulch in the heat. Healthy
+    leaves, but watch for black spot in wet weather. In Ruse mound up the base with soil or compost in late November.
+textStatus: draft
+wikidata: Q16867635
+images:
+  - "File:Rosa Line Renaud in Parc de la Tete d'Or (2).jpg"
+  - "File:Rosa Line Renaud in Parc de la Tete d'Or (4).jpg"
+  - "File:Rosa Line Renaud.jpg"
+  - "File:Rosa 'Elbflorenz' kz02.jpg"
+  - "File:Rosa Elbflorenz 2019-06-05 7731.jpg"
+  - "File:Elbflorenz im Rosengarten Dresden.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Elbflorenz_(Rose)
+addedAt: 2026-12-21

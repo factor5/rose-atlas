@@ -1,0 +1,59 @@
+name: Heidetraum
+registrationName: NOAtraum
+synonyms: [Flower Carpet, Pink Flower Carpet, Emera, Blooming Carpet, Floral Carpet]
+bgNames: [Хайдетраум, Флауър Карпет]
+class: groundcover
+breeder: noack
+year: 1989
+country: DE
+colors: [pink]
+colorDescription:
+  bg: Червени пъпки, които се разтварят в карминово до наситено розово и избледняват към лилаво-розово.
+  en: Red buds opening carmine to deep pink and fading to lilac-pink.
+bloomForm: semi-double
+fragrance: 1
+heightCm: [50, 80]
+widthCm: [80, 120]
+habit: groundcover
+repeatFlowering: continuous
+shadeTolerant: false
+diseaseResistance: 5
+parentage: "'Immensee' × 'Amanda'"
+awards:
+  - { award: adr, year: 1990 }
+  - { award: wfrs-hall-of-fame, year: 2022 }
+description:
+  bg: >-
+    Почвопокривна роза на германския селекционер Вернер Ноак от 1989 г., известна в англоговорящите страни като
+    Flower Carpet. Цъфти непрекъснато от лятото до есента, на големи гроздове до двайсет полуизпълнени цвята.
+    Лъскавите тъмнозелени листа е наследила от Rosa wichurana и са много устойчиви на болести. Става за бордюр,
+    за покриване на склон, като малък храст в леха или присадена на стъбло. През 2022 г. влиза в Залата на славата
+    на розите.
+  en: >-
+    A ground-cover rose from the German breeder Werner Noack, introduced in 1989 and known in English-speaking
+    countries as Flower Carpet. It flowers continuously from summer to autumn in large clusters of up to twenty
+    semi-double blooms. Its glossy dark green leaves come from Rosa wichurana and are highly disease resistant.
+    Good for edging, covering a slope, as a small shrub in a bed or grafted as a standard. In the Rose Hall of Fame
+    since 2022.
+careNotes:
+  bg: >-
+    Засажда се на слънчево място, на 50–60 см една от друга за плътен килим. Напролет, когато цъфти форзицията,
+    храстите се скъсяват с около половината; може и с ножица за жив плет. Не изисква пръскане: устойчива е на
+    черни петна, брашнеста мана и ръжда. В горещото лято на Русе поливайте в основата и мулчирайте, за да не
+    изсъхва почвата. Студоустойчива, без нужда от зимна защита.
+  en: >-
+    Plant in sun, 50–60 cm apart for a dense carpet. In spring, when the forsythia flowers, cut the plants back by
+    about half; hedge shears will do. No spraying needed: resistant to black spot, mildew and rust. In hot Ruse
+    summers water at the base and mulch so the soil does not dry out. Hardy; needs no winter protection.
+textStatus: draft
+wikidata: Q1594257
+images:
+  - "File:Rosa Heidetraum 2017-09-29 6129.jpg"
+  - "File:Rosa Heidetraum 2018-07-15 6153.jpg"
+  - "File:Rosa Heidetraum 2017-09-29 6135.jpg"
+  - "File:Rosa Heidetraum 2017-09-29 6131.jpg"
+  - "File:Rosa Heidetraum 2017-09-29 6134.jpg"
+  - "File:Rosa Heidetraum 2018-07-10 5817.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Heidetraum_(Rose)
+addedAt: 2026-12-21

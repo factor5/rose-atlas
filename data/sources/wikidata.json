@@ -1,4 +1,52 @@
 {
+  "Q10636265": {
+    "commonsCategory": "Rosa 'Rosa Mundi'",
+    "labels": {
+      "bg": "Rosa 'Rosa Mundi'",
+      "en": "Rosa 'Rosa Mundi'"
+    },
+    "wikipedia": {}
+  },
+  "Q1251399": {
+    "commonsCategory": "Rosa 'Double Delight'",
+    "labels": {
+      "bg": "Rosa ‘Double Delight’",
+      "en": "Rosa 'Double Delight'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Double_Delight%27"
+    }
+  },
+  "Q1329510": {
+    "commonsCategory": "Rosa 'Elina'",
+    "labels": {
+      "bg": "Rosa ‘Elina’",
+      "en": "Rosa 'Elina'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Elina%27"
+    }
+  },
+  "Q134801": {
+    "commonsCategory": "Rosa foetida",
+    "labels": {
+      "bg": "Rosa foetida",
+      "en": "Rosa foetida"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_foetida"
+    }
+  },
+  "Q140415": {
+    "commonsCategory": "Rosa banksiae",
+    "labels": {
+      "bg": "Rosa banksiae",
+      "en": "Rosa banksiae"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_banksiae"
+    }
+  },
   "Q146066": {
     "commonsCategory": "Rosa canina",
     "labels": {
@@ -9,6 +57,34 @@
       "bg": "https://bg.wikipedia.org/wiki/%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B0_%D1%88%D0%B8%D0%BF%D0%BA%D0%B0",
       "en": "https://en.wikipedia.org/wiki/Rosa_canina"
     }
+  },
+  "Q1512702": {
+    "commonsCategory": "Rosa 'New Dawn'",
+    "labels": {
+      "bg": "Rosa ‘New Dawn’",
+      "en": "Rosa 'New Dawn'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27New_Dawn%27"
+    }
+  },
+  "Q1515770": {
+    "commonsCategory": "Rosa 'Gertrude Jekyll'",
+    "labels": {
+      "bg": "Rosa ‘Gertrude Jekyll’",
+      "en": "Rosa ‘Gertrude Jekyll’"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Gertrude_Jekyll%27"
+    }
+  },
+  "Q1531986": {
+    "commonsCategory": "Rosa 'Gloire de Dijon'",
+    "labels": {
+      "bg": "Rosa ‘Gloire de Dijon’",
+      "en": "Rosa 'Gloire de Dijon'"
+    },
+    "wikipedia": {}
   },
   "Q1532080": {
     "commonsCategory": "Rosa 'Mme A. Meilland'",
@@ -21,6 +97,16 @@
       "en": "https://en.wikipedia.org/wiki/Rosa_%27Peace%27"
     }
   },
+  "Q1534854": {
+    "commonsCategory": "Rosa 'Golden Celebration'",
+    "labels": {
+      "bg": "Rosa ‘Golden Celebration’",
+      "en": "Rosa 'Golden Celebration'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Golden_Celebration%27"
+    }
+  },
   "Q1541976": {
     "commonsCategory": "Rosa 'Graham Thomas'",
     "labels": {
@@ -31,12 +117,243 @@
       "en": "https://en.wikipedia.org/wiki/Rosa_%27Graham_Thomas%27"
     }
   },
+  "Q157668": {
+    "commonsCategory": "Rosa gallica",
+    "labels": {
+      "bg": "галска роза",
+      "en": "Rosa gallica"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%93%D0%B0%D0%BB%D1%81%D0%BA%D0%B0_%D1%80%D0%BE%D0%B7%D0%B0",
+      "en": "https://en.wikipedia.org/wiki/Rosa_gallica"
+    }
+  },
+  "Q158359": {
+    "commonsCategory": "Rosa spinosissima",
+    "labels": {
+      "bg": "Бодлива шипка",
+      "en": "Rosa spinosissima"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%91%D0%BE%D0%B4%D0%BB%D0%B8%D0%B2%D0%B0_%D1%88%D0%B8%D0%BF%D0%BA%D0%B0",
+      "en": "https://en.wikipedia.org/wiki/Rosa_pimpinellifolia"
+    }
+  },
+  "Q158929": {
+    "commonsCategory": "Rosa glauca",
+    "labels": {
+      "bg": "сива роза",
+      "en": "Rosa glauca"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_glauca"
+    }
+  },
+  "Q15919292": {
+    "commonsCategory": "Rosa 'Mary Rose'",
+    "labels": {
+      "bg": "Rosa ‘Mary Rose’",
+      "en": "Rosa 'Mary Rose'"
+    },
+    "wikipedia": {}
+  },
+  "Q1594257": {
+    "commonsCategory": "Rosa 'Heidetraum'",
+    "labels": {
+      "bg": "Rosa ‘Heidetraum’",
+      "en": "Rosa 'Heidetraum'"
+    },
+    "wikipedia": {}
+  },
+  "Q16626285": {
+    "commonsCategory": "Rosa 'Constance Spry'",
+    "labels": {
+      "bg": "Rosa ‘Constance Spry’",
+      "en": "Rosa 'Constance Spry'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Constance_Spry%27"
+    }
+  },
+  "Q16626359": {
+    "commonsCategory": "Rosa 'Just Joey'",
+    "labels": {
+      "bg": "Rosa ‘Just Joey’",
+      "en": "Rosa 'Just Joey'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Just_Joey%27"
+    }
+  },
+  "Q16867635": {
+    "commonsCategory": "Rosa 'Line Renaud'",
+    "labels": {
+      "bg": "Rosa ‘Line Renaud’",
+      "en": "Rosa 'Meiclusif'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Meiclusif%27"
+    }
+  },
+  "Q1956810": {
+    "commonsCategory": "Rosa 'Queen Elizabeth'",
+    "labels": {
+      "bg": "Rosa ‘Queen Elizabeth’",
+      "en": "Rosa 'Queen Elizabeth'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Queen_Elizabeth%27"
+    }
+  },
+  "Q2050490": {
+    "commonsCategory": "Rosa 'Papa Meilland'",
+    "labels": {
+      "bg": "Rosa ‘Papa Meilland’",
+      "en": "Rosa 'Papa Meilland'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Papa_Meilland%27"
+    }
+  },
+  "Q2304833": {
+    "commonsCategory": "Rosa 'Souvenir de la Malmaison'",
+    "labels": {
+      "bg": "Rosa ‘Souvenir de la Malmaison’",
+      "en": "Rosa 'Souvenir de la Malmaison'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Souvenir_de_la_Malmaison%27"
+    }
+  },
+  "Q247578": {
+    "commonsCategory": "Rosa 'Zéphirine Drouhin'",
+    "labels": {
+      "bg": "Rosa ‘Zéphirine Drouhin’",
+      "en": "Rosa 'Zéphirine Drouhin'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Zephirine_Drouhin%27"
+    }
+  },
   "Q25474876": {
     "labels": {
       "bg": "Казанлъшка роза"
     },
     "wikipedia": {
       "bg": "https://bg.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%BB%D1%8A%D1%88%D0%BA%D0%B0_%D1%80%D0%BE%D0%B7%D0%B0"
+    }
+  },
+  "Q2600186": {
+    "commonsCategory": "Rosa 'Yesterday'",
+    "labels": {
+      "bg": "Rosa ‘Yesterday’",
+      "en": "Rosa 'Tapis d'Orient'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Yesterday%27"
+    }
+  },
+  "Q2639274": {
+    "commonsCategory": "Rosa 'Albertine'",
+    "labels": {
+      "bg": "Rosa ‘Albertine’",
+      "en": "Rosa 'Albertine'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Albertine%27"
+    }
+  },
+  "Q28925502": {
+    "commonsCategory": "Rosa 'Sirius'",
+    "labels": {
+      "bg": "Rosa ‘Sirius’",
+      "en": "Rosa 'Sirius'"
+    },
+    "wikipedia": {}
+  },
+  "Q2960642": {
+    "commonsCategory": "Rosa 'Charles de Mills'",
+    "labels": {
+      "bg": "Rosa ‘Charles de Mills’",
+      "en": "Rosa 'Charles de Mills'"
+    },
+    "wikipedia": {}
+  },
+  "Q3275287": {
+    "commonsCategory": "Rosa 'Madame Isaac Pereire'",
+    "labels": {
+      "bg": "Rosa ‘Madame Isaac Pereire’",
+      "en": "Rosa 'Madame Isaac Pereire'"
+    },
+    "wikipedia": {}
+  },
+  "Q329915": {
+    "commonsCategory": "Rosa 'Abraham Darby'",
+    "labels": {
+      "bg": "Rosa ‘Abraham Darby’",
+      "en": "Rosa 'Abraham Darby'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Abraham_Darby%27"
+    }
+  },
+  "Q3316956": {
+    "commonsCategory": "Rosa 'Mister Lincoln'",
+    "labels": {
+      "bg": "Rosa ‘Mister Lincoln’",
+      "en": "Rosa 'Mister Lincoln'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Mister_Lincoln%27"
+    }
+  },
+  "Q4048479": {
+    "commonsCategory": "Rosa 'Heritage'",
+    "labels": {
+      "bg": "Rosa ‘Heritage’",
+      "en": "Rosa 'Heritage'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Heritage%27"
+    }
+  },
+  "Q4048508": {
+    "commonsCategory": "Rosa 'Princess Alexandra of Kent'",
+    "labels": {
+      "bg": "Rosa ’Princess Alexandra of Kent’",
+      "en": "Rosa 'Princess Alexandra of Kent'"
+    },
+    "wikipedia": {}
+  },
+  "Q478530": {
+    "commonsCategory": "Rosa × alba",
+    "labels": {
+      "bg": "Бяла маслодайна роза",
+      "en": "Rosa × alba"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%91%D1%8F%D0%BB%D0%B0_%D0%BC%D0%B0%D1%81%D0%BB%D0%BE%D0%B4%D0%B0%D0%B9%D0%BD%D0%B0_%D1%80%D0%BE%D0%B7%D0%B0",
+      "en": "https://en.wikipedia.org/wiki/Rosa_%C3%97_alba"
+    }
+  },
+  "Q488088": {
+    "commonsCategory": "Rosa 'Ingrid Bergman'",
+    "labels": {
+      "bg": "Rosa ‘Ingrid Bergman’",
+      "en": "Rosa 'Ingrid Bergman'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Ingrid_Bergman%27"
+    }
+  },
+  "Q488716": {
+    "commonsCategory": "Rosa 'Schneewittchen'",
+    "labels": {
+      "bg": "Rosa ‘Schneewittchen’",
+      "en": "Rosa 'Korbin'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27KORbin%27"
     }
   },
   "Q489991": {
@@ -47,6 +364,106 @@
     },
     "wikipedia": {
       "en": "https://en.wikipedia.org/wiki/Rosa_%27Eden%27"
+    }
+  },
+  "Q52634165": {
+    "commonsCategory": "Rosa 'Sympathie'",
+    "labels": {
+      "bg": "Rosa ‘Sympathie’",
+      "en": "Rosa 'Sympathie'"
+    },
+    "wikipedia": {}
+  },
+  "Q634975": {
+    "commonsCategory": "Rosa rugosa",
+    "labels": {
+      "bg": "Азиатска шипка",
+      "en": "Rosa rugosa"
+    },
+    "wikipedia": {
+      "bg": "https://bg.wikipedia.org/wiki/%D0%90%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B0_%D1%88%D0%B8%D0%BF%D0%BA%D0%B0",
+      "en": "https://en.wikipedia.org/wiki/Rosa_rugosa"
+    }
+  },
+  "Q64030614": {
+    "commonsCategory": "Rosa 'Mme Hardy'",
+    "labels": {
+      "en": "Rosa 'Madame Hardy'"
+    },
+    "wikipedia": {}
+  },
+  "Q66738067": {
+    "commonsCategory": "Rosa 'Duftwolke'",
+    "labels": {
+      "bg": "Rosa ‘Fragrant Cloud’",
+      "en": "Rosa 'Fragrant Cloud'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Fragrant_Cloud%27"
+    }
+  },
+  "Q67079998": {
+    "commonsCategory": "Rosa 'Aspirin Rose'",
+    "labels": {
+      "bg": "Rosa ‘Aspirin’",
+      "en": "Rosa 'Aspirin Rose'"
+    },
+    "wikipedia": {}
+  },
+  "Q7367000": {
+    "commonsCategory": "Rosa 'Old Blush'",
+    "labels": {
+      "bg": "Rosa ‘Old Blush’",
+      "en": "Rosa 'Old Blush'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Old_Blush%27"
+    }
+  },
+  "Q83665720": {
+    "commonsCategory": "Rosa 'Munstead Wood'",
+    "labels": {
+      "bg": "Rosa ‘Munstead Wood’",
+      "en": "Rosa 'Munstead Wood'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Munstead_Wood%27"
+    }
+  },
+  "Q83670151": {
+    "commonsCategory": "Rosa 'Lady of Shalott'",
+    "labels": {
+      "bg": "Rosa ’Lady of Shalott’",
+      "en": "Rosa 'Lady of Shalott'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Lady_of_Shalott%27"
+    }
+  },
+  "Q83670343": {
+    "commonsCategory": "Rosa 'Francis Meilland'",
+    "labels": {
+      "bg": "Rosa ‘Schloss Ippenburg’",
+      "en": "Rosa 'Schloss Ippenburg'"
+    },
+    "wikipedia": {}
+  },
+  "Q83671945": {
+    "commonsCategory": "Rosa 'The Generous Gardener'",
+    "labels": {
+      "bg": "Rosa ‘The Generous Gardener’",
+      "en": "Rosa 'The Generous Gardener'"
+    },
+    "wikipedia": {}
+  },
+  "Q892476": {
+    "commonsCategory": "Rosa 'Bonica 82'",
+    "labels": {
+      "bg": "Rosa ‘Bonica 82’",
+      "en": "Rosa 'Bonica 82'"
+    },
+    "wikipedia": {
+      "en": "https://en.wikipedia.org/wiki/Rosa_%27Bonica_82%27"
     }
   }
 }

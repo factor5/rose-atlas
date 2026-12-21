@@ -245,7 +245,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
    - Create the repo, Vite + Svelte + TypeScript app, design tokens for both themes, fonts, bottom tab bar with empty screens.
    - PWA manifest, icons, service worker; deploy to GitHub Pages; CI with lint, unit tests and Playwright smoke test; protected main.
    - Done when: the empty app installs on Android and works offline.
-2. **Catalogue data**
+2. **Catalogue data** (built 2026-12-21; spec: [catalogue-data](specs/catalogue-data.md))
    - Schema (zod), pipeline scripts, first 50 curated roses with licensed images and credits.
    - Done when: `npm run build:data` produces a valid `catalogue.json` and fails on missing licences.
 3. **Catalogue UI**

@@ -1,0 +1,48 @@
+name: Rosa × alba
+synonyms: [Rosa alba, White rose of York]
+bgNames: [Бяла маслодайна роза, Бяла роза, Роза алба]
+class: alba
+colors: [white]
+colorDescription:
+  bg: Бяла; при някои сортове от групата – бледорозова.
+  en: White; pale pink in some cultivars of the group.
+bloomForm: semi-double
+fragrance: 3
+fragranceNotes: { bg: Сладък и приятен., en: Sweet and pleasant. }
+heightCm: [150, 200]
+widthCm: [120, 180]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: true
+diseaseResistance: 4
+description:
+  bg: >-
+    Една от най-старите градински рози: отглеждана е в Европа още от древността, а произходът ѝ остава неясен.
+    Висок храст с извити клони и сивкавозелени листа, който цъфти веднъж в годината, през юни и юли, с
+    ароматни бели цветове. От цветовете ѝ може да се добива розово масло, затова в България е известна като бялата
+    маслодайна роза. В Англия полуизпълнената ѝ форма е „бялата роза на
+    Йорк“, символът на дома Йорк.
+  en: >-
+    One of the oldest garden roses: grown in Europe since ancient times, of uncertain origin. A tall shrub with
+    arching stems and grey-green leaves, flowering once a year, in June and July, with fragrant white blooms. It
+    flowers can give rose oil, which is why in Bulgaria it is known as the white oil rose. In England its semi-double form is the "white rose of York", emblem of the House of York.
+careNotes:
+  bg: >-
+    Издръжлива на студ и болести и непретенциозна – подходяща за Русе. Расте на слънце, но понася и полусянка.
+    Цъфти на миналогодишните клони, затова се подрязва след цъфтежа: изрязват се най-старите клони от основата
+    и се скъсяват прекалено дългите. След като се вкорени, понася добре суша, но в продължителни жеги е добре да
+    се полее обилно. Подходяща за самостоятелен храст или за жив плет.
+  en: >-
+    Hardy against cold and disease and undemanding, well suited to Ruse. Grows in sun but takes part shade. It
+    flowers on last year's wood, so prune after flowering: cut the oldest stems at the base and shorten over-long
+    ones. Drought-tolerant once established, but water deeply in long heat waves. Good as a single shrub or a hedge.
+textStatus: draft
+wikidata: Q478530
+images:
+  - "File:Rosa x alba - Flickr - S. Rae.jpg"
+  - "File:Alba Hätge, Rose Garden in Reinhausen-Gleichen.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%C3%97_alba
+  - https://de.wikipedia.org/wiki/Rosa_alba
+addedAt: 2026-12-21

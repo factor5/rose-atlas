@@ -1,0 +1,61 @@
+name: Gloire de Dijon
+synonyms: [Old Glory, Glory John]
+bgNames: [Глоар дьо Дижон, Глоар де Дижон, Славата на Дижон]
+class: tea
+breeder: jacotot
+year: 1853
+country: FR
+colors: [cream, yellow, apricot]
+colorDescription:
+  bg: Бежово-жълта, в средата и от опаката страна със сьомговорозов до златисто-оранжев отблясък.
+  en: Buff-yellow, with a salmon-pink to golden-orange glow at the centre and on the reverse.
+bloomForm: very-double
+fragrance: 3
+fragranceNotes: { bg: Силен аромат на чаена роза., en: Strong tea-rose scent. }
+heightCm: [300, 500]
+widthCm: [200, 300]
+habit: climber
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: true
+awards:
+  - { award: wfrs-hall-of-fame, year: 1988 }
+parentage: Probably 'Desprez à Fleurs Jaunes' × 'Souvenir de la Malmaison'
+description:
+  bg: >-
+    Катерлива чайна роза, открита през 1853 г. като случаен сеянец при френския селекционер Анри Жакото в Дижон.
+    Смята се, че родителите ѝ са нуазетовата роза 'Desprez à Fleurs Jaunes' и бурбонската 'Souvenir de la Malmaison',
+    затова понякога я причисляват и към тези групи. Гъсто изпълнените, леко чашковидни цветове са бежово-жълти със
+    сьомгов до оранжев оттенък и силен аромат на чаена роза. Цъфти рано и след това на няколко вълни до сланите.
+    Важна е за създаването на модерните рози и от 1988 г. е в Залата на славата на старинните рози.
+  en: >-
+    A climbing tea rose found in 1853 as a chance seedling by the French breeder Henri Jacotot in Dijon. Its parents
+    are thought to be the noisette 'Desprez à Fleurs Jaunes' and the bourbon 'Souvenir de la Malmaison', so it is
+    sometimes listed in those groups too. Densely filled, slightly cupped buff-yellow blooms with a salmon to orange
+    glow and a strong tea-rose scent. It flowers early and then in several flushes until frost. Important in the
+    making of modern roses; in the Old Rose Hall of Fame since 1988.
+careNotes:
+  bg: >-
+    Засажда се до стена, ограда или пергола със здрава опора; източна или защитена южна стена е добро място, а
+    понася и по-малко слънце. Главните клони се водят хоризонтално или ветрилообразно, а напролет, когато цъфти
+    форзицията, страничните клонки се скъсяват до 2–3 пъпки. Цветовете не понасят дъжд, но издържат дълго във
+    ваза. Издържа до около −23 °C, затова в Русе основата се загърля за зимата, а в много студени зими клоните
+    може да се завият с агрил. В летните жеги се полива обилно в основата.
+  en: >-
+    Plant against a wall, fence or pergola with strong support; an east wall or a sheltered south wall suits it,
+    and it tolerates less sun. Train main stems horizontally or in a fan, and in spring when the forsythia flowers
+    shorten side shoots to 2–3 buds. The blooms dislike rain but last well in a vase. Hardy to about −23 °C, so in
+    Ruse mound up the base for winter and in very cold winters wrap the stems in fleece. Water deeply at the base
+    in summer heat.
+textStatus: draft
+wikidata: Q1531986
+images:
+  - "File:Charlecote Park Rosa Gloire de Dijon Gatehouse rose Warwickshire England 01.jpg"
+  - "File:Charlecote Park Rosa Gloire de Dijon Gatehouse rose Warwickshire England 04.jpg"
+  - "File:Charlecote Park Rosa Gloire de Dijon Gatehouse rose Warwickshire England 02.jpg"
+  - "File:Rosa Gloire de Dijon North Yorkshire 20 July 2023 (4).JPG"
+  - "File:Charlecote Park Rosa Gloire de Dijon Gatehouse rose Warwickshire England 03.jpg"
+  - "File:Favourite flowers of garden and greenhouse (Pl. 74) (7789128938).jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Gloire_de_Dijon_(Rose)
+addedAt: 2026-12-21

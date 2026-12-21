@@ -1,0 +1,57 @@
+name: Lady of Shalott
+registrationName: AUSnyson
+synonyms: []
+bgNames: [Лейди ъф Шалот, Лейди оф Шалот, Дамата от Шалот]
+class: english
+breeder: david-austin
+year: 2009
+country: GB
+colors: [apricot, orange, yellow]
+colorDescription:
+  bg: Кайсиево-оранжева със сьомгови оттенъци и златистожълта опака страна на венчелистчетата; пъпките са оранжевочервени.
+  en: Apricot-orange with salmon hues and a golden-yellow petal reverse; the buds are orange-red.
+bloomForm: very-double
+bloomSizeCm: [7, 8]
+fragrance: 3
+fragranceNotes: { bg: "Силен, плодов, с нотка на карамфил.", en: "Strong, fruity, with a hint of clove." }
+heightCm: [90, 120]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+awards:
+  - { award: rhs-agm, year: 2012 }
+description:
+  bg: >-
+    Английска роза на Дейвид Остин, пусната в продажба във Великобритания през 2009 г. Носи името на героинята от
+    поемата на Алфред Тенисън. Оранжевочервените пъпки се разтварят в топчести, гъсто изпълнени цветове с над 40
+    венчелистчета, в кайсиево и сьомгово, със златиста опака страна. Цъфти на малки гроздове на вълни през целия
+    сезон, а младите листа са червеникаво-бронзови. През 2012 г. получава наградата за градинска стойност на
+    Кралското градинарско дружество, а през 2017 г. и американската награда American Garden Rose Selections.
+  en: >-
+    A David Austin English rose, introduced in Britain in 2009 and named after the heroine of Tennyson's poem.
+    Orange-red buds open to globular, very full flowers of over 40 petals in apricot and salmon with a golden
+    reverse. It flowers in small clusters in flushes all season; young leaves are red-bronze. It received the RHS
+    Award of Garden Merit in 2012 and the American Garden Rose Selections award in 2017.
+careNotes:
+  bg: >-
+    Засажда се на слънчево място, но в Русе сянка в най-горещите следобедни часове пази цвета от избледняване.
+    Подрязва се напролет, когато цъфти форзицията, с около една трета, а през лятото се махат прецъфтелите цветове,
+    за да цъфти отново. В жегите се полива обилно в основата, веднъж-два пъти седмично, и се мулчира. При дълъг
+    дъжд цветовете може да не се разтворят добре. За зимата е достатъчно загърляне с пръст или компост.
+  en: >-
+    Plant in sun, but in Ruse shade in the hottest afternoon hours keeps the colour from fading. Prune by about a
+    third in spring when the forsythia flowers, and deadhead in summer for repeat flowers. Water deeply at the base
+    once or twice a week in heat and mulch. In long rain the blooms may ball. Mound up soil or compost for winter.
+textStatus: draft
+wikidata: Q83670151
+images:
+  - "File:Rosa 'Lady of Shalott' 3.jpg"
+  - "File:Rosa 'Lady of Shalott' 1.jpg"
+  - "File:Rosa 'Lady of Shalott' 6.jpg"
+  - "File:Rosa 'Lady of Shalott' 2.jpg"
+  - "File:International Rose Test Garden, Portland, Oregon (2022) - 107.jpg"
+  - "File:Rose, Lady of Shalott, バラ, レディ オブ シャーロット, (23809753545).jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Lady_of_Shalott%27
+addedAt: 2026-12-21

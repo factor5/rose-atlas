@@ -1,0 +1,51 @@
+name: Princess Alexandra of Kent
+registrationName: AUSmerchant
+synonyms: []
+bgNames: [Принцеса Александра Кентска, Принцес Александра ъф Кент, Принцеса Александра]
+class: english
+breeder: david-austin
+year: 2007
+country: GB
+colors: [pink]
+colorDescription:
+  bg: Топло, наситено розово, малко по-светло към външните венчелистчета.
+  en: Warm, rich pink, a little paler on the outer petals.
+bloomForm: very-double
+fragrance: 3
+fragranceNotes: { bg: "Силен, на чаена роза, който с времето преминава към лимон.", en: "Strong tea-rose scent that turns lemony with time." }
+heightCm: [90, 120]
+widthCm: [75, 90]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+description:
+  bg: >-
+    Английска роза на Дейвид Остин, кръстена на принцеса Александра Кентска, братовчедка на кралица Елизабет II.
+    Цветовете са едри, чашковидни и гъсто изпълнени с венчелистчета, в топло розово. Ароматът е силен, отначало
+    на чаена роза, а по-късно с лимонови нотки. Образува закръглен храст със средна височина, подходящ за лехи
+    и предни редове.
+  en: >-
+    A David Austin English rose named after Princess Alexandra of Kent, a cousin of Queen Elizabeth II. Large,
+    cupped, densely petalled blooms in warm pink. The scent is strong, tea-rose at first and later lemony. A
+    rounded shrub of medium height, good for beds and the front of borders.
+careNotes:
+  bg: >-
+    Обича слънце сутрин и лека сянка в горещите летни следобеди в Русе. Подрязва се напролет, когато цъфти
+    форзицията, с около една трета, а прецъфтелите цветове се махат през лятото. В жегите се полива обилно в
+    основата и почвата се мулчира. Тежките цветове може да се наведат след дъжд. За зимата се загърля с пръст
+    или компост.
+  en: >-
+    Likes morning sun and light shade on hot summer afternoons. Prune by about a third in spring when the forsythia
+    flowers, and deadhead in summer. Water deeply at the base in heat and mulch. The heavy blooms may nod after
+    rain. Mound up soil or compost for winter.
+textStatus: draft
+wikidata: Q4048508
+images:
+  - "File:New York Botanical Garden (8076048243).jpg"
+  - "File:Rosa Princess Alexandra of Kent 2019-06-07 1317.jpg"
+  - "File:Rosa 'Princess Alexandra of Kent' kz01.jpg"
+  - "File:Rose, Princess Alexandra of Kent, バラ, プリンセス アレキサンドラ オブ ケント, (15200340484).jpg"
+  - "File:Rosa Princess Alexandra of Kent 2019-06-04 6075.jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Princess_Alexandra_of_Kent%27
+addedAt: 2026-12-21

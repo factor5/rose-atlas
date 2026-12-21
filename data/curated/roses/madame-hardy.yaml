@@ -1,0 +1,52 @@
+name: Madame Hardy
+synonyms: [Mme Hardy, Félicité Hardy]
+bgNames: [Мадам Арди, Мадам Харди, Фелисите Арди]
+class: damask
+breeder: hardy
+country: FR
+colors: [white]
+colorDescription:
+  bg: Чисто бяла, понякога с лек розов оттенък в пъпка, и със зелено „око“ в средата на цвета.
+  en: Pure white, sometimes faintly blushed in bud, with a green eye at the centre.
+bloomForm: very-double
+fragrance: 3
+fragranceNotes: { bg: "Силен, с лимонови нотки.", en: "Strong, with a lemony note." }
+heightCm: [150, 180]
+widthCm: [120, 150]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+description:
+  bg: >-
+    Създадена около 1832 г. от Жюлиен-Александър Арди, главен градинар на Люксембургската градина в Париж, и
+    кръстена на съпругата му Фелисите. Една от най-красивите бели старинни рози: плоските цветове са гъсто
+    изпълнени, подредени на четвъртини, със зелено „око“ в средата. Цъфти веднъж, обилно, в края на май и юни.
+    Висок, изправен храст със свежи зелени листа.
+  en: >-
+    Raised around 1832 by Julien-Alexandre Hardy, head gardener of the Luxembourg Garden in Paris, and named after
+    his wife Félicité. One of the finest white old roses: flat, densely filled, quartered blooms with a green eye.
+    It flowers once, generously, in late May and June. A tall, upright shrub with fresh green leaves.
+careNotes:
+  bg: >-
+    Издръжлива и подходяща за студените зими в Русе, не иска зимна защита. Засажда се на слънце, в добре
+    дренирана почва. Цъфти на миналогодишните клони, затова се подрязва след цъфтежа: махат се старите клони и се
+    скъсяват дългите. След като се вкорени, понася доста добре суша, но ако в жегите се полива в основата, храстът
+    остава по-здрав. Дългите клони може да се нуждаят от опора, за да не полегнат под тежестта на цветовете.
+  en: >-
+    Hardy and fine for Ruse winters without protection. Plant in sun and well-drained soil. It flowers on last
+    year's wood, so prune after flowering: remove old stems and shorten long ones. Fairly drought-tolerant once
+    established, but watering at the base in heat keeps it healthier. Long stems may need support under the weight
+    of the flowers.
+textStatus: draft
+wikidata: Q64030614
+images:
+  - "File:Rosa Mme Hardy 2017-05-31 1764.jpg"
+  - "File:Rosa Mme Hardy 2017-05-31 1765.jpg"
+  - "File:Rosa Mme Hardy 2017-05-31 1770.jpg"
+  - "File:Rosa Mme Hardy 2017-05-31 1769.jpg"
+  - "File:Rosa Mme Hardy 2017-05-31 1768.jpg"
+  - "File:Rosa Damascena 'Felicite Hardy'.jpg"
+sources:
+  - https://commons.wikimedia.org/wiki/Category:Rosa_%27Mme_Hardy%27
+addedAt: 2026-12-21

@@ -1,0 +1,57 @@
+name: Aspirin-Rose
+registrationName: TANiripsa
+synonyms: [Aspirin, Aspirin Rose, Glacier Magic, Special Child]
+bgNames: [Аспирин, Аспирин роза, Аспирин-розе]
+class: floribunda
+breeder: tantau
+year: 1997
+country: DE
+colors: [white, light-pink]
+colorDescription:
+  bg: Чисто бяла, с жълти тичинки; след хладни нощи средата на цвета порозовява.
+  en: Pure white with yellow stamens; after cool nights the centre turns pink.
+bloomForm: double
+bloomSizeCm: [7, 8]
+fragrance: 1
+heightCm: [50, 80]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 6
+shadeTolerant: true
+diseaseResistance: 4
+awards:
+  - { award: adr, year: 1995 }
+description:
+  bg: >-
+    Бяла флорибунда (роза за лехи) на германската фирма „Тантау“, пусната през 1997 г. и наречена в чест на
+    стогодишнината на аспирина. Цъфти от юни до септември, на гроздове от бели цветове, които след хладни нощи
+    порозовяват в средата. Прецъфтелите цветове опадат сами, а цветът издържа на дъжд. Нисък, гъст и разлат
+    храст със светлозелени лъскави листа.
+  en: >-
+    A white floribunda (bedding rose) from the German firm Tantau, introduced in 1997 and named for the centenary
+    of aspirin. It flowers from June to September in clusters of white blooms that blush pink in the centre after
+    cool nights. Spent flowers drop cleanly and the blooms stand up to rain. A low, dense, spreading bush with
+    glossy light green leaves.
+careNotes:
+  bg: >-
+    Подходяща за слънце или полусянка, в леха, бордюр или саксия; засажда се на около 30 см едно от друго.
+    Напролет, когато цъфти форзицията, се съкращава до 20–30 см. В горещото лято поливайте
+    редовно в основата; в полусянка цветовете се запазват по-дълго. Здрава роза, рядко се разболява. В Русе при
+    сурова зима основата се загърля с пръст или компост.
+  en: >-
+    Suits sun or part shade, in a bed, border or container; plant about 30 cm apart. In spring,
+    when the forsythia flowers, cut back to 20–30 cm. Water regularly at the base in summer heat; in part shade the
+    blooms last longer. A healthy rose, rarely ill. In a harsh Ruse winter mound up the base with soil or compost.
+textStatus: draft
+wikidata: Q67079998
+images:
+  - "File:Rosa Aspirin Rose 2017-09-03 3766.jpg"
+  - "File:Rosa 'Aspirin Rose' (actm) 01.jpg"
+  - "File:Rosa Aspirin Rose 2024-06-08 1760.jpg"
+  - "File:Rosa 'Aspirin Rose' kz02.jpg"
+  - "File:Rosarium Baden Rosa 'Aspirin-Rose' Tantau 1997 01.jpg"
+  - "File:Rosa Aspirin Rose 2021-09-09 1504.jpg"
+sources:
+  - https://de.wikipedia.org/wiki/Aspirin-Rose
+addedAt: 2026-12-21

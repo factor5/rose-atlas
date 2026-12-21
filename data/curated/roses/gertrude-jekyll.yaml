@@ -1,0 +1,60 @@
+name: Gertrude Jekyll
+registrationName: AUSbord
+bgNames: [Гертруд Джекил, Гертруда Джекил]
+class: english
+breeder: david-austin
+year: 1986
+country: GB
+colors: [pink]
+colorDescription:
+  bg: Ярко розова, с по-тъмен център и избледняващи към бледорозово краища; оттенъкът варира според времето.
+  en: Bright pink with a deeper centre, fading to pale pink at the edges; the shade varies with the weather.
+bloomForm: very-double
+bloomSizeCm: [10, 12]
+fragrance: 4
+fragranceNotes: { bg: Силен аромат на старинна роза., en: Strong old-rose scent. }
+heightCm: [150, 270]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+parentage: "'Wife of Bath' × 'Comte de Chambord'"
+awards:
+  - { award: rhs-agm }
+description:
+  bg: >-
+    Английска роза на Дейвид Остин от 1986 г., наречена на прочутата градинарка и писателка Гертруд Джекил.
+    Родители са ѝ 'Wife of Bath' и портландската роза 'Comte de Chambord', от която е наследила силния си
+    старинен аромат. Едрите, гъсто изпълнени цветове са с четвъртита розетка, по три до пет на клонка.
+    Заради аромата си е първата роза от 250 години насам, отглеждана в Англия за парфюмерия.
+    Енергичен, бодлив храст, който в топъл климат може да се води и като ниска катерлива роза.
+  en: >-
+    A David Austin English rose of 1986, named after the famous garden designer and writer Gertrude Jekyll. Its
+    parents are 'Wife of Bath' and the Portland rose 'Comte de Chambord', from which it has its strong old-rose
+    scent. Large, densely filled, quartered blooms come in threes to fives. For its scent it was the first rose in
+    250 years grown in England for perfume. A vigorous, prickly shrub that can be trained as a short climber in
+    warm climates.
+careNotes:
+  bg: >-
+    Нуждае се от слънчево място и дълбока, хранителна почва. В русенските жеги расте по-високо от обичайното,
+    затова оставете ѝ място или опора; дългите клони може да се извият и вържат. Подрязва се напролет, когато
+    цъфти форзицията, с около една трета, а прецъфтелите цветове се махат за нова вълна. Поливайте обилно в
+    основата през лятото и мулчирайте. Работете с ръкавици – клоните са силно бодливи.
+  en: >-
+    Needs a sunny spot and deep, rich soil. In Ruse's summer heat it grows taller than usual, so give it room or
+    support; long canes can be bent and tied. Prune by about a third in spring when the forsythia flowers and
+    deadhead for a new flush. Water deeply at the base in summer and mulch. Wear gloves: the canes are very
+    prickly.
+textStatus: draft
+wikidata: Q1515770
+images:
+  - "File:Rosa Gertrude Jekyll 2019-06-07 1366.jpg"
+  - "File:Rosa Gertrude Jekyll 2019-06-04 6180.jpg"
+  - "File:Rosa Gertrude Jekyll 2019-06-04 6177.jpg"
+  - "File:Rosa Gertrude Jekyll rose garden JdP 20260430.jpg"
+  - "File:Rose, Gertrude Jekyll, バラ, ガートリュード ジェキル, (15606327367).jpg"
+  - "File:Rosa Gertrude Jekyll 2019-06-04 6178.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Gertrude_Jekyll%27
+  - https://de.wikipedia.org/wiki/Gertrude_Jekyll_(Rose)
+addedAt: 2026-12-21

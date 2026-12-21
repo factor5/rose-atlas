@@ -1,0 +1,64 @@
+name: Bonica 82
+registrationName: MEIdomonac
+synonyms: [Bonica, Bonica Meidiland, Demon]
+bgNames: [Боника, Боника 82, Боника Мейдиланд]
+class: shrub
+breeder: meilland
+year: 1982
+country: FR
+colors: [pink, light-pink]
+colorDescription:
+  bg: Тъмнорозови пъпки, които се разтварят в светло, ясно розово; в жега цветовете избледняват почти до бяло.
+  en: Deep pink buds opening bright pale pink; in hot weather the blooms fade almost to white.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [5, 8]
+fragrance: 1
+fragranceNotes: { bg: "Лек, сладък.", en: "Mild, sweet." }
+heightCm: [90, 150]
+widthCm: [120, 180]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 4
+shadeTolerant: true
+diseaseResistance: 4
+parentage: (Rosa sempervirens × 'Mlle Marthe Carron') × 'Picasso'
+awards:
+  - { award: adr, year: 1982 }
+  - { award: aars, year: 1987 }
+  - { award: wfrs-hall-of-fame, year: 2003 }
+description:
+  bg: >-
+    Създадена от Мари-Луиз Мейан във Франция и пусната през 1982 г.; една от най-широко засажданите съвременни
+    рози. Гъст, разлат храст, който цъфти на гроздове от пет до петнайсет набрани розови цвята с леко къдрави
+    венчелистчета, вълна след вълна до края на октомври. Есента носи ярко червени шипки, които остават до
+    пролетта. Става за леха, жив плет, саксия и дори като почвопокривна роза; в Залата на славата на розите от 2003 г.
+  en: >-
+    Bred by Marie-Louise Meilland in France and introduced in 1982; one of the most widely planted modern roses.
+    A dense, spreading shrub that flowers in clusters of five to fifteen ruffled pink blooms, flush after flush
+    until late October. Autumn brings bright red hips that last until spring. Good in beds, hedges, containers
+    and even as ground cover; in the Rose Hall of Fame since 2003.
+careNotes:
+  bg: >-
+    Най-добре цъфти на слънце, но понася и полусянка. Подрязва се напролет, когато цъфти форзицията: съкратете
+    храста с около една трета и махнете сухите клонки; ако искате шипки, не режете прецъфтелите цветове наесен.
+    В горещото лято на Русе поливайте обилно в основата веднъж-два пъти седмично. Устойчива е на черни петна,
+    но при сухо време може да получи брашнеста мана. Студоустойчива е и не се нуждае от зимна защита.
+  en: >-
+    Flowers best in sun but tolerates part shade. Prune in spring when the forsythia flowers: cut back by about a
+    third and remove dead wood; leave the spent flowers in autumn if you want hips. Water deeply at the base once
+    or twice a week in summer heat. Resistant to black spot but may get mildew in dry weather. Hardy; needs no
+    winter protection.
+textStatus: draft
+wikidata: Q892476
+images:
+  - "File:Rosa Bonica 2021-06-23 9279.jpg"
+  - "File:Rosa Bonica 2021-06-26 9363.jpg"
+  - "File:Rosa 'Meidomonac' Bonica - Descanso Gardens - La Cañada Flintridge, CA - DSC00711.jpg"
+  - "File:Rosa 'Bonica 82' 2.jpg"
+  - "File:Rosa Bonica 82 2018-07-16 6390.jpg"
+  - "File:Rosa 'Bonica 84' 1.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Bonica_82%27
+  - https://de.wikipedia.org/wiki/Bonica_%E2%80%9982_(Rose)
+addedAt: 2026-12-21

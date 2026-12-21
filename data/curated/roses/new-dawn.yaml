@@ -1,0 +1,60 @@
+name: New Dawn
+synonyms: [The New Dawn, Everblooming Dr. W. Van Fleet]
+bgNames: [Ню Доун, Ню Даун]
+class: climber
+breeder: somerset-rose-nursery
+year: 1930
+country: US
+colors: [light-pink, white]
+colorDescription:
+  bg: Нежно розова, по-бледа към краищата; с отварянето избледнява почти до бяло.
+  en: Soft pink, paler at the edges, fading almost to white as the flower opens.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [8, 9]
+fragrance: 1
+fragranceNotes: { bg: "Лек, сладък, с нотка на ябълка.", en: "Mild, sweet, with a hint of apple." }
+heightCm: [300, 600]
+widthCm: [150, 180]
+habit: climber
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: true
+diseaseResistance: 4
+parentage: Sport of 'Dr. W. Van Fleet'
+awards:
+  - { award: wfrs-hall-of-fame, year: 1997 }
+description:
+  bg: >-
+    Открита през 1930 г. в Ню Джърси като спорт (естествена мутация) на еднократно цъфтящата катерлива роза
+    'Dr. W. Van Fleet', но за разлика от нея цъфти повторно през цялото лято. Първото растение в света, получило
+    патент. Светлорозовите цветове се появяват поединично или на малки гроздове по дълги, бодливи клони с лъскави
+    тъмнозелени листа, а наесен дава много шипки. През 1997 г. е обявена за най-обичаната роза в света и влиза в
+    Залата на славата на розите.
+  en: >-
+    Found in New Jersey in 1930 as a sport (natural mutation) of the once-flowering climber 'Dr. W. Van Fleet',
+    but unlike its parent it repeats all summer. The first plant ever to be patented. Light pink blooms come singly
+    or in small clusters on long, thorny canes with glossy dark green leaves, and autumn brings many hips. In 1997
+    it was voted the world's favourite rose and entered the Rose Hall of Fame.
+careNotes:
+  bg: >-
+    Засажда се до стабилна опора: ограда, пергола, арка или стена; понася и полусянка. Главните клони се извиват
+    хоризонтално, за да цъфтят по цялата си дължина. Напролет, когато цъфти форзицията, страничните клонки се
+    скъсяват до 2–3 пъпки, а най-старите клони се махат от основата на всеки няколко години. В летните жеги
+    поливайте обилно в основата. Здрава и непретенциозна; в Русе не се нуждае от зимна защита.
+  en: >-
+    Plant by a strong support: fence, pergola, arch or wall; it also tolerates part shade. Train the main canes
+    horizontally so they flower along their length. In spring, when the forsythia flowers, shorten side shoots to
+    2–3 buds and remove the oldest canes at the base every few years. Water deeply at the base in summer heat.
+    Healthy and undemanding; needs no winter protection in Ruse.
+textStatus: draft
+wikidata: Q1512702
+images:
+  - "File:Rosa New Dawn 2018-07-08 4072.jpg"
+  - "File:Rosa New Dawn 2020-06-25 0922.jpg"
+  - "File:Tuinen Mien Ruys (d.j.b.) 20.jpg"
+  - "File:Rosa New Dawn 2019-06-13 1999.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27New_Dawn%27
+  - https://de.wikipedia.org/wiki/New_Dawn_(Rose)
+addedAt: 2026-12-21

@@ -1,0 +1,61 @@
+name: Queen Elizabeth
+synonyms: [The Queen Elizabeth Rose, Queen of England, Queen Elisabeth]
+bgNames: [Куин Елизабет, Кралица Елизабет]
+class: grandiflora
+breeder: lammerts
+year: 1954
+country: US
+colors: [light-pink, pink]
+colorDescription:
+  bg: Светлорозова, с по-тъмно розов гръб на венчелистчетата.
+  en: Pale pink, the petal backs a darker pink.
+bloomForm: double
+petalCount: [26, 40]
+bloomSizeCm: [10, 13]
+fragrance: 2
+fragranceNotes: { bg: Умерен и сладък., en: Moderate and sweet. }
+heightCm: [150, 300]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 4
+parentage: "'Charlotte Armstrong' × 'Floradora'"
+awards:
+  - { award: aars, year: 1955 }
+  - { award: wfrs-hall-of-fame, year: 1979 }
+description:
+  bg: >-
+    Създадена от американския селекционер Уолтър Ламъртс и пусната през 1954 г., наречена в чест на кралица
+    Елизабет II. Тя е първата роза, за която в САЩ е въведен класът грандифлора – кръстоска между чайно-хибридна
+    роза и флорибунда, с едри цветове на гроздове. Розовите цветове растат по 3–15 на здрави, дълги стъбла и са
+    добри за рязане. Висок, тесен и изправен храст с едри кожести листа; през 1979 г. е обявена за световна любима роза.
+  en: >-
+    Bred by the American Walter Lammerts and released in 1954, named in honour of Queen Elizabeth II. It was the
+    first rose for which the grandiflora class was created in the US: a hybrid tea × floribunda cross with large
+    blooms in clusters. The pink blooms come 3–15 together on strong, long stems and are good for cutting. A tall,
+    narrow, upright bush with large leathery leaves; named World's Favourite Rose in 1979.
+careNotes:
+  bg: >-
+    Нуждае се от слънчево място; расте добре и в по-бедни почви. Подрязва се напролет, когато цъфти форзицията;
+    може да се скъси по-силно, ако искате по-нисък храст, защото иначе бързо надвишава 2 м. Устойчива е на болести,
+    но в горещините на Русе се нуждае от обилно поливане в основата и мулч. Издръжлива на студ – достатъчно е
+    загърляне в края на ноември.
+  en: >-
+    Needs a sunny spot; grows well even in poorer soil. Prune in spring when the forsythia flowers; cut harder for
+    a lower bush, as it soon grows past 2 m. Disease resistant, but in the Ruse heat needs deep watering at the base
+    and mulch. Cold hardy; mounding up the base in late November is enough.
+textStatus: draft
+wikidata: Q1956810
+images:
+  - "File:Queen Elizabeth Grandiflora rose in full bloom.jpg"
+  - "File:Queen Elizabeth Grandiflora rose.jpg"
+  - "File:Rose, Queen Elizabeth, バラ, クイーン エリザベス, (13183072693).jpg"
+  - "File:Rosa Queen Elizabeth North Yorkshire 2 July 2023 (16).JPG"
+  - "File:Rose Queen Elizabeth 20070601.jpg"
+  - "File:Rosa 'Queen Elizabeth', Morris Arboretum 03.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Queen_Elizabeth%27
+  - https://de.wikipedia.org/wiki/Queen_Elizabeth_(Rose)
+addedAt: 2026-12-21

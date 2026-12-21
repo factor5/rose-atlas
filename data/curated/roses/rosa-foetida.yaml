@@ -1,0 +1,57 @@
+name: Rosa foetida
+synonyms: [Austrian briar, Austrian yellow, Persian yellow rose, Rosa lutea]
+bgNames: [Австрийска жълта роза, Жълта роза, Роза фетида]
+class: species
+colors: [yellow]
+colorDescription:
+  bg: Ярко жълта.
+  en: Bright yellow.
+bloomForm: single
+petalCount: [5, 5]
+fragrance: 2
+fragranceNotes: { bg: "Своеобразен, напомня на ленено масло; на много хора не се харесва.", en: "Peculiar, reminiscent of linseed oil; many find it unpleasant." }
+heightCm: [100, 180]
+widthCm: [100, 150]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+diseaseResistance: 2
+description:
+  bg: >-
+    Дива роза от подножията на Кавказ и Западна Азия, пренесена в Европа през XVI век. В Европа няма местни жълти
+    рози, затова тя става извор на жълтия цвят в градинските рози: от нейната изпълнена форма „Persian Yellow“
+    Жозеф Перне-Дюше създава сорта 'Soleil d'Or' (1900), от който идват жълтите и оранжевите тонове на модерните
+    рози. Заедно с цвета тя им предава и податливостта към черни петна. Името „foetida“ означава „вонлива“ – заради
+    особения мирис на цветовете. Цъфти рано, с прости ярко жълти цветове; известна е и формата 'Bicolor' (Austrian
+    Copper) с медночервени венчелистчета отвътре.
+  en: >-
+    A wild rose from the foothills of the Caucasus and western Asia, brought to Europe in the 16th century. Europe has
+    no native yellow roses, so it became the source of yellow in garden roses: from its double form 'Persian Yellow'
+    Joseph Pernet-Ducher bred 'Soleil d'Or' (1900), the origin of the yellow and orange shades in modern roses. Along
+    with the colour it passed on its susceptibility to black spot. The name foetida means "stinking", for the odd smell
+    of the flowers. It flowers early, with single bright yellow blooms; the form 'Bicolor' (Austrian Copper) has petals
+    coppery red inside.
+careNotes:
+  bg: >-
+    Расте най-добре там, където летата са горещи, а зимите – студени, така че климатът на Русе ѝ подхожда; издържа
+    на силни студове без защита. Засажда се на слънце, на добре дренирана почва. Храстът е рехав и не особено силен,
+    затова често се нуждае от колче или опора до стена. Много податлива на черни петна: поливайте в основата и
+    събирайте опадалите листа. Подрязва се след цъфтежа, само като се изрязват старите и сухите клони.
+  en: >-
+    It does best where summers are hot and winters cold, so the Ruse climate suits it; it survives hard frosts
+    without protection. Plant in sun on well-drained soil. The bush is lax and not very vigorous, so it often needs a
+    stake or a wall for support. Very prone to black spot: water at the base and clear fallen leaves. Prune after
+    flowering, only removing old and dead stems.
+textStatus: draft
+wikidata: Q134801
+images:
+  - "File:Rosa foetida kz02.jpg"
+  - "File:Austrian-briar-Rosa-foetida-Madrid.jpg"
+  - "File:Rosa foetida kz03.jpg"
+  - "File:Rosa foetida kz01.jpg"
+  - "File:Rosa foetida kz05.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_foetida
+  - https://de.wikipedia.org/wiki/Rosa_foetida
+addedAt: 2026-12-21

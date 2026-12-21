@@ -1,0 +1,59 @@
+name: Golden Celebration
+registrationName: AUSgold
+bgNames: [Голдън Селебрейшън]
+class: english
+breeder: david-austin
+year: 1992
+country: GB
+colors: [yellow, apricot]
+colorDescription:
+  bg: Наситено златисто- до медножълта, с кайсиев център; от оранжевочервени пъпки.
+  en: Deep golden to coppery yellow with an apricot centre, from orange-red buds.
+bloomForm: very-double
+bloomSizeCm: [10, 15]
+fragrance: 3
+fragranceNotes: { bg: "Силен, отначало на чайна роза, после на вино и ягоди.", en: "Strong, first of tea rose, then of wine and strawberries." }
+heightCm: [120, 180]
+widthCm: [90, 120]
+habit: bush
+repeatFlowering: repeat
+shadeTolerant: false
+diseaseResistance: 3
+parentage: "'Charles Austin' × 'Abraham Darby'"
+awards:
+  - { award: rhs-agm, year: 2001 }
+description:
+  bg: >-
+    Английска роза на Дейвид Остин от 1992 г., потомък на 'Charles Austin' и 'Abraham Darby'. Има едни от най-едрите
+    цветове сред английските рози: до 15 см, много изпълнени, чашковидни, в златистожълто с кайсиев център.
+    Ароматът е силен, отначало като на чайна роза, после с нотки на вино и ягоди. Клоните са почти без бодли и се
+    извиват на дъга под тежестта на цветовете. Понася добре горещ климат.
+  en: >-
+    A David Austin English rose of 1992, from 'Charles Austin' × 'Abraham Darby'. Among the largest blooms of the
+    English roses: up to 15 cm, very full, cupped, golden yellow with an apricot centre. Strong scent, first like a
+    tea rose, then with notes of wine and strawberries. Nearly thornless canes arch under the weight of the
+    flowers. Does well in hot climates.
+careNotes:
+  bg: >-
+    Обича слънце и топлина, затова се справя добре в русенското лято; в жегите се полива обилно в основата.
+    Подрязва се напролет, когато цъфти форзицията, с около една трета; дългите клони може да се вържат за опора
+    или да се водят като ниска катерлива роза. Податлива е на черни петна: проветриво място, поливане без
+    намокряне на листата и събиране на опадалите листа. Тежките цветове не понасят дълъг дъжд.
+  en: >-
+    Likes sun and warmth, so it copes well with Ruse summers; water deeply at the base in the heat. Prune by about a
+    third in spring when the forsythia flowers; long canes can be tied to a support or trained as a short climber.
+    Prone to black spot: an airy spot, watering without wetting the leaves, and clearing fallen leaves. The heavy
+    blooms dislike long rain.
+textStatus: draft
+wikidata: Q1534854
+images:
+  - "File:Macro photo of golden celebration roses.jpg"
+  - "File:Rose, Golden Celebration, バラ, ゴールデン セレブレーション, (21694175682).jpg"
+  - "File:Rosa 'Golden Celebration' 1.jpg"
+  - "File:Sangerhausen, Rosarium, Rosa 'Golden Celebration', Bild 1.jpg"
+  - "File:Rosa 'Golden Celebration' kz02.jpg"
+  - "File:Rose, Golden Celebration, バラ, ゴールデン セレブレーション, (24124913676).jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Golden_Celebration%27
+  - https://de.wikipedia.org/wiki/Golden_Celebration_(Rose)
+addedAt: 2026-12-21

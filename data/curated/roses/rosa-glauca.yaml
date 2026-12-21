@@ -1,0 +1,57 @@
+name: Rosa glauca
+synonyms: [Rosa rubrifolia, Red-leaved rose, Redleaf rose]
+bgNames: [Червенолистна роза, Роза глаука]
+class: species
+colors: [pink]
+colorDescription:
+  bg: Чисто розова до карминоворозова, с бяла среда.
+  en: Clear pink to carmine pink, with a white centre.
+bloomForm: single
+petalCount: [5, 5]
+bloomSizeCm: [2.5, 4]
+fragrance: 1
+heightCm: [150, 300]
+widthCm: [100, 200]
+habit: bush
+repeatFlowering: once
+hardinessZone: 4
+shadeTolerant: false
+diseaseResistance: 3
+awards:
+  - { award: rhs-agm }
+description:
+  bg: >-
+    Дива роза от планините на Централна и Южна Европа – от Пиренеите до България. Отглежда се най-вече заради
+    листата си: синкавосиви, восъчно напудрени и наляти с червено и пурпурно, а клоните ѝ са червенокафяви, с
+    малко бодли. През юни и юли цъфти с дребни розови цветове на малки групи, а наесен дава тъмночервени шипки,
+    които остават декоративни дълго. Носи наградата за градинска стойност на Кралското градинарско дружество.
+  en: >-
+    A wild rose of the mountains of central and southern Europe, from the Pyrenees to Bulgaria. It is grown mostly for
+    its leaves: blue-grey with a waxy bloom and flushed red and purple, on reddish-brown stems with few prickles. In
+    June and July it bears small pink flowers in small groups, followed by dark red hips that stay decorative for a
+    long time. It holds the RHS Award of Garden Merit.
+careNotes:
+  bg: >-
+    Засажда се на слънчево, открито място, без да е притисната от по-силни храсти – така листата ѝ са най-цветни.
+    Не е претенциозна към почвата и понася дори много суха земя; издържа на силни студове без защита. Цветовете
+    лесно окапват от вятър, дъжд и пръскане с маркуч, затова се полива в основата. В културата често боледува от
+    ръжда, черни петна и брашнеста мана; помага добро проветряване и събиране на опадалите листа. Подрязва се
+    след цъфтежа, като се прореждат старите клони.
+  en: >-
+    Plant in a sunny, open spot, not crowded by stronger shrubs, so the leaves colour best. Not fussy about soil and
+    takes even very dry ground; survives hard frosts without protection. Petals drop easily in wind, rain and hose
+    spray, so water at the base. In gardens it often gets rust, black spot and mildew; good air flow and clearing
+    fallen leaves help. Prune after flowering, thinning old stems.
+textStatus: draft
+wikidata: Q158929
+images:
+  - "File:Rosa glauca kz02.jpg"
+  - "File:Rosa glauca Róża sina 2022-05-22 03.jpg"
+  - "File:Rosa glauca 1.jpg"
+  - "File:Rosa glauca plant (03).jpg"
+  - "File:Rosa glauca and Myrrhis odorata (9008573381).jpg"
+  - "File:Rosa glauca Róża sina 2022-05-22 01.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_glauca
+  - https://de.wikipedia.org/wiki/Rotblatt-Rose
+addedAt: 2026-12-21

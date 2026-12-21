@@ -1,0 +1,56 @@
+name: Albertine
+bgNames: [Албертина, Албертин]
+class: rambler
+breeder: barbier
+year: 1921
+country: FR
+colors: [pink, apricot]
+colorDescription:
+  bg: Сьомгово розова, с коралов оттенък отвън; от тъмни червеникави пъпки, избледнява до нежно розово.
+  en: Salmon pink with coral backs, from dark reddish buds, fading to soft pink.
+bloomForm: double
+petalCount: [26, 40]
+fragrance: 2
+heightCm: [200, 600]
+widthCm: [300, 450]
+habit: rambler
+repeatFlowering: once
+hardinessZone: 7
+shadeTolerant: false
+diseaseResistance: 2
+parentage: Rosa wichurana × 'Mrs Arthur Robert Waddell'
+description:
+  bg: >-
+    Рамблер, създаден от Рене Барбие във Франция преди 1921 г., от кръстоска на Rosa wichurana с чайно-хибридна
+    роза. Цъфти веднъж годишно, в края на пролетта, но много обилно: гроздове от три до седем свободно разтворени
+    цвята покриват цялото растение. Дългите, извити клони са червеникави и с едри куки бодли. Любимата роза на
+    Джордж Оруел.
+  en: >-
+    A rambler bred by René Barbier in France before 1921, from Rosa wichurana crossed with a hybrid tea. It flowers
+    once a year, in late spring, but very generously: clusters of three to seven loose blooms cover the whole plant.
+    The long, arching canes are reddish with large hooked thorns. George Orwell's favourite rose.
+careNotes:
+  bg: >-
+    Нуждае се от много място: ограда, пергола или голямо дърво, по което да се изкачи. Подрязва се веднага след
+    цъфтежа, като няколко от най-старите клони се изрязват до основата, а младите се връзват на мястото им.
+    Обича проветриво място, защото е податлива на брашнеста мана, особено в сухо и горещо лято; поливайте в
+    основата. Издържа до около −17 °C, затова в Русе при сурова зима основата се загърля, а ниските клони се
+    покриват с клонки от иглолистни.
+  en: >-
+    Needs plenty of room: a fence, pergola or large tree to climb. Prune straight after flowering, cutting a few
+    of the oldest canes to the base and tying in young ones. Likes an airy spot, as it is prone to mildew,
+    especially in hot dry summers; water at the base. Hardy to about −17 °C, so in a harsh Ruse winter mound up the
+    base and cover low canes with conifer branches.
+textStatus: draft
+wikidata: Q2639274
+images:
+  - "File:Rosa Albertine - Giverny03.jpg"
+  - "File:Rosa Albertine North Yorkshire 2 July 2023 (22).JPG"
+  - "File:Rosa Albertine - Giverny04.jpg"
+  - "File:Rosa Albertine - Giverny02.jpg"
+  - "File:Rosa Albertine - Giverny01.jpg"
+  - "File:Rosa 'Albertine', climbing over a fence and up to the top of a garage.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Albertine%27
+  - https://de.wikipedia.org/wiki/Albertine_(Rose)
+addedAt: 2026-12-21

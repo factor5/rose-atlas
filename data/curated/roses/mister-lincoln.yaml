@@ -1,0 +1,59 @@
+name: Mister Lincoln
+synonyms: [Mr. Lincoln, Mr Lincoln]
+bgNames: [Мистър Линкълн, Мистър Линколн]
+class: hybrid-tea
+breeder: swim
+year: 1964
+country: US
+colors: [dark-red]
+colorDescription:
+  bg: Наситено тъмночервена, кадифена, без да избледнява дори в горещо време.
+  en: Deep, velvety dark red that does not fade even in hot weather.
+bloomForm: double
+petalCount: [30, 35]
+bloomSizeCm: [13, 15]
+fragrance: 3
+fragranceNotes: { bg: Силен аромат на дамаска роза., en: Strong damask scent. }
+heightCm: [120, 210]
+widthCm: [60, 90]
+habit: bush
+repeatFlowering: repeat
+hardinessZone: 5
+shadeTolerant: false
+diseaseResistance: 3
+parentage: "'Chrysler Imperial' × 'Charles Mallerin'"
+awards:
+  - { award: aars, year: 1965 }
+description:
+  bg: >-
+    Чайно-хибридна роза, създадена в САЩ през 1964 г. от Хърбърт Суим и разсадника Weeks Roses и наречена на
+    президента Ейбрахам Линкълн. Тъмночервените кадифени цветове растат поединично на дълги стъбла и са
+    отлични за рязане. Силният аромат на дамаска роза и цветът, който не избледнява на слънце, я правят една от
+    най-продаваните червени рози в САЩ за дълги години. Висок, изправен храст с матови тъмнозелени листа.
+  en: >-
+    A hybrid tea bred in the United States in 1964 by Herbert Swim and Weeks Roses, named after President Abraham
+    Lincoln. The velvety dark red blooms grow singly on long stems and are excellent for cutting. Its strong damask
+    scent and colour that does not fade in the sun made it one of the best-selling red roses in the US for many
+    years. A tall, upright bush with matte dark green leaves.
+careNotes:
+  bg: >-
+    Обича пълно слънце и понася добре жега, затова е подходяща за лятото в Русе. Подрязва се напролет, когато цъфти
+    форзицията, до 3–5 здрави пъпки на клон; висок храст, затова я садете отзад в лехата. Податлива е на черни
+    петна: поливайте в основата, сутрин, и събирайте опадалите листа. В края на ноември загърлете основата с пръст
+    или компост.
+  en: >-
+    Likes full sun and tolerates heat well, which suits Ruse summers. Prune in spring when the forsythia flowers,
+    to 3–5 strong buds; a tall bush, so plant it at the back of a bed. Prone to black spot: water at the base, in
+    the morning, and clear fallen leaves. Mound up soil or compost at the base in late November.
+textStatus: draft
+wikidata: Q3316956
+images:
+  - "File:Rosa 'Mister Lincoln' kz01.jpg"
+  - "File:Mr. Lincoln.jpg"
+  - "File:Rose, Mister Lincoln, バラ, ミスター リンカーン, (18120136451).jpg"
+  - "File:Mr Lincoln rose in Quebec City.jpg"
+  - "File:Rosa Mister Lincoln 2021-09-09 2835.jpg"
+  - "File:Rosa Mister Lincoln 2021-09-09 2836.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Mister_Lincoln%27
+addedAt: 2026-12-21

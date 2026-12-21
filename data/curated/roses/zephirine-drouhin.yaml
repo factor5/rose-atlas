@@ -1,0 +1,58 @@
+name: Zéphirine Drouhin
+synonyms: [Zephirine Drouhin, Charles Bonnet, Belle Dijonaise, Mme Gustave, Thornless Rose]
+bgNames: [Зефирин Друен, Зефирин Друан, Зефирина Друен]
+class: bourbon
+breeder: bizot
+year: 1868
+country: FR
+colors: [pink]
+colorDescription:
+  bg: Черешоворозова до наситено розова.
+  en: Cherry pink to deep rose pink.
+bloomForm: semi-double
+petalCount: [17, 25]
+bloomSizeCm: [10, 13]
+fragrance: 4
+fragranceNotes: { bg: "Силен, на дамаска роза.", en: "Strong, damask." }
+heightCm: [300, 450]
+widthCm: [150, 240]
+habit: climber
+repeatFlowering: repeat
+shadeTolerant: true
+diseaseResistance: 2
+description:
+  bg: >-
+    Бурбонска роза, създадена във Франция от розаря Бизо през 1868 г.; произходът ѝ не е известен със сигурност,
+    но се смята за кръстоска на роза от групата Бурсо с хибридна ремонтантна роза. Най-известна е с това, че стъблата ѝ
+    са практически без бодли, затова е удобна до врати, пейки и пътеки. Цветовете са черешоворозови, с
+    плътен аромат на дамаска роза, и се появяват от юни до есента. Може да се води като катерлива роза, на
+    колона или като висок храст.
+  en: >-
+    A bourbon rose bred in France by Bizot in 1868; its origin is uncertain, but it is thought to be a cross of a
+    Boursault rose with a hybrid perpetual. Best known for its practically thornless stems, which make it handy by
+    doors, benches and paths. Cherry-pink blooms with a rich damask scent come from June to autumn. It can be
+    grown as a climber, on a pillar or as a tall shrub.
+careNotes:
+  bg: >-
+    Расте на слънце, но се справя и на по-сенчесто място, например до стена с изложение на север или изток.
+    Напролет, когато цъфти форзицията, страничните клонки се скъсяват до 2–3 пъпки, а старите и изтощени
+    главни клони се изрязват от основата. Податлива е на черни петна, брашнеста мана и ръжда: нужни са добро
+    проветряване, поливане в основата, а не по листата, и събиране на опадалите листа. В сухото лято на Русе се
+    полива обилно веднъж-два пъти седмично.
+  en: >-
+    Grows in sun but copes with a shadier spot, such as a north- or east-facing wall. In spring, when the
+    forsythia flowers, shorten side shoots to 2–3 buds and cut old, worn-out main stems at the base. Prone to
+    black spot, mildew and rust: give it good air flow, water at the base, not the leaves, and clear fallen
+    leaves. In Ruse's dry summers water deeply once or twice a week.
+textStatus: draft
+wikidata: Q247578
+images:
+  - "File:Rosa Zephirine Drouhin 2017-05-31 1976.jpg"
+  - "File:Rosa Zephirine Drouhin 2017-05-31 1981.jpg"
+  - "File:Rosa Zephirine Drouhin 2017-05-31 1979.jpg"
+  - "File:Rose Zephirine Drouhin バラ ゼフィリーヌ ドルーアン (14231776580).jpg"
+  - "File:Rosa Zephirine Douhin - Francia 1868 (11982429674).jpg"
+  - "File:Rosa 'Zephirine Drouhin'.jpg"
+sources:
+  - https://en.wikipedia.org/wiki/Rosa_%27Zephirine_Drouhin%27
+addedAt: 2026-12-21
