@@ -1,0 +1,20 @@
+# Tests
+
+Two kinds, both run by `tools/check.sh` (and CI):
+
+| Kind | Where | Run one | What it covers |
+|---|---|---|---|
+| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts |
+| Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
+
+## Behaviour scenarios
+
+- Features are written in Bulgarian Gherkin (`# language: bg`): `Функционалност`, `Сценарий`, `Рамка на сценарий` with `Примери`, and steps `Дадено`, `Когато`, `То`, `И`, `Но`.
+- Quoted values use Bulgarian quotation marks and the `{текст}` parameter: `Когато докосна раздела „Профил“`. Steps match what a person sees (tab names, headings, button labels), never CSS classes.
+- Step definitions live in `tests/steps/`; shared setup in `tests/steps/fixtures.ts`. A step the scenarios need goes there, not into a feature as code.
+- `bddgen` turns the features into Playwright tests in `.features-gen/` (not committed) before every run.
+- Every scenario runs twice: on a phone (`Pixel 7`) and on a desktop window. Each starts with a fresh browser (no stored theme, no service worker).
+- The clock is fixed at 15 June 2026, 10:00, Sofia (`fixtures.ts`), and the locale is `bg-BG`.
+- Playwright builds the app and serves it with `vite preview` at `http://localhost:4173/rose-atlas/`, so the service worker and offline behaviour are the real ones.
+- No fixed waits: wait for a condition with `expect(...)` or `expect.poll`.
+- Firebase arrives in milestone 4; its tests will use the Firebase emulator only.

@@ -241,7 +241,7 @@ Licences: code under MIT; catalogue text written by us under CC BY; each image k
 
 Build in seven milestones, each ending in a working, deployed app and passing tests. Each milestone can become one or more pull requests.
 
-1. **Foundation**
+1. **Foundation** (built 2026-12-21)
    - Create the repo, Vite + Svelte + TypeScript app, design tokens for both themes, fonts, bottom tab bar with empty screens.
    - PWA manifest, icons, service worker; deploy to GitHub Pages; CI with lint, unit tests and Playwright smoke test; protected main.
    - Done when: the empty app installs on Android and works offline.

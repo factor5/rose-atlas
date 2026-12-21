@@ -9,15 +9,16 @@
 // - the subject starts with a capital letter (Latin or Cyrillic) or a digit, or with docs:, tests: or ci:,
 //   as in "Add wish list", "Catalogue: filter by fragrance", "docs: notes spec".
 // Exit 1 on failure.
-const path = require('path');
-const { execFileSync } = require('child_process');
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const R = path.join(__dirname, '..', '..');
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const base = process.argv[2] || 'origin/main';
 let out;
 try {
   out = execFileSync('git', ['-C', R, 'log', '--format=%h%x00%p%x00%s', `${base}..HEAD`], { encoding: 'utf8' });
-} catch (_) {
+} catch {
   console.error(`check commits: base ${base} not found; run: git fetch origin main`); process.exit(1);
 }
 const bad = [];

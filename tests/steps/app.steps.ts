@@ -1,0 +1,59 @@
+import { expect } from '@playwright/test';
+import { createBdd } from 'playwright-bdd';
+import { test } from './fixtures';
+
+const { Given, When, Then } = createBdd(test);
+
+const DARK_BACKGROUND = 'rgb(26, 21, 23)';
+const LIGHT_BACKGROUND = 'rgb(251, 247, 244)';
+
+Given('отварям приложението', async ({ page }) => {
+  await page.goto('./');
+});
+
+Given('отварям приложението на адрес {текст}', async ({ page }, hash: string) => {
+  await page.goto(`./${hash}`);
+});
+
+Given('телефонът е с тъмна тема', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+});
+
+Given('телефонът е със светла тема', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+});
+
+When('докосна раздела {текст}', async ({ page }, tab: string) => {
+  await page.getByRole('navigation').getByRole('link', { name: tab }).click();
+});
+
+When('избера тема {текст}', async ({ page }, theme: string) => {
+  await page.getByRole('radio', { name: theme }).click();
+});
+
+When('презаредя приложението', async ({ page }) => {
+  await page.reload();
+});
+
+Then('виждам екран {текст}', async ({ page }, title: string) => {
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+});
+
+Then('разделът {текст} е избран', async ({ page }, tab: string) => {
+  const nav = page.getByRole('navigation');
+  await expect(nav.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+});
+
+Then('приложението е в тъмна тема', async ({ page }) => {
+  await expect(page.locator('body')).toHaveCSS('background-color', DARK_BACKGROUND);
+});
+
+Then('приложението е в светла тема', async ({ page }) => {
+  await expect(page.locator('body')).toHaveCSS('background-color', LIGHT_BACKGROUND);
+});
+
+Then('в „Профил“ е избрана тема {текст}', async ({ page }, theme: string) => {
+  await page.getByRole('navigation').getByRole('link', { name: 'Профил' }).click();
+  await expect(page.getByRole('radio', { name: theme })).toHaveAttribute('aria-checked', 'true');
+});
