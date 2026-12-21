@@ -1,0 +1,46 @@
+# Rosarium: rules for agents
+
+An installable phone web app (PWA), in Bulgarian, for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists (Favourites, My roses, Wish list) with notes. Vite + TypeScript + Svelte 5, static files on GitHub Pages; Firebase (Google sign-in, Firestore, Storage) for personal data; the catalogue is static JSON built in this repo from openly licensed sources. `AGENTS.md` is a link to this file, so every agent reads the same rules.
+
+Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` once it exists. These rules are short on purpose; those files hold the detail.
+
+The app is not built yet: roadmap milestone 1 ("Foundation") in `docs/plan.md` sets up the app, tests and CI. Until then, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
+
+| Path (planned, see `docs/plan.md`) | What it is |
+|---|---|
+| `src/` | the Svelte app: screens, the catalogue store (search, filter, sort), the user store (Firestore, offline first) |
+| `bg.json` | every visible text, in Bulgarian |
+| `data/curated/*.yaml`, pipeline scripts | hand-curated rose facts and the scripts that build `catalogue.json` |
+| `DATA-LICENSES.md` | licences of the catalogue data and images |
+| `tools/check.sh`, `tools/checks/` | the one way to verify a change |
+
+## Git and pull requests
+- **Every task starts on a new, descriptively named branch from the latest `origin/main`** (`git fetch origin main && git switch -c <name> origin/main`), even when the session names a fixed branch such as `ccr-…`: that branch may hold old, already-merged commits. Skill: `/new-task`.
+- `main` is linear and merges by rebase or squash only. Never push to `main`, never force-push, never add a merge commit. **If a push is rejected, stop and ask the author.**
+- One change per pull request. Open a PR only when the author asks.
+- Commit subjects: `Add <feature>`, `<Screen>: <what changed>` with the screen's name (`Catalogue: filter by fragrance`, `My garden: …`), `Fix …`, `docs: …` for docs only, `tests: …` for tests only, `ci: …` for CI only. Write the decision or reason, not "update file". `tools/checks/commits.js` checks the form.
+
+## Every app change
+- **Bulgarian only.** Every visible text goes through `bg.json`; no language switch. Rose names stay in their registered (Latin) form, with a Bulgarian transliteration as a search synonym. Dates and numbers are formatted with `Intl` for `bg-BG`.
+- **Licences.** Every catalogue image carries author, licence and source, and only CC0, CC BY, CC BY-SA or public domain are used. Never copy text or photos from HelpMeFind, ARS, RHS or breeder sites; link to them. The data build fails on missing licence data or missing Bulgarian text.
+- **Offline.** The catalogue, guides and personal lists work without network. Anything that writes personal data goes through the user store, which works offline and syncs later.
+- **Personal data** lives only in Firestore and Storage under the user's own `uid`, behind the security rules in the plan. Screens never talk to Firestore directly. Never point code, tests or prototypes at the real Firebase project; use the emulator.
+- Light and dark themes both work; check both.
+
+## Features
+- **No code before decisions.** `docs/plan.md` decides version 1. A new feature, or a behaviour change the plan and specs don't cover, starts with a Q&A with the author, written to `docs/specs/<feature>.md` and committed on its own as `docs: <feature> spec from the author's Q&A`; the build follows. Skill: `/feature-spec`. Bug fixes and exact instructions from the author need no spec.
+- When a milestone or feature is built: mark it done in the roadmap in `docs/plan.md`, with the date and a link to the spec if there is one; update the README's user-facing text if the behaviour is visible.
+- You cannot judge how a change feels on the phone; don't claim it "feels better". The author tries it on the phone.
+
+## Tests
+- Logic is tested with Vitest; what a person does on screen with Playwright BDD scenarios. Behaviour changes update or add the test in the same PR.
+- **No fixed waits.** Wait for a condition (`await expect(...)`, `expect.poll`), never `waitForTimeout`. The clock is fixed in tests.
+- Firebase is tested against the emulator only.
+- Known app bugs are marked `test.fail()` with a comment. Never skip, delete or weaken a test to get green.
+- Tool versions are pinned in `package.json` and `package-lock.json` and Node in `.nvmrc`. Change them only in their own PR.
+
+## Done means
+`tools/check.sh` passes (`tools/check.sh fast` for docs-only changes). It runs what CI runs: commit checks against `origin/main`, then lint, type check and unit tests, then the data build, the app build and the browser tests, each once `package.json` defines its script. Report failures as they are, with the output. Skill: `/ship`.
+
+## Enforced by `.claude/settings.json`
+Hooks block force pushes, pushes to `main`, commits on `main`, merge commits and hand edits to `package-lock.json`. The Stop hook won't let a session finish while `tools/check.sh fast` fails. If a hook blocks something the task really needs, ask the author; don't work around it.
