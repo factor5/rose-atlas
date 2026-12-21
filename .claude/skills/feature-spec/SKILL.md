@@ -1,6 +1,6 @@
 ---
 name: feature-spec
-description: Run the spec Q&A with the author before building a new feature or a behaviour change in the Rosarium app, and commit the agreed spec to docs/specs. Use before writing app code for something not yet decided, e.g. an item from "More ideas for later versions" in docs/plan.md.
+description: Run the spec Q&A with the author before building a new feature or a behaviour change in the Розов атлас app, and commit the agreed spec to docs/specs. Use before writing app code for something not yet decided, e.g. an item from "More ideas for later versions" in docs/plan.md.
 ---
 
 Nothing gets built until the author has decided. Steps:

@@ -2,9 +2,9 @@
 
 > Copied from the Claude Doc [Rose flower info and picture sources](https://claude.ai/artifact/LeoqY8JW7hR4iW51oAdewj) on 2026-12-21. Edit this file from now on, or copy changes over from the doc.
 
-## App plan: Rosarium
+## App plan: Розов атлас
 
-Rosarium is a beautiful, installable web app (PWA) for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists of favourites, roses she owns and roses she wants, with notes. Part 1 of this doc is the app plan; Part 2, from “Overview” on, lists the data and picture sources.
+Розов атлас ("Rose Atlas", also "pink satin") is a beautiful, installable web app (PWA) for one rose lover: browse a catalogue of rose varieties, learn how to plan and grow them, and keep personal lists of favourites, roses she owns and roses she wants, with notes. Part 1 of this doc is the app plan; Part 2, from “Overview” on, lists the data and picture sources.
 
 | Item | Decision |
 |---|---|
@@ -225,7 +225,7 @@ A rose may sit in Favourites and in one of Wish list or My roses at the same tim
 
 ## Repository layout and data pipeline
 
-One repository (for example `rosarium`) holds the data, the pipeline scripts and the app.
+One repository (`rose-atlas`) holds the data, the pipeline scripts and the app.
 
 ### Pipeline steps
 
@@ -265,13 +265,13 @@ Build in seven milestones, each ending in a working, deployed app and passing te
 Decisions:
 
 - Framework: Svelte 5.
-- Still open, app name: Rosarium, or a Bulgarian name such as "Розариум" or "Моите рози"?
+- App name: Розов атлас (decided 2026-12-21); the repository stays `rose-atlas`.
 - Accounts: she uses her own account only; no shared editing.
 - Language: Bulgarian only, all content translated. Location: Ruse, Bulgaria, for weather and calendar timing.
 
 ## Overview
 
-This is a catalogue of public websites with rose information and rose pictures, collected as starting material for the rosarium data and app repository. Each entry says what the site holds and how useful it is as a data or image source.
+This is a catalogue of public websites with rose information and rose pictures, collected as starting material for the rose-atlas data and app repository. Each entry says what the site holds and how useful it is as a data or image source.
 
 The best text data comes from HelpMeFind Roses and the ARS Modern Roses database. The best freely reusable pictures come from Wikimedia Commons, iNaturalist and GBIF, which publish licence information per image. Most other sites are readable but their photos are copyrighted, so link to them rather than copying.
 
