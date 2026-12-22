@@ -6,7 +6,7 @@
   import { t } from '../lib/i18n';
   import { hashForTab } from '../lib/tabs';
   import { loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
-  import { gridView } from '../lib/catalogue/view';
+  import { catalogueSession } from '../lib/catalogue/session';
 
   let { path }: { path: string[] } = $props();
 
@@ -21,14 +21,14 @@
   // Back on the grid: return to where she was when she opened a rose.
   $effect(() => {
     if (!cat || roseId) return;
-    const y = gridView.scrollY;
-    gridView.openedFromGrid = false;
+    const y = catalogueSession.scrollY;
+    catalogueSession.openedFromGrid = false;
     requestAnimationFrame(() => window.scrollTo(0, y));
   });
 
   function opening() {
-    gridView.scrollY = window.scrollY;
-    gridView.openedFromGrid = true;
+    catalogueSession.scrollY = window.scrollY;
+    catalogueSession.openedFromGrid = true;
   }
 
   function onscroll() {

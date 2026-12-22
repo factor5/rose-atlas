@@ -71,10 +71,14 @@ export function formatRange([min, max]: [number, number]): string {
 const cm = (range: [number, number]) => t('unit.cm', { value: formatRange(range) });
 const fragrance = (rose: Rose) => t(`fragrance.${rose.fragrance}` as TextKey);
 
+/** "силен аромат", or "без аромат": the fragrance as a chip or a card icon's label says it. */
+export function fragranceLabel(rose: Rose): string {
+  return rose.fragrance === 0 ? t('fragrance.0') : t('fragrance.chip', { strength: fragrance(rose) });
+}
+
 /** The chips under a rose's name: class, height, fragrance, repeat flowering. */
 export function quickFacts(rose: Rose, cat: CatalogueIndex): string[] {
-  const strength = rose.fragrance === 0 ? t('fragrance.0') : t('fragrance.chip', { strength: fragrance(rose) });
-  return [cat.className(rose.classId), cm(rose.heightCm), strength, t(`repeat.${rose.repeatFlowering}`)];
+  return [cat.className(rose.classId), cm(rose.heightCm), fragranceLabel(rose), t(`repeat.${rose.repeatFlowering}`)];
 }
 
 export interface Fact {
@@ -94,6 +98,7 @@ export function roseFacts(rose: Rose, cat: CatalogueIndex): Fact[] {
     ['fact.petalCount', rose.petalCount && formatRange(rose.petalCount)],
     ['fact.bloomSize', rose.bloomSizeCm && cm(rose.bloomSizeCm)],
     ['fact.fragrance', fragrance(rose)],
+    ['fact.fragranceNotes', rose.fragranceNotes],
     ['fact.height', cm(rose.heightCm)],
     ['fact.width', cm(rose.widthCm)],
     ['fact.habit', t(`habit.${rose.habit}`)],

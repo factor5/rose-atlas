@@ -1,34 +1,37 @@
 <script lang="ts">
   // The Favourites, Wish list and My roses buttons. Disabled until milestone 4 brings sign-in and
-  // the lists (docs/specs/catalogue-ui.md): visible, greyed out, and doing nothing when tapped.
+  // the lists (docs/specs/catalogue-ui.md): visible, greyed out, doing nothing when tapped, and
+  // described to screen readers as coming with sign-in.
   import Icon from './Icon.svelte';
   import { t } from '../lib/i18n';
 
   let { compact = false }: { compact?: boolean } = $props();
+  const hint = $props.id();
 </script>
 
 {#if compact}
   <div class="compact">
-    <button type="button" aria-disabled="true" aria-label={t('lists.favourites')} title={t('lists.soon')}>
+    <button type="button" aria-disabled="true" aria-label={t('lists.favourites')} aria-describedby={hint}>
       <Icon name="heart" size={20} />
     </button>
-    <button type="button" aria-disabled="true" aria-label={t('lists.add')} title={t('lists.soon')}>
+    <button type="button" aria-disabled="true" aria-label={t('lists.add')} aria-describedby={hint}>
       <Icon name="plus" size={20} />
     </button>
+    <span id={hint} hidden>{t('lists.soon')}</span>
   </div>
 {:else}
   <div class="bar">
-    <button type="button" aria-disabled="true" title={t('lists.soon')}>
+    <button type="button" aria-disabled="true" aria-describedby={hint}>
       <Icon name="heart" size={20} /><span>{t('lists.favourites')}</span>
     </button>
-    <button type="button" aria-disabled="true" title={t('lists.soon')}>
+    <button type="button" aria-disabled="true" aria-describedby={hint}>
       <Icon name="star" size={20} /><span>{t('lists.wish')}</span>
     </button>
-    <button type="button" aria-disabled="true" title={t('lists.soon')}>
+    <button type="button" aria-disabled="true" aria-describedby={hint}>
       <Icon name="check" size={20} /><span>{t('lists.mine')}</span>
     </button>
   </div>
-  <p class="soon">{t('lists.soon')}</p>
+  <p class="soon" id={hint}>{t('lists.soon')}</p>
 {/if}
 
 <style>
