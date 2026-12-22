@@ -14,20 +14,29 @@
   } = $props();
 
   const pct = (v: number) => ((v - bounds[0]) / (bounds[1] - bounds[0])) * 100;
+  // When both handles meet at the top end, the low one must be on top, or neither could move.
+  const lowOnTop = $derived(value[0] > bounds[0] + (bounds[1] - bounds[0]) / 2);
 
+  // A handle stops at the other one; the native thumb is put back where the value stopped.
   function setLow(e: Event) {
-    onchange([Math.min(+(e.target as HTMLInputElement).value, value[1]), value[1]]);
+    const input = e.target as HTMLInputElement;
+    const low = Math.min(+input.value, value[1]);
+    input.value = String(low);
+    onchange([low, value[1]]);
   }
 
   function setHigh(e: Event) {
-    onchange([value[0], Math.max(+(e.target as HTMLInputElement).value, value[0])]);
+    const input = e.target as HTMLInputElement;
+    const high = Math.max(+input.value, value[0]);
+    input.value = String(high);
+    onchange([value[0], high]);
   }
 </script>
 
 <div class="range">
   <output>{format(value)}</output>
   <div class="track" style:--lo="{pct(value[0])}%" style:--hi="{pct(value[1])}%">
-    <input type="range" min={bounds[0]} max={bounds[1]} {step} value={value[0]} oninput={setLow}
+    <input type="range" class={{ top: lowOnTop }} min={bounds[0]} max={bounds[1]} {step} value={value[0]} oninput={setLow}
       aria-label={t('filters.from', { name })} aria-valuetext={format([value[0], value[0]])} />
     <input type="range" min={bounds[0]} max={bounds[1]} {step} value={value[1]} oninput={setHigh}
       aria-label={t('filters.to', { name })} aria-valuetext={format([value[1], value[1]])} />
@@ -89,33 +98,37 @@
   }
 
   input::-webkit-slider-thumb {
-    width: 28px;
-    height: 28px;
-    border: 2px solid var(--primary);
+    width: var(--touch);
+    height: var(--touch);
+    border: 0;
     border-radius: 50%;
-    background: var(--surface);
+    background: radial-gradient(circle, var(--surface) 0 11px, var(--primary) 11px 14px, transparent 14.5px);
     pointer-events: auto;
     cursor: pointer;
     appearance: none;
   }
 
   input::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
-    border: 2px solid var(--primary);
+    width: var(--touch);
+    height: var(--touch);
+    border: 0;
     border-radius: 50%;
-    background: var(--surface);
+    background: radial-gradient(circle, var(--surface) 0 11px, var(--primary) 11px 14px, transparent 14.5px);
     pointer-events: auto;
     cursor: pointer;
   }
 
+  input.top {
+    z-index: 2;
+  }
+
   input:focus-visible::-webkit-slider-thumb {
     outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline-offset: -8px;
   }
 
   input:focus-visible::-moz-range-thumb {
     outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline-offset: -8px;
   }
 </style>

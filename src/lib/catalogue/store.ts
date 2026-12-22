@@ -43,9 +43,8 @@ export const noFilters = (): Filters => ({
   classes: [], colors: [], fragrance: [], repeat: [], habits: [], shade: false, awards: [], breeders: [],
 });
 
-export const fragranceLevels = [0, 1, 2, 3, 4] as const;
+const fragranceLevels = [0, 1, 2, 3, 4] as const;
 export const diseaseChoices = [3, 4, 5] as const;
-export { habits, repeatKinds };
 
 export interface CatalogueQuery {
   /** What she typed in the search field; empty for every rose. */
@@ -123,7 +122,8 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
 
 // ---- Filters ----
 
-const sameRange = (a: Range | undefined, b: Range) => !a || (a[0] <= b[0] && a[1] >= b[1]);
+/** No range chosen, or one that covers the whole span: no filter at all. */
+const isFullRange = (chosen: Range | undefined, span: Range) => !chosen || (chosen[0] <= span[0] && chosen[1] >= span[1]);
 
 function filterOptions(cat: Catalogue, byName: Rose[]): FilterOptions {
   const has = <T>(values: (r: Rose) => T[]) => new Set(byName.flatMap(values));
@@ -149,8 +149,8 @@ function filterOptions(cat: Catalogue, byName: Rose[]): FilterOptions {
 function matcher(f: Filters, options: FilterOptions): (rose: Rose) => boolean {
   const any = <T>(chosen: T[], value: T | T[]) =>
     !chosen.length || (Array.isArray(value) ? value.some((v) => chosen.includes(v)) : chosen.includes(value));
-  const height = sameRange(f.height, options.height) ? undefined : f.height;
-  const years = sameRange(f.years, options.years) ? undefined : f.years;
+  const height = isFullRange(f.height, options.height) ? undefined : f.height;
+  const years = isFullRange(f.years, options.years) ? undefined : f.years;
   return (r) =>
     any(f.classes, r.classId) &&
     any(f.colors, r.colors) &&
@@ -184,14 +184,14 @@ export function activeFilters(f: Filters, cat: CatalogueIndex): ActiveFilter[] {
     ...list('classes', (id) => cat.className(id)),
     ...list('colors', (id) => cat.color(id)?.name ?? id),
     ...list('fragrance', (level) => fragranceName(level)),
-    ...(sameRange(f.height, height) ? [] : [{ group: 'height' as const, label: t('filters.heightChip', { value: formatRange(f.height!) }) }]),
+    ...(isFullRange(f.height, height) ? [] : [{ group: 'height' as const, label: t('filters.heightChip', { value: formatRange(f.height!) }) }]),
     ...list('repeat', (k) => t(`repeat.${k}`)),
     ...list('habits', (h) => t(`habit.${h}`)),
     ...(f.shade ? [{ group: 'shade' as const, label: t('shade.yes') }] : []),
-    ...(f.diseaseMin === undefined ? [] : [{ group: 'diseaseMin' as const, label: t('filters.diseaseChip', { value: f.diseaseMin }) }]),
+    ...(f.diseaseMin === undefined ? [] : [{ group: 'diseaseMin' as const, label: t(f.diseaseMin === 5 ? 'filters.diseaseChip.5' : 'filters.diseaseChip', { value: f.diseaseMin }) }]),
     ...list('awards', (id) => cat.award(id)?.name ?? id),
     ...list('breeders', (id) => cat.breeder(id)?.name ?? id),
-    ...(sameRange(f.years, years) ? [] : [{ group: 'years' as const, label: t('filters.yearsChip', { value: formatYears(f.years!) }) }]),
+    ...(isFullRange(f.years, years) ? [] : [{ group: 'years' as const, label: t('filters.yearsChip', { value: formatYears(f.years!) }) }]),
   ];
 }
 
@@ -205,9 +205,6 @@ export function removeFilter(f: Filters, active: ActiveFilter): Filters {
   }
   return next;
 }
-
-/** How many choices a group has, for the "Цвят: 2" chips above the grid. */
-export const chosenIn = (f: Filters, group: ListGroup) => f[group].length;
 
 // ---- Search ----
 
@@ -279,8 +276,9 @@ const fragrance = (rose: Rose) => t(`fragrance.${rose.fragrance}` as TextKey);
 /** "много силен аромат", or "без аромат", for a fragrance level. */
 export const fragranceName = (level: number) =>
   level === 0 ? t('fragrance.0') : t('fragrance.chip', { strength: t(`fragrance.${level}` as TextKey) });
+const yearFormat = new Intl.NumberFormat('bg-BG', { useGrouping: false });
 /** Years without digit grouping: "1900–1980". */
-export const formatYears = ([a, b]: Range) => (a === b ? String(a) : `${a}–${b}`);
+export const formatYears = ([a, b]: Range) => (a === b ? yearFormat.format(a) : `${yearFormat.format(a)}–${yearFormat.format(b)}`);
 
 /** "силен аромат", or "без аромат": the fragrance as a chip or a card icon's label says it. */
 export function fragranceLabel(rose: Rose): string {

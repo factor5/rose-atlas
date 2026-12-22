@@ -204,6 +204,11 @@ describe('query: filters', () => {
     expect(roses.every((r) => r.classId === 'english' && r.fragrance === 4)).toBe(true);
   });
 
+  it('leaves out roses without a disease score when one is chosen', () => {
+    expect(filtered({ diseaseMin: 3 }).every((r) => r.diseaseResistance !== undefined && r.diseaseResistance >= 3)).toBe(true);
+    expect(filtered({ diseaseMin: 3 })).toHaveLength(27);
+  });
+
   it('keeps roses whose height range overlaps the chosen one', () => {
     const roses = filtered({ height: [300, 400] });
     // 'Abraham Darby' grows 150–300 cm, so it touches the range; 'Peace' (120–150) does not.
@@ -257,6 +262,10 @@ describe('activeFilters and removeFilter', () => {
     expect(activeFilters(f, cat).map((a) => a.label)).toEqual([
       'Английска роза (Дейвид Остин)', 'червено', 'много силен аромат', 'Височина 100–200 см', 'понася полусянка', 'Устойчивост поне 4 от 5', 'Година 1900–1980',
     ]);
+  });
+
+  it('says a top disease score as it is', () => {
+    expect(activeFilters({ ...noFilters(), diseaseMin: 5 }, cat).map((a) => a.label)).toEqual(['Устойчивост 5 от 5']);
   });
 
   it('leaves out a range at its full width', () => {
