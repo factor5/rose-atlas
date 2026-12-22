@@ -106,6 +106,23 @@ service cloud.firestore {
         allow read, delete: if owner();
         allow create, update: if owner() && validNote(id);
       }
+
+      // The "Мои снимки" gallery (docs/specs/notes.md): users/{uid}/photos/{id}, one photo of a catalogue rose or
+      // her own, with when she added it.
+      function validGalleryPhoto(id) {
+        let d = request.resource.data;
+        return id.size() <= 100
+          && d.keys().hasOnly(['roseId', 'customRoseId', 'path', 'width', 'height', 'addedAt'])
+          && (('roseId' in d && !('customRoseId' in d) && d.roseId is string && d.roseId.size() <= 100)
+            || ('customRoseId' in d && !('roseId' in d) && d.customRoseId is string && d.customRoseId.size() <= 100))
+          && validPhoto({ 'path': d.get('path', null), 'width': d.get('width', null), 'height': d.get('height', null) })
+          && d.addedAt is timestamp;
+      }
+
+      match /photos/{id} {
+        allow read, delete: if owner();
+        allow create, update: if owner() && validGalleryPhoto(id);
+      }
     }
   }
 }

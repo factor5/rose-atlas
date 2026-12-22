@@ -136,7 +136,7 @@ describe('lists', () => {
     apps.push(app);
     const db = getFirestore(app);
     connectFirestoreEmulator(db, EMULATOR_HOST, EMULATOR_PORTS.firestore, { mockUserToken: { sub: uid, email: EMAIL, email_verified: true } });
-    const watch = watchLists(db, uid, (state) => seen.push(listsOf(state, 'peace')));
+    const watch = watchLists(db, uid, ({ state }) => seen.push(listsOf(state, 'peace')));
     watches.push(watch);
     await watch.ready;
     watch.add('wish', 'peace');
@@ -350,5 +350,67 @@ describe('notes', () => {
     await expect.poll(() => notesOf(laptop, roseId)).toHaveLength(1);
     expect(phone.deleteCustom(roseId)).toBe(true);
     await expect.poll(() => notesOf(laptop, roseId)).toEqual([]);
+  });
+});
+
+describe('the gallery', () => {
+  const photo = (uid: string, id: string) => ({ path: `users/${uid}/photos/${id}.webp`, width: 1600, height: 1200 });
+  const galleryOf = (watch: ListsWatch, roseId: string) => watch.photos().filter((p) => p.roseId === roseId);
+
+  it('takes photos, the last added first, and they reach the other device', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    phone.add('mine', 'peace');
+    const first = phone.addPhoto('peace', photo(uid, 'a'));
+    const second = phone.addPhoto('peace', photo(uid, 'b'));
+    expect(galleryOf(phone, 'peace').map((p) => p.id).sort()).toEqual([first, second].sort());
+    await expect.poll(() => galleryOf(laptop, 'peace')).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: first, roseId: 'peace', ...photo(uid, 'a') }),
+      expect.objectContaining({ id: second, roseId: 'peace', ...photo(uid, 'b') }),
+    ]));
+    expect(galleryOf(laptop, 'peace').every((p) => p.addedAt > 0)).toBe(true);
+  });
+
+  it('deletes a photo, and undo brings it back', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    const id = phone.addPhoto('peace', photo(uid, 'a'));
+    const undo = phone.deletePhoto(id);
+    expect(galleryOf(phone, 'peace')).toEqual([]);
+    await expect.poll(() => galleryOf(laptop, 'peace')).toEqual([]);
+    undo?.();
+    await expect.poll(() => galleryOf(laptop, 'peace')).toEqual([expect.objectContaining({ id, ...photo(uid, 'a') })]);
+    expect(phone.deletePhoto('no-such-photo')).toBeNull();
+  });
+
+  it('stays when the rose leaves My roses', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    phone.add('mine', 'peace');
+    phone.addPhoto('peace', photo(uid, 'a'));
+    await expect.poll(() => lists(laptop, 'peace')).toEqual(['mine']);
+    phone.remove('mine', 'peace');
+    expect(galleryOf(phone, 'peace')).toHaveLength(1);
+    await expect.poll(() => lists(laptop, 'peace')).toEqual([]);
+    expect(galleryOf(laptop, 'peace')).toHaveLength(1);
+  });
+
+  it('of her own rose goes with it, from its page or its last list, and undo brings it back', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    const roseId = phone.createCustom({ name: 'Бабината роза', colors: [] }, 'mine');
+    phone.addPhoto(roseId, photo(uid, 'a'));
+    await expect.poll(() => galleryOf(laptop, roseId)).toHaveLength(1);
+    const change = phone.remove('mine', roseId);
+    expect(galleryOf(phone, roseId)).toEqual([]);
+    await expect.poll(() => galleryOf(laptop, roseId)).toEqual([]);
+    change?.undo();
+    await expect.poll(() => galleryOf(laptop, roseId)).toHaveLength(1);
+    expect(phone.deleteCustom(roseId)).toBe(true);
+    await expect.poll(() => galleryOf(laptop, roseId)).toEqual([]);
   });
 });

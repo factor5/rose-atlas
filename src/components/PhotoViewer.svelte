@@ -1,6 +1,7 @@
 <script lang="ts">
   // Full-screen photos: swipe sideways between them; pinch with two fingers (or double-tap) to zoom,
-  // drag to move a zoomed photo. Closes with the button or Back on Android (Escape).
+  // drag to move a zoomed photo. Closes with the button or Back on Android (Escape). With `ondelete`, a button
+  // under the photo deletes the one shown ("Изтрий снимката" in "Мои снимки").
   import { onMount } from 'svelte';
   import Icon from './Icon.svelte';
   import Photo from './Photo.svelte';
@@ -13,11 +14,13 @@
     caption?: string;
   }
 
-  let { photos, name, start, onclose }: {
+  let { photos, name, start, onclose, ondelete }: {
     photos: ViewerPhoto[];
     name: string;
     start: number;
     onclose: (index: number) => void;
+    /** Deletes the photo shown; the viewer closes first. */
+    ondelete?: (index: number) => void;
   } = $props();
 
   let dialog: HTMLDialogElement | undefined = $state();
@@ -55,6 +58,12 @@
 
   function close() {
     dialog?.close();
+  }
+
+  function remove() {
+    const index = current;
+    close();
+    ondelete?.(index);
   }
 
   function onscroll() {
@@ -114,6 +123,9 @@
   <button type="button" class="close" aria-label={t('photo.close')} onclick={close}>
     <Icon name="close" />
   </button>
+  {#if ondelete}
+    <button type="button" class="delete" onclick={remove}>{t('gallery.delete')}</button>
+  {/if}
 </dialog>
 
 <style>
@@ -174,6 +186,25 @@
     font-size: 13px;
     opacity: 0.8;
     text-align: center;
+  }
+
+  .delete {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--touch);
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--viewer-button);
+    color: var(--viewer-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
   }
 
   .close {

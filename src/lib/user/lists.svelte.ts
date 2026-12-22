@@ -1,21 +1,21 @@
 // The lists part of the user store, as the screens use it (docs/specs/accounts-and-lists.md): which lists a
 // rose is in, each list's roses and their fields, her own roses, adding, removing and editing, and her notes on
-// roses (docs/specs/notes.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
+// roses and her "Мои снимки" gallery (docs/specs/notes.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Connection } from './firebase';
 import {
   emptyLists, onlyIn, listsOf, localDate, newestFirst, wishOrMine,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
-import { newestNotesFirst, type Note, type NoteFields } from './notes';
+import { newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields } from './notes';
 import type { PendingPhoto } from './photo-queue';
 import { userPhotos } from './photos.svelte';
 
 /** A photo she has just added in the editor: where it goes in Storage, and its file. */
 export type NewPhotoFile = PendingPhoto;
 
-/** A deleted note's undo, and what to do once the undo has gone unused: delete its photo files. */
-export interface NoteDeletion {
+/** A deleted note's or gallery photo's undo, and what to do once the undo has gone unused: delete its photo files. */
+export interface Deletion {
   undo(): void;
   settle(): void;
 }
@@ -27,6 +27,8 @@ class UserLists {
   customRoses: CustomRoses = $state.raw(new Map());
   /** All her notes, the latest day first; empty while signed out. */
   notes: readonly Note[] = $state.raw([]);
+  /** All her gallery photos, the last added first; empty while signed out. */
+  photos: readonly GalleryPhoto[] = $state.raw([]);
   /** Whether the lists are known yet (from the device's cache when offline). */
   ready = $state(false);
 
@@ -39,11 +41,12 @@ class UserLists {
     if (this.#watch && this.#uid === uid) return;
     this.disconnect();
     this.#uid = uid;
-    const watch = connection.watchLists(uid, (state, customRoses, notes) => {
+    const watch = connection.watchLists(uid, ({ state, customRoses, notes, photos }) => {
       if (this.#watch !== watch) return;
       this.state = state;
       this.customRoses = customRoses;
       this.notes = newestNotesFirst(notes);
+      this.photos = newestPhotosFirst(photos);
     });
     this.#watch = watch;
     this.#ready = watch.ready.then(
@@ -67,6 +70,7 @@ class UserLists {
     this.state = emptyLists();
     this.customRoses = new Map();
     this.notes = [];
+    this.photos = [];
     this.ready = false;
   }
 
@@ -117,7 +121,7 @@ class UserLists {
     return (await this.#ready)?.edit(list, roseId, edit) ?? false;
   }
 
-  /** Takes a rose out of a list; her own rose leaving its last list goes, and with it its notes' photo files. */
+  /** Takes a rose out of a list; her own rose leaving its last list goes, and with it its photo files. */
   async remove(list: ListName, roseId: string): Promise<ListChange | null> {
     const watch = await this.#ready;
     if (!watch) return null;
@@ -138,7 +142,7 @@ class UserLists {
     return (await this.#ready)?.editCustom(roseId, rose) ?? false;
   }
 
-  /** Deletes her own rose, with its notes and, after them, their photo files. */
+  /** Deletes her own rose, with its notes and gallery and, after them, their photo files. */
   async deleteCustom(roseId: string): Promise<boolean> {
     const watch = await this.#ready;
     if (!watch) return false;
@@ -148,8 +152,9 @@ class UserLists {
     return deleted;
   }
 
+  /** The files of a rose's photos, in its notes and its gallery. */
   #photoPathsOf(roseId: string): string[] {
-    return this.notesOf(roseId).flatMap((note) => note.photos.map((photo) => photo.path));
+    return [...this.notesOf(roseId).flatMap((note) => note.photos), ...this.photosOf(roseId)].map((photo) => photo.path);
   }
 
   /** A rose's notes, the latest day first. */
@@ -157,8 +162,45 @@ class UserLists {
     return this.notes.filter((note) => note.roseId === roseId);
   }
 
-  hasNotes(roseId: string): boolean {
-    return this.notes.some((note) => note.roseId === roseId);
+  /** Whether a rose has notes or gallery photos, which go with her own rose when it is deleted. */
+  hasNotesOrPhotos(roseId: string): boolean {
+    return this.notes.some((note) => note.roseId === roseId) || this.photos.some((photo) => photo.roseId === roseId);
+  }
+
+  /** A rose's "Мои снимки", the last added first. */
+  photosOf(roseId: string): GalleryPhoto[] {
+    return this.photos.filter((photo) => photo.roseId === roseId);
+  }
+
+  /** The photo she added last to a rose's gallery, which stands on its cards in Градина. */
+  latestPhoto(roseId: string): GalleryPhoto | undefined {
+    return this.photos.find((photo) => photo.roseId === roseId);
+  }
+
+  /**
+   * Adds photos to a rose's gallery: each file is kept on the device and uploaded when there is network, while
+   * its record is written at once. Only while the rose is in Имам я; false otherwise.
+   */
+  async addPhotos(roseId: string, files: readonly (NewPhotoFile & { width: number; height: number })[]): Promise<boolean> {
+    const watch = await this.#ready;
+    if (!watch || !this.has('mine', roseId)) return false;
+    for (const { path, blob, width, height } of files) {
+      userPhotos.add(path, blob);
+      watch.addPhoto(roseId, { path, width, height });
+    }
+    return true;
+  }
+
+  /**
+   * Deletes a gallery photo; returns its undo, and `settle` to call once the undo has gone unused, which deletes
+   * its file. Null if there was no such photo.
+   */
+  async deletePhoto(photoId: string): Promise<Deletion | null> {
+    const watch = await this.#ready;
+    const photo = this.photos.find((p) => p.id === photoId);
+    const undo = photo ? watch?.deletePhoto(photoId) : null;
+    if (!photo || !undo) return null;
+    return withSettle(undo, [photo.path]);
   }
 
   /**
@@ -189,22 +231,27 @@ class UserLists {
    * Deletes a note; returns its undo, and `settle` to call once the undo has gone unused, which deletes its
    * photo files. Null if there was no such note.
    */
-  async deleteNote(noteId: string): Promise<NoteDeletion | null> {
+  async deleteNote(noteId: string): Promise<Deletion | null> {
     const watch = await this.#ready;
     const note = this.notes.find((n) => n.id === noteId);
     const undo = note ? watch?.deleteNote(noteId) : null;
     if (!note || !undo) return null;
-    let undone = false;
-    return {
-      undo() {
-        undone = true;
-        undo();
-      },
-      settle() {
-        if (!undone && note.photos.length) void userPhotos.remove(note.photos.map((photo) => photo.path));
-      },
-    };
+    return withSettle(undo, note.photos.map((photo) => photo.path));
   }
+}
+
+/** A deletion whose photo files go once its undo has gone unused. */
+function withSettle(undo: () => void, paths: readonly string[]): Deletion {
+  let undone = false;
+  return {
+    undo() {
+      undone = true;
+      undo();
+    },
+    settle() {
+      if (!undone && paths.length) void userPhotos.remove(paths);
+    },
+  };
 }
 
 export const userLists = new UserLists();

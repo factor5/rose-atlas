@@ -116,7 +116,7 @@
       {#if roses.length}
         <ul class="grid" aria-label={t('garden.roses')}>
           {#each roses as r (r.id)}
-            <RoseCard rose={r} {cat} href={hashForRose(r.id, 'garden')} />
+            <RoseCard rose={r} {cat} href={hashForRose(r.id, 'garden')} ownPhoto />
           {/each}
         </ul>
       {:else}

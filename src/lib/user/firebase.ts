@@ -34,9 +34,7 @@ import {
 } from 'firebase/storage';
 import { checkAccess, type Access } from './access';
 import type { Upload } from './photo-queue';
-import type { ListsState } from './lists';
-import type { Note } from './notes';
-import { watchLists, type CustomRoses, type ListsWatch } from './lists-firestore';
+import { watchLists, type ListsSnapshot, type ListsWatch } from './lists-firestore';
 import type { FirebaseTarget } from './config';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from './emulator';
 
@@ -59,8 +57,8 @@ export interface Connection {
   /** Signs out and clears the personal data cached on the device. */
   signOut(): Promise<void>;
   access(user: User): Promise<Access>;
-  /** Watches the signed-in account's lists, own roses and notes, live and from the offline cache. */
-  watchLists(uid: string, onChange: (state: ListsState, customRoses: CustomRoses, notes: readonly Note[]) => void): ListsWatch;
+  /** Watches the signed-in account's lists, own roses, notes and gallery, live and from the offline cache. */
+  watchLists(uid: string, onChange: (snapshot: ListsSnapshot) => void): ListsWatch;
   /** Her photo files in Storage (storage.rules). */
   photos: PhotoFiles;
 }
