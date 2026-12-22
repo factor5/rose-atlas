@@ -11,7 +11,6 @@
   import { hashForTab } from '../lib/tabs';
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import { catalogueSession } from '../lib/catalogue/session';
-  import { userLists } from '../lib/user/lists.svelte';
 
   /** `from`: the tab the page is shown in, Каталог or Градина; its back link leads there. */
   let { rose, cat, from = 'catalogue' }: { rose: Rose; cat: CatalogueIndex; from?: 'catalogue' | 'garden' } = $props();
@@ -51,8 +50,8 @@
 <ListButtons {rose} />
 <!-- In Градина: the fields of the list the rose is in. -->
 {#if from === 'garden'}<ListFields {rose} />{/if}
-<!-- Her photos, in "Моето растение" when that is shown, else on their own. -->
-{#if from !== 'garden' || !userLists.has('mine', rose.id)}<MyPhotos {rose} />{/if}
+<!-- Her photos once the rose has left Имам я; while it is there, they are in "Моето растение". -->
+<MyPhotos {rose} />
 <RoseNotes {rose} />
 
 {#snippet section(id: string, title: TextKey, open: boolean, body: import('svelte').Snippet)}
