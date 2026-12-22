@@ -4,6 +4,7 @@
   // and a note, with "Купих я". Each field is saved as she leaves it; there is no Save button.
   import Icon from './Icon.svelte';
   import { t } from '../lib/i18n';
+  import { openPicker } from '../lib/picker';
   import { addTo, type RoseRef } from '../lib/user/list-actions';
   import { MAX_LENGTH, formatDate, formatPrice, localDate, parsePrice, priorityOf, type FieldsEdit } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
@@ -29,14 +30,6 @@
   const saveMine = (edit: FieldsEdit<'mine'>) => save('mine', edit);
   const saveWish = (edit: FieldsEdit<'wish'>) => save('wish', edit);
 
-  // A tap anywhere on the field opens the picker; on a computer a click opens only the part it lands on.
-  function openPicker(e: MouseEvent) {
-    try {
-      (e.currentTarget as HTMLInputElement).showPicker();
-    } catch {
-      // Not offered by this browser: the field still takes typing.
-    }
-  }
 
   function savePrice(e: Event) {
     const input = e.currentTarget as HTMLInputElement;

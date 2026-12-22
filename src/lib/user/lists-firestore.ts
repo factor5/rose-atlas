@@ -61,7 +61,10 @@ export interface ListsWatch {
   deleteCustom(roseId: string): boolean;
   /** Writes a note on a rose (in a list or not); returns the note's id. */
   addNote(roseId: string, fields: NoteFields): string;
-  /** Replaces a note's date, type and text; false if there is no such note. */
+  /**
+   * Saves a note's date, type and text; only the ones that changed are written, so edits from two devices to
+   * different fields both stay. False if there is no such note.
+   */
   editNote(noteId: string, fields: NoteFields): boolean;
   /** Deletes a note; returns its undo, or null if there is no such note. */
   deleteNote(noteId: string): (() => void) | null;
@@ -304,11 +307,13 @@ export function watchLists(
     editNote(noteId, fields) {
       const before = raw[NOTES].get(noteId);
       if (!before) return false;
+      const changed = Object.fromEntries(Object.entries(noteData(fields)).filter(([field, value]) => before[field] !== value));
+      if (!Object.keys(changed).length) return true;
       apply([{
         store: NOTES,
         id: noteId,
-        local: { ...before, ...noteData(fields), updatedAt: Timestamp.now() },
-        remote: { ...noteData(fields), updatedAt: serverTimestamp() },
+        local: { ...before, ...changed, updatedAt: Timestamp.now() },
+        remote: { ...changed, updatedAt: serverTimestamp() },
         update: true,
       }]);
       return true;
