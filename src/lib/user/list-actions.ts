@@ -14,13 +14,20 @@ export interface RoseRef {
 
 const listName = (list: ListName) => t(`lists.${list}`);
 
+// One action at a time, each deciding on what the one before left: two quick taps on "Имам я" before the
+// lists have loaded add the rose and then ask to take it out, rather than adding it twice.
+let queue: Promise<void> = Promise.resolve();
+function inTurn<A extends unknown[]>(action: (...args: A) => Promise<void>): (...args: A) => Promise<void> {
+  return (...args) => (queue = queue.then(() => action(...args)).catch((error) => console.error('Розов атлас: a list action failed', error)));
+}
+
 /** Does `action` now when signed in, otherwise after she signs in from the sheet. */
 export function whenSignedIn(action: () => void): void {
   if (session.status === 'signed-in') action();
   else prompts.askToSignIn(action);
 }
 
-export async function addTo(list: ListName, rose: RoseRef): Promise<void> {
+async function add(list: ListName, rose: RoseRef): Promise<void> {
   const change = await userLists.add(list, rose.id);
   if (!change) return;
   const text = change.movedFrom
@@ -29,7 +36,7 @@ export async function addTo(list: ListName, rose: RoseRef): Promise<void> {
   prompts.showToast(text, change.undo);
 }
 
-export async function removeFrom(list: ListName, rose: RoseRef): Promise<void> {
+async function remove(list: ListName, rose: RoseRef): Promise<void> {
   if (list === 'mine' && !(await prompts.confirm(t('lists.confirmRemoveMine', { name: rose.name }), t('lists.remove')))) return;
   const change = await userLists.remove(list, rose.id);
   if (!change) return;
@@ -37,8 +44,11 @@ export async function removeFrom(list: ListName, rose: RoseRef): Promise<void> {
   prompts.showToast(t('lists.removed'), list === 'mine' ? undefined : change.undo);
 }
 
+export const addTo = inTurn(add);
+export const removeFrom = inTurn(remove);
+
 /** In the list: take it out; otherwise put it in. Decided once the lists are known, e.g. right after sign-in. */
-export async function toggle(list: ListName, rose: RoseRef): Promise<void> {
+export const toggle = inTurn(async (list: ListName, rose: RoseRef) => {
   if (!(await userLists.whenReady())) return;
-  await (userLists.has(list, rose.id) ? removeFrom(list, rose) : addTo(list, rose));
-}
+  await (userLists.has(list, rose.id) ? remove(list, rose) : add(list, rose));
+});

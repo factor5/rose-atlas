@@ -40,8 +40,8 @@
     min-height: var(--touch);
     padding: 4px 8px 4px 16px;
     border-radius: var(--radius-card);
-    background: var(--text);
-    color: var(--bg);
+    background: var(--toast-bg);
+    color: var(--toast-text);
     box-shadow: var(--shadow);
     pointer-events: auto;
   }
@@ -52,7 +52,7 @@
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: var(--accent);
+    color: var(--toast-action);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
