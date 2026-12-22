@@ -2,6 +2,8 @@
 // in, and a list's roses, newest first. Plain data, so screens and the catalogue filter can use it without
 // loading Firebase; lists-firestore.ts keeps it in step with Firestore.
 
+import { nameCollator } from '../catalogue/store';
+
 /** In the order of the segments in Градина: Имам я, Искам я, Любими. */
 export const LIST_NAMES = ['mine', 'wish', 'favourites'] as const;
 export type ListName = (typeof LIST_NAMES)[number];
@@ -91,8 +93,6 @@ export function newestFirst(state: ListsState, list: ListName): Entry[] {
 /** How a list in Градина can be sorted; по приоритет only for Искам я. */
 export const LIST_SORTS = ['added', 'name', 'priority'] as const;
 export type ListSort = (typeof LIST_SORTS)[number];
-
-const nameCollator = new Intl.Collator('bg', { sensitivity: 'base', numeric: true });
 
 /** A list's entries in the chosen order: newest first, by name, or by priority (highest first, then newest). */
 export function sortEntries(entries: readonly Entry[], sort: ListSort, nameOf: (entry: Entry) => string): Entry[] {

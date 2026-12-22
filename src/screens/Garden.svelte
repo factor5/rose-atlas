@@ -18,7 +18,7 @@
   import RoseDetail from './RoseDetail.svelte';
   import { t } from '../lib/i18n';
   import { hashForRose, hashForTab } from '../lib/tabs';
-  import { loadCatalogue, noFilters, type CatalogueIndex } from '../lib/catalogue/store';
+  import { loadCatalogue, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import { LIST_NAMES, LIST_SORTS, sortEntries } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { session } from '../lib/user/session.svelte';
@@ -35,12 +35,16 @@
   const view = $derived(views[segment]);
   const sorts = $derived(LIST_SORTS.filter((sort) => sort !== 'priority' || segment === 'wish'));
   // A list's roses that are in the catalogue, found by the catalogue's search and in the chosen order.
-  const inList = $derived(cat ? userLists.entries(segment).filter((entry) => cat!.rose(entry.roseId)) : []);
+  const inList: ReadonlyMap<string, Rose> = $derived(
+    new Map(userLists.entries(segment).flatMap((entry) => {
+      const r = cat?.rose(entry.roseId);
+      return r ? [[entry.roseId, r] as const] : [];
+    })),
+  );
   const roses = $derived.by(() => {
-    if (!cat) return [];
-    const found = view.text.trim() ? new Set(cat.query({ text: view.text, sort: 'name', filters: noFilters() }).map((r) => r.id)) : undefined;
-    const entries = inList.filter((entry) => !found || found.has(entry.roseId));
-    return sortEntries(entries, view.sort, (entry) => cat!.rose(entry.roseId)!.name).map((entry) => cat!.rose(entry.roseId)!);
+    const found = cat?.search(view.text);
+    const entries = userLists.entries(segment).filter((entry) => inList.has(entry.roseId) && (!found || found.has(entry.roseId)));
+    return sortEntries(entries, view.sort, (entry) => inList.get(entry.roseId)!.name).map((entry) => inList.get(entry.roseId)!);
   });
 </script>
 
@@ -66,7 +70,7 @@
   {:else if failed}
     <EmptyState text={t('catalogue.error')} />
   {:else if cat && userLists.ready}
-    {#if inList.length}
+    {#if inList.size}
       <div class="bar">
         <label class="search">
           <Icon name="search" size={20} />

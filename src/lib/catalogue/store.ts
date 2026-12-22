@@ -77,6 +77,8 @@ export interface CatalogueIndex {
   roses: Rose[];
   /** The roses that match the search, in the chosen order. */
   query(q: CatalogueQuery): Rose[];
+  /** The ids of the roses that match what she typed; undefined for an empty search (every rose). */
+  search(text: string): Set<string> | undefined;
   /** What the filter sheet offers. */
   options: FilterOptions;
   rose(id: string): Rose | undefined;
@@ -111,8 +113,9 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
   return {
     roses: byName,
     options,
-    query: ({ text, sort, filters, inLists = () => [] }) => {
-      const found = text.trim() ? new Set(search.search(text).map((hit) => hit.id as string)) : undefined;
+    search: (text) => (text.trim() ? new Set(search.search(text).map((hit) => hit.id as string)) : undefined),
+    query({ text, sort, filters, inLists = () => [] }) {
+      const found = this.search(text);
       const fits = matcher(filters, options, inLists);
       return sorted[sort].filter((r) => (!found || found.has(r.id)) && fits(r));
     },

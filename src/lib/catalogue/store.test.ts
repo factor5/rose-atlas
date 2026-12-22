@@ -127,6 +127,12 @@ describe('query: search', () => {
     expect(found('xyzzy')).toEqual([]);
   });
 
+  it('gives the ids that match, for searching a list in Градина', () => {
+    expect(cat.search('Gloria Dei')).toContain('peace');
+    expect(cat.search('xyzzy')).toEqual(new Set());
+    expect(cat.search('  ')).toBeUndefined();
+  });
+
   it('keeps the chosen order among the results', () => {
     const names = cat.query({ text: 'Meilland', sort: 'name', filters: noFilters() }).map((r) => r.name);
     expect(names.length).toBeGreaterThan(1);

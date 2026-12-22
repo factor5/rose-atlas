@@ -18,20 +18,16 @@
   const id = $props.id();
   let priceInvalid = $state(false);
 
-  const plural = new Intl.PluralRules('bg');
+  const plural = new Intl.PluralRules('bg-BG');
   const stars = (count: number) => t(plural.select(count) === 'one' ? 'fields.stars.one' : 'fields.stars.other', { count });
   const isLink = (text: string | undefined) => !!text && /^https?:\/\/\S+$/.test(text.trim());
 
   /** The text of a field as she left it: trimmed, and null (cleared) when empty. */
   const text = (e: Event) => (e.currentTarget as HTMLInputElement).value.trim() || null;
 
-  function saveMine(edit: FieldsEdit<'mine'>) {
-    void userLists.edit('mine', rose.id, edit);
-  }
-
-  function saveWish(edit: FieldsEdit<'wish'>) {
-    void userLists.edit('wish', rose.id, edit);
-  }
+  const save = <L extends 'wish' | 'mine'>(list: L, edit: FieldsEdit<L>) => void userLists.edit(list, rose.id, edit);
+  const saveMine = (edit: FieldsEdit<'mine'>) => save('mine', edit);
+  const saveWish = (edit: FieldsEdit<'wish'>) => save('wish', edit);
 
   // A tap anywhere on the field opens the picker; on a computer a click opens only the part it lands on.
   function openPicker(e: MouseEvent) {
