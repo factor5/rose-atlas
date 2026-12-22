@@ -75,6 +75,23 @@ Then('не виждам снимка на цял екран', async ({ page }) =
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-Then('бутонът {текст} е неактивен', async ({ page }, name: string) => {
-  await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-disabled', 'true');
+Then('бутонът {текст} е неактивен и обяснява {текст}', async ({ page }, name: string, hint: string) => {
+  const button = page.getByRole('main').getByRole('button', { name, exact: true });
+  await expect(button).toHaveAttribute('aria-disabled', 'true');
+  await expect(button).toHaveAccessibleDescription(hint);
+});
+
+Then('бутонът {текст} на розата {текст} е неактивен и обяснява {текст}', async ({ page }, name: string, roseName: string, hint: string) => {
+  const button = rose(page, roseName).getByRole('button', { name, exact: true });
+  await expect(button).toHaveAttribute('aria-disabled', 'true');
+  await expect(button).toHaveAccessibleDescription(hint);
+});
+
+// A greyed-out button is tapped anyway (Playwright would otherwise wait for it to be enabled), to show nothing happens.
+When('докосна неактивния бутон {текст}', async ({ page }, name: string) => {
+  await page.getByRole('main').getByRole('button', { name, exact: true }).click({ force: true });
+});
+
+When('докосна неактивния бутон {текст} на розата {текст}', async ({ page }, name: string, roseName: string) => {
+  await rose(page, roseName).getByRole('button', { name, exact: true }).click({ force: true });
 });

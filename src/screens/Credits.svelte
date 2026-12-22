@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Icon from '../components/Icon.svelte';
+  import BackLink from '../components/BackLink.svelte';
+  import Photo from '../components/Photo.svelte';
+  import PhotoCredit from '../components/PhotoCredit.svelte';
   import { t } from '../lib/i18n';
   import { hashForRose, hashForTab } from '../lib/tabs';
   import { loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
@@ -9,7 +11,7 @@
   loadCatalogue().then((c) => (cat = c), () => (failed = true));
 </script>
 
-<a class="back" href={hashForTab('profile')}><Icon name="back" size={20} />{t('credits.back')}</a>
+<BackLink href={hashForTab('profile')} label={t('credits.back')} />
 <h1>{t('credits.title')}</h1>
 <p class="intro">{t('credits.intro')}</p>
 
@@ -22,12 +24,8 @@
       <ul>
         {#each cat.photos(rose.id) as photo (photo.id)}
           <li>
-            <img src={photo.thumbUrl} alt="" loading="lazy" decoding="async" crossorigin="anonymous" />
-            <span>
-              <span class="author">{photo.author}</span><br />
-              {#if photo.licenseUrl}<a href={photo.licenseUrl} target="_blank" rel="noopener">{photo.license}</a>{:else}{photo.license}{/if}
-              · <a href={photo.sourceUrl} target="_blank" rel="noopener">{t('credits.source')}</a>
-            </span>
+            <span class="thumb"><Photo src={photo.thumbUrl} alt="" /></span>
+            <span><PhotoCredit {photo} /></span>
           </li>
         {/each}
       </ul>
@@ -36,16 +34,6 @@
 {/if}
 
 <style>
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: var(--touch);
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 500;
-  }
-
   .intro {
     color: var(--muted);
     font-size: 14px;
@@ -81,16 +69,12 @@
     overflow-wrap: anywhere;
   }
 
-  img {
+  .thumb {
     flex: none;
+    overflow: hidden;
     width: 48px;
     height: 60px;
-    object-fit: cover;
     border-radius: 8px;
     background: var(--line);
-  }
-
-  li a {
-    color: var(--primary);
   }
 </style>

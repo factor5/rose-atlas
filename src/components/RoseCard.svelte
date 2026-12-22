@@ -2,15 +2,15 @@
   import Icon from './Icon.svelte';
   import ListButtons from './ListButtons.svelte';
   import Photo from './Photo.svelte';
-  import { t, type TextKey } from '../lib/i18n';
+  import { t } from '../lib/i18n';
   import { hashForRose } from '../lib/tabs';
-  import type { CatalogueIndex, Rose } from '../lib/catalogue/store';
+  import { fragranceLabel, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
 
   let { rose, cat, onopen }: { rose: Rose; cat: CatalogueIndex; onopen: () => void } = $props();
 
   const photo = $derived(cat.photos(rose.id)[0]);
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
-  const scent = $derived(t('fragrance.chip', { strength: t(`fragrance.${rose.fragrance}` as TextKey) }));
+  const scent = $derived(fragranceLabel(rose));
 </script>
 
 <li class="card">

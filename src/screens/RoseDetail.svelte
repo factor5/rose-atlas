@@ -1,11 +1,13 @@
 <script lang="ts">
+  import BackLink from '../components/BackLink.svelte';
   import Gallery from '../components/Gallery.svelte';
   import Icon from '../components/Icon.svelte';
+  import PhotoCredit from '../components/PhotoCredit.svelte';
   import ListButtons from '../components/ListButtons.svelte';
   import { t, type TextKey } from '../lib/i18n';
   import { hashForTab } from '../lib/tabs';
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
-  import { gridView } from '../lib/catalogue/view';
+  import { catalogueSession } from '../lib/catalogue/session';
 
   let { rose, cat }: { rose: Rose; cat: CatalogueIndex } = $props();
 
@@ -21,14 +23,14 @@
 
   // Back to the grid: go back in history when the grid opened this page, so it returns to the same place.
   function back(e: MouseEvent) {
-    if (gridView.openedFromGrid) {
+    if (catalogueSession.openedFromGrid) {
       e.preventDefault();
       history.back();
     }
   }
 </script>
 
-<a class="back" href={hashForTab('catalogue')} onclick={back}><Icon name="back" size={20} />{t('rose.back')}</a>
+<BackLink href={hashForTab('catalogue')} label={t('rose.back')} onclick={back} />
 
 <Gallery {photos} name={rose.name} />
 
@@ -55,7 +57,6 @@
 {#snippet description()}
   <p>{rose.description}</p>
   <p><strong>{t('rose.colour')}:</strong> {rose.colorDescription}</p>
-  {#if rose.fragranceNotes}<p><strong>{t('fact.fragrance')}:</strong> {rose.fragranceNotes}</p>{/if}
 {/snippet}
 
 {#snippet characteristics()}
@@ -89,11 +90,7 @@
 {#snippet credits()}
   <ol class="plain">
     {#each photos as photo (photo.id)}
-      <li>
-        {photo.author} ·
-        {#if photo.licenseUrl}<a href={photo.licenseUrl} target="_blank" rel="noopener">{photo.license}</a>{:else}{photo.license}{/if}
-        · <a href={photo.sourceUrl} target="_blank" rel="noopener">{t('credits.source')}</a>
-      </li>
+      <li><PhotoCredit {photo} /></li>
     {/each}
   </ol>
 {/snippet}
@@ -108,16 +105,6 @@
 </div>
 
 <style>
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: var(--touch);
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 500;
-  }
-
   .head {
     padding: 16px 0 12px;
   }
@@ -230,7 +217,7 @@
     vertical-align: -3px;
   }
 
-  a:not(.back) {
+  a {
     color: var(--primary);
   }
 </style>

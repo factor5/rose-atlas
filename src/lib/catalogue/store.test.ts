@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildCatalogue } from './build.ts';
 import { readInputs } from '../../../tools/data/files.ts';
-import { indexCatalogue, largePhotoUrl, quickFacts, roseFacts } from './store.ts';
+import { fragranceLabel, indexCatalogue, largePhotoUrl, quickFacts, roseFacts } from './store.ts';
 
 // The real catalogue, built in memory from data/ as `npm run build:data` builds it.
 const built = buildCatalogue(readInputs());
@@ -40,6 +40,14 @@ describe('quickFacts', () => {
   });
 });
 
+describe('fragranceLabel', () => {
+  it('names the strength as a fragrance, or says there is none', () => {
+    expect(fragranceLabel(cat.rose('peace')!)).toBe('лек аромат');
+    const scentless = cat.roses.find((r) => r.fragrance === 0);
+    if (scentless) expect(fragranceLabel(scentless)).toBe('без аромат');
+  });
+});
+
 describe('roseFacts', () => {
   it('lists the characteristics of Peace with Bulgarian labels', () => {
     const facts = roseFacts(cat.rose('peace')!, cat);
@@ -52,6 +60,7 @@ describe('roseFacts', () => {
     expect(fact(facts, 'Брой венчелистчета')).toBe('40–45');
     expect(fact(facts, 'Размер на цвета')).toBe('12–15 см');
     expect(fact(facts, 'Аромат')).toBe('лек');
+    expect(fact(facts, 'Характер на аромата')).toBe('Лек, плодов.');
     expect(fact(facts, 'Височина')).toBe('120–150 см');
     expect(fact(facts, 'Ширина')).toBe('90–120 см');
     expect(fact(facts, 'Растеж')).toBe('храст');
