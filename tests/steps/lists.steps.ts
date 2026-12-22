@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
-import { test } from './fixtures';
+import { test, type SecondDevice } from './fixtures';
 
 const { Given, When, Then } = createBdd(test);
 
@@ -90,4 +90,87 @@ Then('в „Градина“ виждам {текст}', async ({ page }, text:
 
 Then('на другото устройство в „Градина“ в {текст} са розите {текст}', async ({ secondDevice }, list: string, names: string) => {
   await expect(await gardenList(await secondDevice.page(), list)).toHaveText(names.split(', '));
+});
+
+// ---- Градина: a rose's fields, search and sort ----
+
+const gardenRoses = (page: Page) => page.getByRole('list', { name: 'Рози в списъка' }).getByRole('heading');
+const sortField = (page: Page) => page.getByRole('main').getByLabel('Подреди', { exact: true });
+// Prices show with a no-break space before "€"; the scenarios write an ordinary one.
+const plain = (text: string) => text.replace(/\u00a0/g, ' ');
+
+When('отворя розата {текст} в „Градина“ в {текст}', async ({ page }, rose: string, list: string) => {
+  await (await gardenList(page, list)).getByText(rose, { exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(rose);
+});
+
+// Fills a field and leaves it, as a person does; leaving it saves it.
+When('попълня {текст} с {текст}', async ({ page }, label: string, value: string) => {
+  const field = page.getByRole('main').getByLabel(label, { exact: true });
+  await field.fill(value);
+  await field.blur();
+});
+
+async function fieldIs(page: Page, label: string, value: string) {
+  const field = page.getByRole('main').getByLabel(label, { exact: true });
+  await expect.poll(async () => plain(await field.inputValue())).toBe(value);
+}
+
+async function priorityIs(page: Page, stars: string) {
+  await expect(page.getByRole('radiogroup', { name: 'Приоритет' }).getByRole('radio', { name: stars, exact: true }))
+    .toHaveAttribute('aria-checked', 'true');
+}
+
+/** The other device, on a rose's page in Градина. */
+async function otherDeviceAt(secondDevice: SecondDevice, rose: string, list: string) {
+  const page = await secondDevice.page();
+  await (await gardenList(page, list)).getByText(rose, { exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(rose);
+  return page;
+}
+
+Then('полето {текст} е {текст}', async ({ page }, label: string, value: string) => {
+  await fieldIs(page, label, value);
+});
+
+Then('на другото устройство при розата {текст} в {текст} полето {текст} е {текст}',
+  async ({ secondDevice }, rose: string, list: string, label: string, value: string) => {
+    await fieldIs(await otherDeviceAt(secondDevice, rose, list), label, value);
+  });
+
+Then('на другото устройство при розата {текст} в {текст} приоритетът е {текст}',
+  async ({ secondDevice }, rose: string, list: string, stars: string) => {
+    await priorityIs(await otherDeviceAt(secondDevice, rose, list), stars);
+  });
+
+When('избера приоритет {текст}', async ({ page }, stars: string) => {
+  await page.getByRole('radiogroup', { name: 'Приоритет' }).getByRole('radio', { name: stars, exact: true }).click();
+});
+
+Then('приоритетът е {текст}', async ({ page }, stars: string) => {
+  await priorityIs(page, stars);
+});
+
+Then('виждам връзката {текст}', async ({ page }, name: string) => {
+  await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toBeVisible();
+});
+
+Then('не виждам {текст}', async ({ page }, text: string) => {
+  await expect(page.getByRole('main').getByText(text, { exact: true })).toHaveCount(0);
+});
+
+When('потърся в списъка {текст}', async ({ page }, text: string) => {
+  await page.getByRole('searchbox', { name: 'Търси в списъка' }).fill(text);
+});
+
+When('подредя списъка {текст}', async ({ page }, sort: string) => {
+  await sortField(page).selectOption({ label: sort });
+});
+
+Then('в списъка са розите {текст}', async ({ page }, names: string) => {
+  await expect(gardenRoses(page)).toHaveText(names.split(', '));
+});
+
+Then('подреждането предлага {текст}', async ({ page }, sorts: string) => {
+  await expect(sortField(page).locator('option')).toHaveText(sorts.split(', '));
 });

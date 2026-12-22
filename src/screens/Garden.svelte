@@ -1,33 +1,47 @@
 <script module lang="ts">
-  import type { ListName } from '../lib/user/lists';
+  import { perList, type ListName, type ListSort } from '../lib/user/lists';
 
-  // The chosen segment is kept while the app is open (docs/specs/accounts-and-lists.md).
+  // The chosen segment, and each list's search and sort, are kept while the app is open
+  // (docs/specs/accounts-and-lists.md).
   let segment: ListName = $state('mine');
+  const views = $state(perList((): { text: string; sort: ListSort } => ({ text: '', sort: 'added' })));
 </script>
 
 <script lang="ts">
-  // Градина: Имам я, Искам я and Любими as the catalogue's cards, newest first, and each rose's page at
-  // #/garden/<rose-id>. Signed out, one sentence and "Влез с Google".
+  // Градина: Имам я, Искам я and Любими as the catalogue's cards, each with a search (the catalogue's, over the
+  // roses in the list) and a sort (newest first by default; Искам я also by priority), and each rose's page,
+  // with the list's fields, at #/garden/<rose-id>. Signed out, one sentence and "Влез с Google".
   import EmptyState from '../components/EmptyState.svelte';
+  import Icon from '../components/Icon.svelte';
   import RoseCard from '../components/RoseCard.svelte';
   import SignInButton from '../components/SignInButton.svelte';
   import RoseDetail from './RoseDetail.svelte';
   import { t } from '../lib/i18n';
   import { hashForRose, hashForTab } from '../lib/tabs';
-  import { loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
-  import { LIST_NAMES } from '../lib/user/lists';
+  import { loadCatalogue, noFilters, type CatalogueIndex } from '../lib/catalogue/store';
+  import { LIST_NAMES, LIST_SORTS, sortEntries } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { session } from '../lib/user/session.svelte';
 
   let { path }: { path: string[] } = $props();
 
   const roseId = $derived(path[0]);
+  const id = $props.id();
   let cat: CatalogueIndex | undefined = $state();
   let failed = $state(false);
   loadCatalogue().then((c) => (cat = c), () => (failed = true));
 
   const rose = $derived(roseId ? cat?.rose(roseId) : undefined);
-  const roses = $derived(cat ? userLists.entries(segment).flatMap((entry) => cat!.rose(entry.roseId) ?? []) : []);
+  const view = $derived(views[segment]);
+  const sorts = $derived(LIST_SORTS.filter((sort) => sort !== 'priority' || segment === 'wish'));
+  // A list's roses that are in the catalogue, found by the catalogue's search and in the chosen order.
+  const inList = $derived(cat ? userLists.entries(segment).filter((entry) => cat!.rose(entry.roseId)) : []);
+  const roses = $derived.by(() => {
+    if (!cat) return [];
+    const found = view.text.trim() ? new Set(cat.query({ text: view.text, sort: 'name', filters: noFilters() }).map((r) => r.id)) : undefined;
+    const entries = inList.filter((entry) => !found || found.has(entry.roseId));
+    return sortEntries(entries, view.sort, (entry) => cat!.rose(entry.roseId)!.name).map((entry) => cat!.rose(entry.roseId)!);
+  });
 </script>
 
 {#if roseId && rose && cat}
@@ -52,12 +66,29 @@
   {:else if failed}
     <EmptyState text={t('catalogue.error')} />
   {:else if cat && userLists.ready}
-    {#if roses.length}
-      <ul class="grid" aria-label={t('garden.roses')}>
-        {#each roses as r (r.id)}
-          <RoseCard rose={r} {cat} href={hashForRose(r.id, 'garden')} />
-        {/each}
-      </ul>
+    {#if inList.length}
+      <div class="bar">
+        <label class="search">
+          <Icon name="search" size={20} />
+          <input type="search" bind:value={view.text} aria-label={t('garden.search')} placeholder={t('garden.search')}
+            autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        </label>
+        <div class="sort">
+          <label for="{id}-sort">{t('garden.sort')}</label>
+          <select id="{id}-sort" bind:value={view.sort}>
+            {#each sorts as sort (sort)}<option value={sort}>{t(`sort.${sort}`)}</option>{/each}
+          </select>
+        </div>
+      </div>
+      {#if roses.length}
+        <ul class="grid" aria-label={t('garden.roses')}>
+          {#each roses as r (r.id)}
+            <RoseCard rose={r} {cat} href={hashForRose(r.id, 'garden')} />
+          {/each}
+        </ul>
+      {:else}
+        <EmptyState text={t('garden.none')} />
+      {/if}
     {:else}
       <EmptyState text={t(`garden.empty.${segment}`)}>
         <a class="browse" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
@@ -93,6 +124,61 @@
   .segmented button[aria-checked='true'] {
     background: var(--primary);
     color: var(--on-primary);
+  }
+
+  .bar {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--touch);
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .search:focus-within {
+    border-color: var(--primary);
+  }
+
+  .search input {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--touch) - 2px);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+  }
+
+  .search input::placeholder {
+    color: var(--muted);
+  }
+
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .sort select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
   }
 
   .grid {

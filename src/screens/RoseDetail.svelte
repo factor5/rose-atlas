@@ -4,6 +4,7 @@
   import Icon from '../components/Icon.svelte';
   import PhotoCredit from '../components/PhotoCredit.svelte';
   import ListButtons from '../components/ListButtons.svelte';
+  import ListFields from '../components/ListFields.svelte';
   import { t, type TextKey } from '../lib/i18n';
   import { hashForTab } from '../lib/tabs';
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
@@ -45,6 +46,8 @@
 </div>
 
 <ListButtons {rose} />
+<!-- In Градина: the fields of the list the rose is in. -->
+{#if from === 'garden'}<ListFields {rose} />{/if}
 
 {#snippet section(id: string, title: TextKey, open: boolean, body: import('svelte').Snippet)}
   <section aria-labelledby={id}>
