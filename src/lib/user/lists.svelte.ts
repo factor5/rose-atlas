@@ -3,7 +3,7 @@
 // sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Connection } from './firebase';
 import {
-  LIST_NAMES, emptyLists, listsOf, localDate, newestFirst, wishOrMine,
+  emptyLists, onlyIn, listsOf, localDate, newestFirst, wishOrMine,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
@@ -81,7 +81,7 @@ class UserLists {
 
   /** Whether taking her own rose out of `list` would delete it: it is in no other list. */
   isLastList(list: ListName, roseId: string): boolean {
-    return this.customRoses.has(roseId) && LIST_NAMES.every((other) => other === list || !this.has(other, roseId));
+    return this.customRoses.has(roseId) && onlyIn((other) => this.has(other, roseId), list);
   }
 
   /** Waits for the lists to be known, so an add right after sign-in sees what is already there. */
