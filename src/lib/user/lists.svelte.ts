@@ -265,8 +265,9 @@ class UserLists {
     if (!watch) return null;
     if (!navigator.onLine) return 'offline';
     try {
-      await watch.replaceAll(backup);
-      return 'restored';
+      // Losing the network half way leaves the rest queued on the device, to go when it returns; she is told.
+      const offline = new Promise<'offline'>((resolve) => window.addEventListener('offline', () => resolve('offline'), { once: true }));
+      return await Promise.race([watch.replaceAll(backup).then(() => 'restored' as const), offline]);
     } catch (error) {
       console.error('Розов атлас: the backup was not restored', error);
       return 'offline';

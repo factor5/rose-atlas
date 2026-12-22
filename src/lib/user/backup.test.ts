@@ -59,6 +59,10 @@ describe('backup file', () => {
     expect(parseBackup(file((b) => delete (b as Partial<BackupData>).photos), UID)).toBeNull();
   });
 
+  it('refuses records of her own rose when the rose is not in the file', () => {
+    expect(parseBackup(file((b) => (b.customRoses = [])), UID)).toBeNull();
+  });
+
   it('refuses photos under another account’s folder', () => {
     expect(parseBackup(file(), 'someone-else')).toBeNull();
   });
