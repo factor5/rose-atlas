@@ -5,6 +5,7 @@ Two kinds, both run by `tools/check.sh` (and CI):
 | Kind | Where | Run one | What it covers |
 |---|---|---|---|
 | Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`) |
+| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore security rules (`firestore.rules`) and the user store against the emulator |
 | Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
 
 ## Behaviour scenarios
@@ -19,4 +20,6 @@ Two kinds, both run by `tools/check.sh` (and CI):
 - The scenarios use the real `public/data/catalogue.json`, so run `npm run build:data` first (`tools/check.sh` does).
 - Playwright builds the app and serves it with `vite preview` at `http://localhost:4173/rose-atlas/`, so the service worker and offline behaviour are the real ones.
 - No fixed waits: wait for a condition with `expect(...)` or `expect.poll`.
-- Firebase arrives in milestone 4; its tests will use the Firebase emulator only.
+- Firebase is the local emulator only (`firebase.json`, demo project `demo-rose-atlas`), never the real project. Playwright starts it next to the app, and builds the app with `--mode emulator` (`.env.emulator`) so it talks to the emulator. It needs Java 25 or later.
+- Every scenario gets its own made-up Google account (`googleAccount` in `fixtures.ts`), since scenarios run side by side on one emulator. „Влез с Google“ signs in with it through the emulator, without the Google popup (which would need the network). The step „имам профил в Google с достъп до приложението“ writes its allow-list document.
+- The welcome screen is passed (as after „По-късно“) in every scenario except those tagged `@първо-отваряне`.

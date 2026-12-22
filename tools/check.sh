@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The one way to verify a change. CI, the agent Stop hook and people all run this.
-#   tools/check.sh          everything: fast checks, then the build and the browser tests
+#   tools/check.sh          everything: fast checks, then the emulator tests, the build and the browser tests
 #   tools/check.sh fast     no browser: commit checks, lint, type check, unit tests (seconds)
 # BASE=<ref> compares the branch with another base (default origin/main).
 # Steps for the app run once package.json defines the npm script; add new steps here, not in CI.
@@ -21,6 +21,7 @@ run_script check      'Type check (svelte-check)'
 run_script test:unit  'Unit tests (Vitest)'
 [ "$mode" = fast ] && exit 0
 
+run_script test:emulator 'Security rules and user store (Firebase emulator)'
 run_script build:data 'Catalogue data (build:data)'
 run_script build      'Build'
 run_script test:e2e   'Behaviour tests (Playwright)'
