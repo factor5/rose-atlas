@@ -124,3 +124,40 @@ Then('последната роза е {текст}', async ({ page }, name: str
 When('избера {текст}', async ({ page }, label: string) => {
   await page.getByRole('dialog', { name: 'Филтри' }).getByText(label, { exact: true }).click();
 });
+
+// ---- Filters ----
+
+const sheet = (page: Page) => page.getByRole('dialog', { name: 'Филтри' });
+const activeFilters = (page: Page) => page.getByRole('list', { name: 'Избрани филтри' });
+
+When('махна избора {текст}', async ({ page }, label: string) => {
+  await sheet(page).getByText(label, { exact: true }).click();
+});
+
+When('сложа {текст} на {int}', async ({ page }, slider: string, value: number) => {
+  await sheet(page).getByRole('slider', { name: slider, exact: true }).fill(String(value));
+});
+
+Then('виждам бутона {текст}', async ({ page }, name: string) => {
+  await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+});
+
+Then('виждам избран филтър {текст}', async ({ page }, label: string) => {
+  await expect(activeFilters(page).getByRole('button', { name: `Махни „${label}“`, exact: true })).toBeVisible();
+});
+
+Then('няма избран филтър {текст}', async ({ page }, label: string) => {
+  await expect(page.getByRole('button', { name: `Махни „${label}“`, exact: true })).toHaveCount(0);
+});
+
+Then('няма избрани филтри', async ({ page }) => {
+  await expect(activeFilters(page)).toHaveCount(0);
+});
+
+When('махна филтъра {текст}', async ({ page }, label: string) => {
+  await activeFilters(page).getByRole('button', { name: `Махни „${label}“`, exact: true }).click();
+});
+
+Then('групата {текст} се вижда във филтрите', async ({ page }, legend: string) => {
+  await expect(sheet(page).getByRole('group', { name: legend, exact: true })).toBeInViewport();
+});

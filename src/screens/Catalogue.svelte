@@ -1,12 +1,14 @@
 <script lang="ts">
   import EmptyState from '../components/EmptyState.svelte';
-  import FilterSheet from '../components/FilterSheet.svelte';
+  import FilterSheet, { type SheetGroup } from '../components/FilterSheet.svelte';
   import Icon from '../components/Icon.svelte';
   import RoseCard from '../components/RoseCard.svelte';
   import RoseDetail from './RoseDetail.svelte';
   import { t } from '../lib/i18n';
   import { hashForTab } from '../lib/tabs';
-  import { countLabel, loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
+  import {
+    activeFilters, countLabel, loadCatalogue, noFilters, removeFilter, type ActiveFilter, type CatalogueIndex,
+  } from '../lib/catalogue/store';
   import { catalogueSession } from '../lib/catalogue/session';
 
   let { path }: { path: string[] } = $props();
@@ -17,14 +19,37 @@
   let failed = $state(false);
   let scrolled = $state(false);
   let sheetOpen = $state(false);
+  let sheetFocus: SheetGroup | undefined = $state();
 
-  // The search and sort live in the session, so they are still there after opening a rose.
+  // The search, filters and sort live in the session, so they are still there after opening a rose.
   const query = $state(catalogueSession.query);
   catalogueSession.query = query;
   const results = $derived(cat?.query(query) ?? []);
+  const active = $derived(cat ? activeFilters(query.filters, cat) : []);
+
+  // The chips above the grid: each opens the sheet at its group, and says how many are chosen in it.
+  const quick: { group: SheetGroup; label: 'filters.color' | 'filters.class' | 'filters.fragrance' }[] = [
+    { group: 'colors', label: 'filters.color' },
+    { group: 'classes', label: 'filters.class' },
+    { group: 'fragrance', label: 'filters.fragrance' },
+  ];
+
+  function openSheet(focus?: SheetGroup) {
+    sheetFocus = focus;
+    sheetOpen = true;
+  }
+
+  function remove(filter: ActiveFilter) {
+    query.filters = removeFilter($state.snapshot(query.filters), filter);
+  }
+
+  function clearFilters() {
+    query.filters = noFilters();
+  }
 
   function showAll() {
     query.text = '';
+    clearFilters();
   }
 
   loadCatalogue().then((c) => (cat = c), () => (failed = true));
@@ -72,11 +97,28 @@
         autocomplete="off" spellcheck="false" enterkeyhint="search" />
     </label>
     <div class="chips">
-      <button type="button" class="chip" aria-haspopup="dialog" onclick={() => (sheetOpen = true)}>
+      <button type="button" class="chip" aria-haspopup="dialog" onclick={() => openSheet()}>
         <Icon name="filter" size={18} />{t('filters.open')}
       </button>
+      {#each quick as { group, label } (group)}
+        <button type="button" class={['chip', { on: query.filters[group].length > 0 }]} aria-haspopup="dialog" onclick={() => openSheet(group)}>
+          {query.filters[group].length ? t('filters.chosen', { name: t(label), count: query.filters[group].length }) : t(label)}
+        </button>
+      {/each}
       <p class="count" role="status">{countLabel(results.length)}</p>
     </div>
+    {#if active.length}
+      <ul class="active" aria-label={t('filters.active')}>
+        {#each active as filter (`${filter.group}:${filter.value ?? ''}`)}
+          <li>
+            <button type="button" class="chip on" aria-label={t('filters.remove', { label: filter.label })} onclick={() => remove(filter)}>
+              {filter.label}<Icon name="close" size={16} />
+            </button>
+          </li>
+        {/each}
+        <li><button type="button" class="chip clear-all" onclick={clearFilters}>{t('filters.clearAll')}</button></li>
+      </ul>
+    {/if}
   </div>
   {#if results.length}
     <ul class="grid" aria-label={t('catalogue.roses')}>
@@ -89,7 +131,8 @@
     <p class="center"><button type="button" class="clear" onclick={showAll}>{t('catalogue.showAll')}</button></p>
   {/if}
   {#if sheetOpen}
-    <FilterSheet bind:sort={query.sort} count={results.length} onclose={() => (sheetOpen = false)} />
+    <FilterSheet bind:sort={query.sort} bind:filters={query.filters} {cat} count={results.length} focus={sheetFocus}
+      onclose={() => (sheetOpen = false)} />
   {/if}
   {#if scrolled}
     <button type="button" class="top" aria-label={t('catalogue.toTop')} onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
@@ -160,6 +203,37 @@
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
+  }
+
+  .chip.on {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .active {
+    display: flex;
+    gap: 8px;
+    margin: 8px -20px 0;
+    padding: 0 20px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .active li {
+    flex: none;
+  }
+
+  .active .chip {
+    white-space: nowrap;
+  }
+
+  .clear-all {
+    border-color: transparent;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 500;
   }
 
   .count {
