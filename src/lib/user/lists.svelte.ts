@@ -1,15 +1,18 @@
 // The lists part of the user store, as the screens use it (docs/specs/accounts-and-lists.md): which lists a
-// rose is in, each list's roses and their fields, adding, removing and editing. The session connects it on sign-in and empties it on
+// rose is in, each list's roses and their fields, her own roses, adding, removing and editing. The session connects it on sign-in and empties it on
 // sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Connection } from './firebase';
 import {
-  emptyLists, listsOf, localDate, newestFirst, wishOrMine, type Entry, type FieldsEdit, type ListName, type ListsState,
+  LIST_NAMES, emptyLists, listsOf, localDate, newestFirst, wishOrMine,
+  type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
-import type { ListChange, ListsWatch } from './lists-firestore';
+import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
 
 class UserLists {
   /** The three lists; empty while signed out. */
   state: ListsState = $state.raw(emptyLists());
+  /** Her own roses, by their id in the lists; empty while signed out. */
+  customRoses: CustomRoses = $state.raw(new Map());
   /** Whether the lists are known yet (from the device's cache when offline). */
   ready = $state(false);
 
@@ -22,8 +25,10 @@ class UserLists {
     if (this.#watch && this.#uid === uid) return;
     this.disconnect();
     this.#uid = uid;
-    const watch = connection.watchLists(uid, (state) => {
-      if (this.#watch === watch) this.state = state;
+    const watch = connection.watchLists(uid, (state, customRoses) => {
+      if (this.#watch !== watch) return;
+      this.state = state;
+      this.customRoses = customRoses;
     });
     this.#watch = watch;
     this.#ready = watch.ready.then(
@@ -45,6 +50,7 @@ class UserLists {
     this.#uid = null;
     this.#ready = Promise.resolve(null);
     this.state = emptyLists();
+    this.customRoses = new Map();
     this.ready = false;
   }
 
@@ -68,6 +74,16 @@ class UserLists {
     return newestFirst(this.state, list);
   }
 
+  /** Her own rose with this id in the lists (`custom-…`), if there is one. */
+  customRose(roseId: string): CustomRose | undefined {
+    return this.customRoses.get(roseId);
+  }
+
+  /** Whether taking her own rose out of `list` would delete it: it is in no other list. */
+  isLastList(list: ListName, roseId: string): boolean {
+    return this.customRoses.has(roseId) && LIST_NAMES.every((other) => other === list || !this.has(other, roseId));
+  }
+
   /** Waits for the lists to be known, so an add right after sign-in sees what is already there. */
   async whenReady(): Promise<boolean> {
     return (await this.#ready) !== null;
@@ -87,6 +103,21 @@ class UserLists {
 
   async remove(list: ListName, roseId: string): Promise<ListChange | null> {
     return (await this.#ready)?.remove(list, roseId) ?? null;
+  }
+
+  /** Adds her own rose to a list (to Имам я planted today); its id in the lists, or null while signed out. */
+  async createCustom(rose: CustomRoseFields, list: ListName): Promise<string | null> {
+    const watch = await this.#ready;
+    if (!watch) return null;
+    return list === 'mine' ? watch.createCustom(rose, 'mine', { plantedAt: localDate(new Date()) }) : watch.createCustom(rose, list);
+  }
+
+  async editCustom(roseId: string, rose: CustomRoseFields): Promise<boolean> {
+    return (await this.#ready)?.editCustom(roseId, rose) ?? false;
+  }
+
+  async deleteCustom(roseId: string): Promise<boolean> {
+    return (await this.#ready)?.deleteCustom(roseId) ?? false;
   }
 }
 

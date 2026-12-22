@@ -174,3 +174,26 @@ Then('в списъка са розите {текст}', async ({ page }, names:
 Then('подреждането предлага {текст}', async ({ page }, sorts: string) => {
   await expect(sortField(page).locator('option')).toHaveText(sorts.split(', '));
 });
+
+// ---- Her own roses ----
+
+const openSheet = (page: Page) => page.getByRole('dialog');
+
+When('избера клас {текст}', async ({ page }, name: string) => {
+  await openSheet(page).getByLabel('Клас', { exact: true }).selectOption({ label: name });
+});
+
+// A colour or a list in the sheet, tapped by its label as a person does.
+When('отбележа {текст}', async ({ page }, label: string) => {
+  await openSheet(page).getByText(label, { exact: true }).click();
+});
+
+When('добавя своя роза {текст} в {текст}', async ({ page }, name: string, list: string) => {
+  await page.getByRole('navigation').getByRole('link', { name: 'Градина' }).click();
+  await page.getByRole('button', { name: 'Добави роза', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Нова роза' });
+  await sheet.getByLabel('Име', { exact: true }).fill(name);
+  await sheet.getByText(list, { exact: true }).click();
+  await sheet.getByRole('button', { name: 'Запази', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+});

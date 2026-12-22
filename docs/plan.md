@@ -251,7 +251,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
 3. **Catalogue UI** (built 2026-12-22; spec: [catalogue-ui](specs/catalogue-ui.md))
    - Card grid, rose detail page with gallery, search (MiniSearch, Latin and Cyrillic), filter sheet, sort, credits screen.
    - Done when: BDD scenarios for search, each filter and detail page pass.
-4. **Accounts and lists** (in progress; spec: [accounts-and-lists](specs/accounts-and-lists.md): sign-in, the three lists, their fields, “Bought it” and per-list search and sort built 2026-12-22; custom roses next)
+4. **Accounts and lists** (built 2026-12-22; spec: [accounts-and-lists](specs/accounts-and-lists.md))
    - Firebase project, Google sign-in, Firestore with offline persistence and security rules.
    - Favourites, Wish list, My roses with their extra fields; “Bought it” flow; custom roses.
    - Done when: lists sync between two devices and work offline.

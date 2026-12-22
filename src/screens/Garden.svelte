@@ -9,8 +9,11 @@
 
 <script lang="ts">
   // Градина: Имам я, Искам я and Любими as the catalogue's cards, each with a search (the catalogue's, over the
-  // roses in the list) and a sort (newest first by default; Искам я also by priority), and each rose's page,
-  // with the list's fields, at #/garden/<rose-id>. Signed out, one sentence and "Влез с Google".
+  // roses in the list; her own roses by name) and a sort (newest first by default; Искам я also by priority),
+  // and each rose's page, with the list's fields, at #/garden/<rose-id> (#/garden/custom-<id> for her own).
+  // "Добави роза" adds her own rose. Signed out, one sentence and "Влез с Google".
+  import CustomRoseDetail from './CustomRoseDetail.svelte';
+  import CustomRoseSheet from '../components/CustomRoseSheet.svelte';
   import EmptyState from '../components/EmptyState.svelte';
   import Icon from '../components/Icon.svelte';
   import RoseCard from '../components/RoseCard.svelte';
@@ -19,7 +22,7 @@
   import { t } from '../lib/i18n';
   import { hashForRose, hashForTab } from '../lib/tabs';
   import { loadCatalogue, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
-  import { LIST_NAMES, LIST_SORTS, sortEntries } from '../lib/user/lists';
+  import { LIST_NAMES, LIST_SORTS, customRoseIdOf, nameMatches, sortEntries, type CustomRose } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { session } from '../lib/user/session.svelte';
 
@@ -32,24 +35,38 @@
   loadCatalogue().then((c) => (cat = c), () => (failed = true));
 
   const rose = $derived(roseId ? cat?.rose(roseId) : undefined);
+  const isCustom = $derived(!!roseId && customRoseIdOf(roseId) !== null);
+  const customRose = $derived(isCustom ? userLists.customRose(roseId) : undefined);
+  let adding = $state(false);
+
+  // Her own rose was deleted (here, on another device, or with its last list): back to the list.
+  $effect(() => {
+    if (isCustom && !customRose && userLists.ready) location.replace(hashForTab('garden'));
+  });
   const view = $derived(views[segment]);
   const sorts = $derived(LIST_SORTS.filter((sort) => sort !== 'priority' || segment === 'wish'));
-  // A list's roses that are in the catalogue, found by the catalogue's search and in the chosen order.
-  const inList: ReadonlyMap<string, Rose> = $derived(
+  // A list's roses that are in the catalogue or her own, found by the catalogue's search (her own by name) and in
+  // the chosen order.
+  const inList: ReadonlyMap<string, Rose | CustomRose> = $derived(
     new Map(userLists.entries(segment).flatMap((entry) => {
-      const r = cat?.rose(entry.roseId);
+      const r = cat?.rose(entry.roseId) ?? userLists.customRose(entry.roseId);
       return r ? [[entry.roseId, r] as const] : [];
     })),
   );
   const roses = $derived.by(() => {
     const found = cat?.search(view.text);
-    const entries = userLists.entries(segment).filter((entry) => inList.has(entry.roseId) && (!found || found.has(entry.roseId)));
+    const matches = (r: Rose | CustomRose) => !found || ('fragrance' in r ? found.has(r.id) : nameMatches(r.name, view.text));
+    const entries = userLists.entries(segment).filter((entry) => inList.has(entry.roseId) && matches(inList.get(entry.roseId)!));
     return sortEntries(entries, view.sort, (entry) => inList.get(entry.roseId)!.name).map((entry) => inList.get(entry.roseId)!);
   });
 </script>
 
 {#if roseId && rose && cat}
   {#key rose.id}<RoseDetail {rose} {cat} from="garden" />{/key}
+{:else if customRose && cat}
+  {#key customRose.id}<CustomRoseDetail rose={customRose} {cat} />{/key}
+{:else if isCustom && session.status === 'signed-in' && !userLists.ready}
+  <!-- Her own rose: waiting for the lists. -->
 {:else if roseId && (cat || failed)}
   <h1>{t('garden.title')}</h1>
   <EmptyState text={t('rose.notFound')} />
@@ -70,6 +87,8 @@
   {:else if failed}
     <EmptyState text={t('catalogue.error')} />
   {:else if cat && userLists.ready}
+    <button type="button" class="add" onclick={() => (adding = true)}><Icon name="plus" size={20} />{t('garden.addCustom')}</button>
+    {#if adding}<CustomRoseSheet {cat} list={segment} onclose={() => (adding = false)} />{/if}
     {#if inList.size}
       <div class="bar">
         <label class="search">
@@ -192,6 +211,23 @@
     margin: 16px 0 0;
     padding: 0;
     list-style: none;
+  }
+
+  .add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: var(--touch);
+    margin-top: 12px;
+    border: 1px dashed var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
   }
 
   .browse {

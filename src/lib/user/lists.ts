@@ -41,6 +41,7 @@ export type FieldsEdit<L extends ListName> = { [K in keyof ListFields[L]]?: List
 
 export interface Entry extends WishFields, MineFields {
   list: ListName;
+  /** The catalogue rose's id, or `custom-<customRoseId>` for a rose she added by hand (the entry's document id). */
   roseId: string;
   /** When it was added, in milliseconds; the device's estimate until the server has the write. */
   addedAt: number;
@@ -88,6 +89,60 @@ export function listsOf(state: ListsState, roseId: string): ListName[] {
 /** A list's entries, the most recently added first. */
 export function newestFirst(state: ListsState, list: ListName): Entry[] {
   return [...state[list].values()].sort((a, b) => b.addedAt - a.addedAt);
+}
+
+// ---- Her own roses ----
+
+/** What she fills in for a rose she adds by hand (users/{uid}/customRoses/{id}). */
+export interface CustomRoseFields {
+  name: string;
+  /** One of the catalogue's classes. */
+  classId?: string;
+  /** The catalogue's colours. */
+  colors: string[];
+  description?: string;
+}
+
+/** A rose she added by hand; shown only in Градина. */
+export interface CustomRose extends CustomRoseFields {
+  /** Its id in the lists and in Градина's addresses: `custom-<customRoseId>`. */
+  id: string;
+  customRoseId: string;
+}
+
+const CUSTOM = 'custom-';
+
+/** The id in the lists of her own rose `customRoseId`. */
+export const customEntryId = (customRoseId: string): string => CUSTOM + customRoseId;
+
+/** The custom rose an id in the lists stands for, or null for a catalogue rose. */
+export const customRoseIdOf = (roseId: string): string | null => (roseId.startsWith(CUSTOM) ? roseId.slice(CUSTOM.length) : null);
+
+/** The longest a custom rose's texts may be, and how many colours it takes, as in firestore.rules. */
+export const CUSTOM_LIMITS = { name: 100, description: 1000, colors: 20 } as const;
+
+/**
+ * Her own rose's fields as she left the form: texts trimmed, empty ones left out; null when there is no name.
+ */
+export function cleanCustomRose(fields: CustomRoseFields): CustomRoseFields | null {
+  const name = fields.name.trim().slice(0, CUSTOM_LIMITS.name);
+  if (!name) return null;
+  const description = fields.description?.trim().slice(0, CUSTOM_LIMITS.description);
+  return {
+    name,
+    ...(fields.classId ? { classId: fields.classId } : {}),
+    colors: [...new Set(fields.colors)].slice(0, CUSTOM_LIMITS.colors),
+    ...(description ? { description } : {}),
+  };
+}
+
+/** Lower case, without accents, so "rose" finds "Rosé". */
+const plainText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('bg');
+
+/** Whether a custom rose's name has every word of a search. */
+export function nameMatches(name: string, search: string): boolean {
+  const plainName = plainText(name);
+  return plainText(search).split(/\s+/).filter(Boolean).every((word) => plainName.includes(word));
 }
 
 /** How a list in Градина can be sorted; по приоритет only for Искам я. */
