@@ -4,7 +4,7 @@
 
 Read before you change an area: `docs/plan.md` (the agreed plan: features, UI design, architecture, data model, data pipeline, roadmap, and in Part 2 the data and picture sources), `docs/specs/<feature>.md` (agreed designs beyond the plan), `README.md`, and `tests/README.md` (tests and their helpers). These rules are short on purpose; those files hold the detail.
 
-Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. Milestone 2 ("Catalogue data") is built (`docs/specs/catalogue-data.md`): the schema, the pipeline and 50 curated roses. Milestone 3 ("Catalogue UI", `docs/specs/catalogue-ui.md`) is built: the card grid, rose pages, credits, search, filters and sort. Milestone 4 ("Accounts and lists", `docs/specs/accounts-and-lists.md`) is built: sign-in, the three lists with their buttons, Градина and the lists filter, the lists' fields, "Купих я", search and sort per list, and roses she adds by hand. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
+Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with empty screens, install and offline, tests and CI. Milestone 2 ("Catalogue data") is built (`docs/specs/catalogue-data.md`): the schema, the pipeline and 50 curated roses. Milestone 3 ("Catalogue UI", `docs/specs/catalogue-ui.md`) is built: the card grid, rose pages, credits, search, filters and sort. Milestone 4 ("Accounts and lists", `docs/specs/accounts-and-lists.md`) is built: sign-in, the three lists with their buttons, Градина and the lists filter, the lists' fields, "Купих я", search and sort per list, and roses she adds by hand. Milestone 5 ("Notes", `docs/specs/notes.md`) is being built in four PRs; part 1 is built: text notes on every rose page, the note editor and Дневник in Градина. For parts not built yet, follow the plan's choices rather than inventing new ones, and update this file as each part lands.
 
 | Path | What it is |
 |---|---|
@@ -21,7 +21,7 @@ Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with 
 | `tests/features/`, `tests/steps/` | behaviour scenarios in Bulgarian and their steps (`tests/README.md`) |
 | `.github/workflows/` | CI (`tools/check.sh` on every PR) and deploy to GitHub Pages on merge to `main` |
 | `tools/check.sh`, `tools/checks/` | the one way to verify a change |
-| `src/lib/user/` | the user store: Firebase sign-in (`session.svelte.ts`), the allow-list check, the welcome flag, and which Firebase to use (`config.ts`: the emulator in tests, the real project once its config is filled in); the lists and her own roses (`lists.svelte.ts` for screens, `lists-firestore.ts` for Firestore) and what the list buttons do (`list-actions.ts`) |
+| `src/lib/user/` | the user store: Firebase sign-in (`session.svelte.ts`), the allow-list check, the welcome flag, and which Firebase to use (`config.ts`: the emulator in tests, the real project once its config is filled in); the lists, her own roses and her notes (`lists.svelte.ts` for screens, `lists-firestore.ts` for Firestore, `notes.ts` for the notes' plain logic) and what the list buttons do (`list-actions.ts`) |
 | `firestore.rules`, `firebase.json`, `tests/rules/` | the Firestore security rules, the emulator's setup, and the rules' tests |
 
 ## Git and pull requests

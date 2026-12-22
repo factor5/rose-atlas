@@ -158,3 +158,34 @@ describe('her own roses', () => {
     await assertFails(at().set({ colors: [], createdAt: new Date(), updatedAt: new Date() }));
   });
 });
+
+describe('notes', () => {
+  const rose = () => user('rose-uid', ALLOWED);
+  const at = (id = 'n1') => rose().doc(`users/rose-uid/notes/${id}`);
+  // A note as the app writes it; a field set to null is left out.
+  const note = (fields: Record<string, unknown> = {}) => Object.fromEntries(Object.entries(
+    { roseId: 'peace', date: '2026-03-20', type: 'pruned', text: 'Резитба.', createdAt: new Date(), updatedAt: new Date(), ...fields },
+  ).filter(([, value]) => value !== null));
+
+  it('are written on a catalogue rose or her own, edited and deleted again', async () => {
+    await assertSucceeds(at().set(note()));
+    await assertSucceeds(at().set(note({ type: 'fed', date: '2027-01-05', text: 'x'.repeat(5000) })));
+    await assertSucceeds(at('n2').set(note({ roseId: null, customRoseId: 'abc' })));
+    await assertSucceeds(at().delete());
+  });
+
+  it('are only under her own uid', async () => {
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/notes/n1').set(note()));
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/notes/n1').get());
+    await assertFails(user('stranger-uid', STRANGER).doc('users/stranger-uid/notes/n1').set(note()));
+  });
+
+  it('refuse bad values', async () => {
+    for (const bad of [
+      { type: 'watered' }, { date: '20.03.2026' }, { text: 'x'.repeat(5001) }, { text: 3 }, { photos: Array(5).fill({}) },
+      { createdAt: 'today' }, { other: 1 }, { roseId: null }, { customRoseId: 'abc' },
+    ]) {
+      await assertFails(at().set(note(bad)));
+    }
+  });
+});
