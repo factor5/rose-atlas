@@ -6,16 +6,21 @@
   import Guides from './screens/Guides.svelte';
   import Profile from './screens/Profile.svelte';
   import { t } from './lib/i18n';
-  import { tabFromHash } from './lib/tabs';
+  import { routeFromHash } from './lib/tabs';
 
-  const screens = { discover: Discover, catalogue: Catalogue, garden: Garden, guides: Guides, profile: Profile };
+  // Screens without addresses below the tab; Каталог (rose pages) and Профил (credits) get the rest of the route.
+  const screens = { discover: Discover, garden: Garden, guides: Guides };
 
-  let tab = $state(tabFromHash(location.hash));
-  const Screen = $derived(screens[tab]);
+  let route = $state(routeFromHash(location.hash));
+  const Screen = $derived(screens[route.tab as keyof typeof screens]);
+  
+
+  // The app places the scroll itself: the top of each new screen, or the remembered spot in the catalogue grid.
+  history.scrollRestoration = 'manual';
 
   $effect(() => {
     const onHashChange = () => {
-      tab = tabFromHash(location.hash);
+      route = routeFromHash(location.hash);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -28,10 +33,16 @@
 </header>
 
 <main>
-  <Screen />
+  {#if route.tab === 'catalogue'}
+    <Catalogue path={route.path} />
+  {:else if route.tab === 'profile'}
+    <Profile path={route.path} />
+  {:else}
+    <Screen />
+  {/if}
 </main>
 
-<TabBar current={tab} />
+<TabBar current={route.tab} />
 
 <style>
   header {

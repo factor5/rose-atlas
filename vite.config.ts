@@ -41,6 +41,21 @@ export default defineConfig({
         globIgnores: ['**/*-{latin-ext,cyrillic-ext,greek,greek-ext,vietnamese}-*'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
+        // Catalogue photos from Wikimedia Commons, kept on first view so roses she has looked at show offline
+        // (docs/specs/catalogue-ui.md). Cards use ~50 KB thumbnails, the full-screen viewer ~300 KB copies;
+        // 1,500 of them stay well under the plan's 300 MB. The app asks for them with CORS, so only real
+        // 200 answers are kept, never opaque ones.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.hostname === 'upload.wikimedia.org' || url.hostname === 'thumb.wikimedia.org',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'commons-photos',
+              expiration: { maxEntries: 1500, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],

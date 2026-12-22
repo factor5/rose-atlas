@@ -1,6 +1,10 @@
 <script lang="ts">
+  import Credits from './Credits.svelte';
   import { t } from '../lib/i18n';
+  import { CREDITS_HASH } from '../lib/tabs';
   import { THEME_CHOICES, loadThemeChoice, saveThemeChoice, type ThemeChoice } from '../lib/theme';
+
+  let { path }: { path: string[] } = $props();
 
   let choice: ThemeChoice = $state(loadThemeChoice());
 
@@ -10,6 +14,9 @@
   }
 </script>
 
+{#if path[0] === 'credits'}
+<Credits />
+{:else}
 <h1>{t('profile.title')}</h1>
 
 <section aria-labelledby="theme-heading">
@@ -26,8 +33,10 @@
 
 <section aria-labelledby="about-heading">
   <h2 id="about-heading">{t('profile.about')}</h2>
+  <a class="row" href={CREDITS_HASH}>{t('profile.credits')}<span aria-hidden="true">›</span></a>
   <p class="hint">{t('profile.version', { version: __APP_VERSION__ })}</p>
 </section>
+{/if}
 
 <style>
   section {
@@ -65,6 +74,25 @@
   .segmented button[aria-checked='true'] {
     background: var(--primary);
     color: var(--on-primary);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 0 16px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .row span {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 22px;
   }
 
   .hint {
