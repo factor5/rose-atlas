@@ -1,6 +1,6 @@
 // The lists part of the user store against the Firestore emulator and the real rules
-// (docs/specs/accounts-and-lists.md): add, remove, the Wish list / My roses exclusion, undo, and a change
-// reaching a second device. Each test uses its own uid, so they never see each other's lists.
+// (docs/specs/accounts-and-lists.md): add, remove, the Wish list / My roses exclusion, undo, the wish and
+// planting fields, and a change reaching a second device. Each test uses its own uid, so they never see each other's lists.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { deleteApp, initializeApp } from 'firebase/app';
@@ -140,5 +140,66 @@ describe('lists', () => {
     await watch.ready;
     watch.add('wish', 'peace');
     expect(seen.at(-1)).toEqual(['wish']);
+  });
+});
+
+describe('list fields', () => {
+  const entry = (watch: ListsWatch, list: 'wish' | 'mine', roseId = 'peace') => watch.state()[list].get(roseId);
+
+  it('are added with the rose', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('mine', 'peace', { plantedAt: '2026-06-15' });
+    expect(entry(phone, 'mine')).toMatchObject({ plantedAt: '2026-06-15' });
+    await expect.poll(() => entry(laptop, 'mine')?.plantedAt).toBe('2026-06-15');
+  });
+
+  it('are edited one at a time, at once on the device and soon after on the other one', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('wish', 'peace');
+    expect(phone.edit('wish', 'peace', { priority: 3 })).toBe(true);
+    expect(phone.edit('wish', 'peace', { shop: 'https://example.com/peace', price: 18.5 })).toBe(true);
+    expect(entry(phone, 'wish')).toMatchObject({ priority: 3, shop: 'https://example.com/peace', price: 18.5 });
+    await expect.poll(() => entry(laptop, 'wish')).toMatchObject({ priority: 3, shop: 'https://example.com/peace', price: 18.5 });
+  });
+
+  it('are cleared with null', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('mine', 'peace', { plantedAt: '2026-06-15' });
+    phone.edit('mine', 'peace', { location: 'до оградата' });
+    await expect.poll(() => entry(laptop, 'mine')?.location).toBe('до оградата');
+    phone.edit('mine', 'peace', { location: null });
+    expect(entry(phone, 'mine')).not.toHaveProperty('location');
+    await expect.poll(() => entry(laptop, 'mine')).not.toHaveProperty('location');
+    expect(entry(laptop, 'mine')?.plantedAt).toBe('2026-06-15');
+  });
+
+  it('from two devices keep both, when each changed a different field', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('wish', 'peace');
+    await expect.poll(() => entry(laptop, 'wish')).toBeDefined();
+    phone.edit('wish', 'peace', { note: 'за бордюра' });
+    laptop.edit('wish', 'peace', { priority: 1 });
+    await expect.poll(() => entry(phone, 'wish')).toMatchObject({ note: 'за бордюра', priority: 1 });
+    await expect.poll(() => entry(laptop, 'wish')).toMatchObject({ note: 'за бордюра', priority: 1 });
+  });
+
+  it('are not edited for a rose that is not in the list', async () => {
+    const [phone] = await twoDevices();
+    expect(phone.edit('wish', 'peace', { priority: 3 })).toBe(false);
+    expect(entry(phone, 'wish')).toBeUndefined();
+  });
+
+  it('of the wish list go when the rose moves to My roses, and come back with undo', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('wish', 'peace');
+    phone.edit('wish', 'peace', { priority: 3, note: 'за бордюра' });
+    const bought = phone.add('mine', 'peace', { plantedAt: '2026-06-15' });
+    expect(bought).toMatchObject({ list: 'mine', movedFrom: 'wish' });
+    expect(entry(phone, 'mine')).toMatchObject({ plantedAt: '2026-06-15' });
+    expect(entry(phone, 'mine')).not.toHaveProperty('note');
+    await expect.poll(() => lists(laptop, 'peace')).toEqual(['mine']);
+    bought!.undo();
+    expect(entry(phone, 'wish')).toMatchObject({ priority: 3, note: 'за бордюра' });
+    await expect.poll(() => entry(laptop, 'wish')).toMatchObject({ priority: 3, note: 'за бордюра' });
   });
 });

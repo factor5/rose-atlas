@@ -1,8 +1,10 @@
 // The lists part of the user store, as the screens use it (docs/specs/accounts-and-lists.md): which lists a
-// rose is in, each list's roses, and adding and removing. The session connects it on sign-in and empties it on
+// rose is in, each list's roses and their fields, adding, removing and editing. The session connects it on sign-in and empties it on
 // sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Connection } from './firebase';
-import { emptyLists, listsOf, newestFirst, wishOrMine, type Entry, type ListName, type ListsState } from './lists';
+import {
+  emptyLists, listsOf, localDate, newestFirst, wishOrMine, type Entry, type FieldsEdit, type ListName, type ListsState,
+} from './lists';
 import type { ListChange, ListsWatch } from './lists-firestore';
 
 class UserLists {
@@ -58,6 +60,10 @@ class UserLists {
     return wishOrMine(this.state, roseId);
   }
 
+  entry(list: ListName, roseId: string): Entry | undefined {
+    return this.state[list].get(roseId);
+  }
+
   entries(list: ListName): Entry[] {
     return newestFirst(this.state, list);
   }
@@ -67,8 +73,16 @@ class UserLists {
     return (await this.#ready) !== null;
   }
 
+  /** Adds a rose; to Имам я with today as its planting date, which is also "Купих я" from Искам я. */
   async add(list: ListName, roseId: string): Promise<ListChange | null> {
-    return (await this.#ready)?.add(list, roseId) ?? null;
+    const watch = await this.#ready;
+    if (!watch) return null;
+    return list === 'mine' ? watch.add('mine', roseId, { plantedAt: localDate(new Date()) }) : watch.add(list, roseId);
+  }
+
+  /** Saves a change to a rose's fields in a list; false if the rose is not in it. */
+  async edit<L extends ListName>(list: L, roseId: string, edit: FieldsEdit<L>): Promise<boolean> {
+    return (await this.#ready)?.edit(list, roseId, edit) ?? false;
   }
 
   async remove(list: ListName, roseId: string): Promise<ListChange | null> {

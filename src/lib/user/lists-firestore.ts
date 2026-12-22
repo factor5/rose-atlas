@@ -1,11 +1,13 @@
 // The lists part of the user store, on Firestore (docs/specs/accounts-and-lists.md):
 // users/{uid}/lists/{list}/entries/{roseId}. Watches the three lists live (changes from another device
-// appear while the app is open) and writes adds, removals and moves. A write shows on the device at once and
+// appear while the app is open) and writes adds, removals, moves and the lists' fields. A write shows on the device at once and
 // goes to the server when it can: Firestore's offline cache keeps it until the network returns, so writes are
-// never awaited. A move between Wish list and My roses is one batch, so the two never both hold a rose.
+// never awaited. A move between Wish list and My roses is one batch, so the two never both hold a rose. A field
+// edit updates only the fields it names, so edits from two devices to different fields both stay.
 import {
   Timestamp,
   collection,
+  deleteField,
   doc,
   onSnapshot,
   serverTimestamp,
@@ -13,7 +15,9 @@ import {
   type DocumentData,
   type Firestore,
 } from 'firebase/firestore';
-import { LIST_NAMES, emptyLists, otherList, perList, type Entry, type ListName, type ListsState } from './lists';
+import {
+  FIELD_TYPES, LIST_NAMES, emptyLists, otherList, perList, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
+} from './lists';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -29,19 +33,28 @@ export interface ListsWatch {
   /** Settles once all three lists are known (from the device's cache when offline). */
   ready: Promise<void>;
   state(): ListsState;
-  /** Adds a rose to a list, moving it out of the other of Wish list and My roses; null if it is there already. */
-  add(list: ListName, roseId: string): ListChange | null;
+  /**
+   * Adds a rose to a list with its first `fields`, moving it out of the other of Wish list and My roses (whose
+   * fields go with it); null if it is there already.
+   */
+  add<L extends ListName>(list: L, roseId: string, fields?: ListFields[L]): ListChange | null;
+  /** Sets the fields named in `edit` and clears those set to null; false if the rose is not in the list. */
+  edit<L extends ListName>(list: L, roseId: string, edit: FieldsEdit<L>): boolean;
   /** Takes a rose out of a list; null if it is not in it. */
   remove(list: ListName, roseId: string): ListChange | null;
   stop(): void;
 }
 
-/** One document to set (to `local` on the device, `remote` on the server) or delete (null). */
+/**
+ * One document to set (to `local` on the device, `remote` on the server) or delete (null); with `update`, only
+ * the fields in `remote` change on the server.
+ */
 interface Write {
   list: ListName;
   id: string;
   local: DocumentData | null;
   remote: DocumentData | null;
+  update?: boolean;
 }
 
 const millis = (value: unknown) => (value instanceof Timestamp ? value.seconds * 1000 + value.nanoseconds / 1e6 : 0);
@@ -56,7 +69,13 @@ export function watchLists(db: Firestore, uid: string, onChange?: (state: ListsS
     for (const list of LIST_NAMES) {
       const map = new Map<string, Entry>();
       for (const [id, data] of raw[list]) {
-        if (typeof data.roseId === 'string') map.set(id, { list, roseId: data.roseId, addedAt: millis(data.addedAt) });
+        if (typeof data.roseId !== 'string') continue;
+        const entry: Entry = { list, roseId: data.roseId, addedAt: millis(data.addedAt) };
+        // Only the list's own fields, of the right type; anything else is left out rather than shown wrong.
+        for (const [field, type] of Object.entries(FIELD_TYPES[list])) {
+          if (typeof data[field] === type) Object.assign(entry, { [field]: data[field] });
+        }
+        map.set(id, entry);
       }
       state[list] = map;
     }
@@ -81,11 +100,12 @@ export function watchLists(db: Firestore, uid: string, onChange?: (state: ListsS
 
   function apply(writes: Write[]) {
     const batch = writeBatch(db);
-    for (const { list, id, local, remote } of writes) {
+    for (const { list, id, local, remote, update } of writes) {
       if (local) raw[list].set(id, local);
       else raw[list].delete(id);
       const ref = doc(entries(list), id);
-      if (remote) batch.set(ref, remote);
+      if (remote && update) batch.update(ref, remote);
+      else if (remote) batch.set(ref, remote);
       else batch.delete(ref);
     }
     publish();
@@ -117,9 +137,14 @@ export function watchLists(db: Firestore, uid: string, onChange?: (state: ListsS
   return {
     ready,
     state: () => state,
-    add(list, roseId) {
+    add(list, roseId, fields = {}) {
       if (raw[list].has(roseId)) return null;
-      const writes: Write[] = [{ list, id: roseId, local: { roseId, addedAt: Timestamp.now() }, remote: { roseId, addedAt: serverTimestamp() } }];
+      const writes: Write[] = [{
+        list,
+        id: roseId,
+        local: { ...fields, roseId, addedAt: Timestamp.now() },
+        remote: { ...fields, roseId, addedAt: serverTimestamp() },
+      }];
       const before: Write[] = [{ list, id: roseId, local: null, remote: null }];
       const other = otherList(list);
       const moved = other && raw[other].has(roseId) ? other : undefined;
@@ -132,6 +157,20 @@ export function watchLists(db: Firestore, uid: string, onChange?: (state: ListsS
     remove(list, roseId) {
       if (!raw[list].has(roseId)) return null;
       return change(list, 'removed', [{ list, id: roseId, local: null, remote: null }], [keep(list, roseId)]);
+    },
+    edit(list, roseId, edit) {
+      const before = raw[list].get(roseId);
+      if (!before) return false;
+      const local = { ...before };
+      const remote: DocumentData = {};
+      for (const [field, value] of Object.entries(edit)) {
+        if (value === undefined) continue;
+        if (value === null) delete local[field];
+        else local[field] = value;
+        remote[field] = value ?? deleteField();
+      }
+      if (Object.keys(remote).length) apply([{ list, id: roseId, local, remote, update: true }]);
+      return true;
     },
     stop: () => unsubscribes.forEach((unsubscribe) => unsubscribe()),
   };
