@@ -59,6 +59,11 @@ For photos in notes (milestone 5, [notes spec](docs/specs/notes.md)), once more:
 6. Switch the project to the Blaze plan (Storage needs it, even within the free amount) and set a budget alert, for example 1 €, under Billing → Budgets & alerts.
 7. Storage: create the default bucket in an EU region (e.g. `europe-west3`), in production mode.
 8. Deploy the Storage rules and the updated Firestore rules: `npx firebase deploy --only storage,firestore:rules --project <project-id>`. The first time, the deploy asks to let the Storage rules read Firestore (they check the `allowed` list); answer yes. Do it again whenever `storage.rules` or `firestore.rules` changes.
+9. Let the app read her photos from the bucket (CORS). The app asks for them with CORS, so the service worker can keep them for offline use, and a new bucket refuses that: photos upload but show as a grey square. Once, from [Cloud Shell](https://shell.cloud.google.com/?project=rose-atlas) (it works on a phone), with the bucket from `storageBucket` in `src/lib/user/config.ts` and the settings in `storage-cors.json`:
+   ```
+   echo '[{"origin":["https://factor5.github.io"],"method":["GET"],"maxAgeSeconds":3600}]' > cors.json
+   gcloud storage buckets update gs://rose-atlas.firebasestorage.app --cors-file=cors.json
+   ```
 
 ## Licences
 
