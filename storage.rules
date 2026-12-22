@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Розов атлас: her own photos in Firebase Storage (docs/specs/notes.md), for note and gallery photos alike:
+// users/{uid}/photos/{photoId}.webp. Only an account in the Firestore allow-list (the same hand-made
+// allowed/{email} documents as firestore.rules), each only under its own uid; only WebP, at most 2 MB a file.
+// Deploy by hand, with the Firestore rules:
+//   npx firebase deploy --only storage,firestore:rules
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/photos/{file} {
+      function owner() {
+        return request.auth != null && request.auth.token.email_verified == true && request.auth.uid == uid
+          && firestore.exists(/databases/(default)/documents/allowed/$(request.auth.token.email));
+      }
+
+      allow read, delete: if owner();
+      allow create, update: if owner()
+        && file.matches('[A-Za-z0-9_-]{1,100}[.]webp')
+        && request.resource.contentType == 'image/webp'
+        && request.resource.size <= 2 * 1024 * 1024;
+    }
+  }
+}

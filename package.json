@@ -15,8 +15,8 @@
     "test:e2e": "bddgen && playwright test",
     "fetch:data": "node tools/data/fetch-data.ts",
     "build:data": "node tools/data/build-data.ts",
-    "dev:emulator": "firebase emulators:exec --only auth,firestore \"vite --mode emulator\"",
-    "test:emulator": "firebase emulators:exec --only auth,firestore \"vitest run --config vitest.emulator.config.ts\""
+    "dev:emulator": "firebase emulators:exec --only auth,firestore,storage \"vite --mode emulator\"",
+    "test:emulator": "firebase emulators:exec --only auth,firestore,storage \"vitest run --config vitest.emulator.config.ts\""
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

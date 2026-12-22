@@ -27,7 +27,7 @@ export default defineConfig({
   // The Firebase emulator (never the real project), and the app built to talk to it (--mode emulator).
   webServer: [
     {
-      command: 'npx firebase emulators:start --only auth,firestore',
+      command: 'npx firebase emulators:start --only auth,firestore,storage',
       url: 'http://127.0.0.1:4400/emulators',
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
