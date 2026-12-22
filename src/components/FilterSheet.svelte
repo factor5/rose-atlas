@@ -1,16 +1,35 @@
 <script lang="ts">
-  // The bottom sheet behind the "Филтри" chip (docs/specs/catalogue-ui.md). It holds the sort for now;
-  // the filter groups join it in the next part of milestone 3. The button at the bottom shows the live
-  // count and closes the sheet; Back on Android (Escape) or a tap outside closes it too.
+  // The bottom sheet behind the "Филтри" chip (docs/specs/catalogue-ui.md): grouped filter chips, the
+  // height and year sliders, the disabled "в моите списъци" and the sort. Within a group a rose matches any
+  // chosen value; across groups it must match all. The button at the bottom shows the live count and closes
+  // the sheet; Back on Android (Escape) or a tap outside closes it too. The Цвят, Клас and Аромат chips above
+  // the grid open it at their group.
   import { onMount } from 'svelte';
-  import { t } from '../lib/i18n';
-  import { countLabel, sortKeys, type SortKey } from '../lib/catalogue/store';
+  import RangeSlider from './RangeSlider.svelte';
+  import { t, type TextKey } from '../lib/i18n';
+  import {
+    cm, countLabel, diseaseChoices, formatYears, sortKeys, type CatalogueIndex, type Filters, type SortKey,
+  } from '../lib/catalogue/store';
 
-  let { sort = $bindable(), count, onclose }: { sort: SortKey; count: number; onclose: () => void } = $props();
+  export type SheetGroup = 'classes' | 'colors' | 'fragrance';
 
+  let { sort = $bindable(), filters = $bindable(), cat, count, focus, onclose }: {
+    sort: SortKey;
+    filters: Filters;
+    cat: CatalogueIndex;
+    count: number;
+    focus?: SheetGroup;
+    onclose: () => void;
+  } = $props();
+
+  const options = $derived(cat.options);
+  const listsHint = $props.id();
   let dialog: HTMLDialogElement | undefined = $state();
 
-  onMount(() => dialog?.showModal());
+  onMount(() => {
+    dialog?.showModal();
+    if (focus) dialog?.querySelector(`#filter-${focus}`)?.scrollIntoView({ block: 'start' });
+  });
 
   function close() {
     dialog?.close();
@@ -20,23 +39,114 @@
   function onclick(e: MouseEvent) {
     if (e.target === dialog) close();
   }
+
+  // Disease resistance is one "at least" choice: tapping the chosen one again takes it away.
+  function toggleDisease(score: number) {
+    filters.diseaseMin = filters.diseaseMin === score ? undefined : score;
+  }
 </script>
+
+{#snippet checks<T extends string | number>(id: string, legend: TextKey, values: readonly T[], label: (v: T) => string, group: T[])}
+  <fieldset id="filter-{id}">
+    <legend>{t(legend)}</legend>
+    <div class="chips">
+      {#each values as value (value)}
+        <label class="chip">
+          <input type="checkbox" {value} checked={group.includes(value)}
+            onchange={(e) => {
+              const i = group.indexOf(value);
+              if (e.currentTarget.checked && i < 0) group.push(value);
+              if (!e.currentTarget.checked && i >= 0) group.splice(i, 1);
+            }} />
+          <span>{label(value)}</span>
+        </label>
+      {/each}
+    </div>
+  </fieldset>
+{/snippet}
 
 <dialog bind:this={dialog} aria-labelledby="filters-title" {onclose} {onclick}>
   <div class="sheet">
     <span class="grip" aria-hidden="true"></span>
     <h2 id="filters-title">{t('filters.title')}</h2>
-    <fieldset>
-      <legend>{t('filters.sort')}</legend>
-      <div class="chips">
-        {#each sortKeys as key (key)}
+    <div class="groups">
+      {@render checks('classes', 'filters.class', options.classes.map((c) => c.id), (id) => cat.className(id), filters.classes)}
+
+      <fieldset id="filter-colors">
+        <legend>{t('filters.color')}</legend>
+        <div class="chips">
+          {#each options.colors as color (color.id)}
+            <label class="chip">
+              <input type="checkbox" value={color.id} bind:group={filters.colors} />
+              <span class="swatch" style:--dot={color.hex} aria-hidden="true"></span>
+              <span>{color.name}</span>
+            </label>
+          {/each}
+        </div>
+      </fieldset>
+
+      {@render checks('fragrance', 'filters.fragrance', options.fragrance, (level) => t(`fragrance.${level}` as TextKey), filters.fragrance)}
+
+      <fieldset>
+        <legend>{t('filters.height')}</legend>
+        <RangeSlider name={t('filters.height')} bounds={options.height} step={10} value={filters.height ?? options.height}
+          format={cm} onchange={(r) => (filters.height = r)} />
+      </fieldset>
+
+      {@render checks('repeat', 'filters.repeat', options.repeat, (k) => t(`repeat.${k}`), filters.repeat)}
+      {@render checks('habits', 'filters.habit', options.habits, (h) => t(`habit.${h}`), filters.habits)}
+
+      <fieldset>
+        <legend>{t('filters.shade')}</legend>
+        <div class="chips">
           <label class="chip">
-            <input type="radio" name="sort" value={key} bind:group={sort} />
-            <span>{t(`sort.${key}`)}</span>
+            <input type="checkbox" bind:checked={filters.shade} />
+            <span>{t('shade.yes')}</span>
           </label>
-        {/each}
-      </div>
-    </fieldset>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('filters.disease')}</legend>
+        <div class="chips">
+          {#each diseaseChoices as score (score)}
+            <label class="chip">
+              <input type="checkbox" checked={filters.diseaseMin === score} onchange={() => toggleDisease(score)} />
+              <span>{t(`filters.disease.${score}`)}</span>
+            </label>
+          {/each}
+        </div>
+      </fieldset>
+
+      {@render checks('awards', 'filters.awards', options.awards.map((a) => a.id), (id) => cat.award(id)?.name ?? id, filters.awards)}
+      {@render checks('breeders', 'filters.breeder', options.breeders.map((b) => b.id), (id) => cat.breeder(id)?.name ?? id, filters.breeders)}
+
+      <fieldset>
+        <legend>{t('filters.years')}</legend>
+        <RangeSlider name={t('filters.years')} bounds={options.years} step={1} value={filters.years ?? options.years}
+          format={formatYears} onchange={(r) => (filters.years = r)} />
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('filters.lists')}</legend>
+        <div class="chips">
+          <button type="button" class="chip" aria-disabled="true" aria-describedby={listsHint}>{t('filters.inLists')}</button>
+        </div>
+        <p class="hint" id={listsHint}>{t('lists.soon')}</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('filters.sort')}</legend>
+        <div class="chips">
+          {#each sortKeys as key (key)}
+            <label class="chip">
+              <input type="radio" name="sort" value={key} bind:group={sort} />
+              <span>{t(`sort.${key}`)}</span>
+            </label>
+          {/each}
+        </div>
+      </fieldset>
+    </div>
     <button type="button" class="show" onclick={close}>{t('filters.show', { count: countLabel(count) })}</button>
   </div>
 </dialog>
@@ -61,7 +171,8 @@
   .sheet {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    max-height: 85dvh;
     padding: 10px 20px calc(16px + env(safe-area-inset-bottom));
   }
 
@@ -77,10 +188,20 @@
     font-size: 26px;
   }
 
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   fieldset {
     margin: 0;
     padding: 0;
     border: 0;
+    scroll-margin-top: 4px;
   }
 
   legend {
@@ -101,11 +222,15 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: var(--touch);
     padding: 0 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
     cursor: pointer;
   }
 
@@ -120,6 +245,26 @@
     outline-offset: 2px;
   }
 
+  .chip[aria-disabled='true'] {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .hint {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
   input {
     position: absolute;
     opacity: 0;
@@ -127,6 +272,7 @@
   }
 
   .show {
+    flex: none;
     min-height: var(--touch);
     border: 0;
     border-radius: 999px;

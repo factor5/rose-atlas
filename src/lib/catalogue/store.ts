@@ -4,6 +4,7 @@
 import MiniSearch from 'minisearch';
 import { t, type TextKey } from '../i18n.ts';
 import type { Catalogue, Image, Rose } from './schema.ts';
+import { habits, repeatKinds } from './schema.ts';
 
 export type { Image as Photo, Rose } from './schema.ts';
 type Named = { id: string; name: string };
@@ -12,10 +13,59 @@ type Named = { id: string; name: string };
 export const sortKeys = ['name', 'year', 'fragrance'] as const;
 export type SortKey = (typeof sortKeys)[number];
 
+export type Habit = (typeof habits)[number];
+export type RepeatKind = (typeof repeatKinds)[number];
+export type Range = [number, number];
+
+/**
+ * The choices in the filter sheet. Within a group a rose matches any chosen value; across groups it
+ * must match all. An empty group, `false` or `undefined` leaves the group out.
+ */
+export interface Filters {
+  classes: string[];
+  colors: string[];
+  fragrance: number[];
+  /** Roses whose height range overlaps this one. */
+  height?: Range;
+  repeat: RepeatKind[];
+  habits: Habit[];
+  /** Only roses that tolerate shade. */
+  shade: boolean;
+  /** At least this disease resistance score; roses without a score are left out. */
+  diseaseMin?: number;
+  awards: string[];
+  breeders: string[];
+  /** Roses from these years; roses without a year are left out unless the range is the catalogue's whole span. */
+  years?: Range;
+}
+
+export const noFilters = (): Filters => ({
+  classes: [], colors: [], fragrance: [], repeat: [], habits: [], shade: false, awards: [], breeders: [],
+});
+
+export const fragranceLevels = [0, 1, 2, 3, 4] as const;
+export const diseaseChoices = [3, 4, 5] as const;
+export { habits, repeatKinds };
+
 export interface CatalogueQuery {
   /** What she typed in the search field; empty for every rose. */
   text: string;
   sort: SortKey;
+  filters: Filters;
+}
+
+/** What the filter sheet offers: only values some rose has, and the span of the ranges. */
+export interface FilterOptions {
+  classes: Named[];
+  colors: Catalogue['colors'];
+  awards: Named[];
+  /** Breeders with the most roses first, then by name. */
+  breeders: Named[];
+  fragrance: number[];
+  repeat: RepeatKind[];
+  habits: Habit[];
+  height: Range;
+  years: Range;
 }
 
 export interface CatalogueIndex {
@@ -23,6 +73,8 @@ export interface CatalogueIndex {
   roses: Rose[];
   /** The roses that match the search, in the chosen order. */
   query(q: CatalogueQuery): Rose[];
+  /** What the filter sheet offers. */
+  options: FilterOptions;
   rose(id: string): Rose | undefined;
   /** A rose's photos in the curated order; the first one is its card photo. */
   photos(roseId: string): Image[];
@@ -51,12 +103,14 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
     fragrance: [...byName].sort((a, b) => b.fragrance - a.fragrance),
   };
   const search = searchIndex(cat.roses, (id) => breeders.get(id)?.name);
+  const options = filterOptions(cat, byName);
   return {
     roses: byName,
-    query: ({ text, sort }) => {
-      if (!text.trim()) return sorted[sort];
-      const found = new Set(search.search(text).map((hit) => hit.id as string));
-      return sorted[sort].filter((r) => found.has(r.id));
+    options,
+    query: ({ text, sort, filters }) => {
+      const found = text.trim() ? new Set(search.search(text).map((hit) => hit.id as string)) : undefined;
+      const fits = matcher(filters, options);
+      return sorted[sort].filter((r) => (!found || found.has(r.id)) && fits(r));
     },
     rose: (id) => roses.get(id),
     photos: (roseId) => (roses.get(roseId)?.imageIds ?? []).flatMap((id) => images.get(id) ?? []),
@@ -66,6 +120,94 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
     color: (id) => colors.get(id),
   };
 }
+
+// ---- Filters ----
+
+const sameRange = (a: Range | undefined, b: Range) => !a || (a[0] <= b[0] && a[1] >= b[1]);
+
+function filterOptions(cat: Catalogue, byName: Rose[]): FilterOptions {
+  const has = <T>(values: (r: Rose) => T[]) => new Set(byName.flatMap(values));
+  const used = { classes: has((r) => [r.classId]), colors: has((r) => r.colors), awards: has((r) => r.awards.map((a) => a.awardId)) };
+  const byNameOf = (a: Named, b: Named) => nameCollator.compare(a.name, b.name);
+  const perBreeder = new Map<string, number>();
+  for (const r of byName) if (r.breederId) perBreeder.set(r.breederId, (perBreeder.get(r.breederId) ?? 0) + 1);
+  const years = byName.flatMap((r) => (r.year === undefined ? [] : [r.year]));
+  return {
+    classes: cat.classes.filter((c) => used.classes.has(c.id)).sort(byNameOf),
+    colors: cat.colors.filter((c) => used.colors.has(c.id)),
+    awards: cat.awards.filter((a) => used.awards.has(a.id)),
+    breeders: cat.breeders.filter((b) => perBreeder.has(b.id))
+      .sort((a, b) => perBreeder.get(b.id)! - perBreeder.get(a.id)! || byNameOf(a, b)),
+    fragrance: fragranceLevels.filter((level) => byName.some((r) => r.fragrance === level)),
+    repeat: repeatKinds.filter((k) => byName.some((r) => r.repeatFlowering === k)),
+    habits: habits.filter((h) => byName.some((r) => r.habit === h)),
+    height: [Math.min(...byName.map((r) => r.heightCm[0])), Math.max(...byName.map((r) => r.heightCm[1]))],
+    years: [Math.min(...years), Math.max(...years)],
+  };
+}
+
+function matcher(f: Filters, options: FilterOptions): (rose: Rose) => boolean {
+  const any = <T>(chosen: T[], value: T | T[]) =>
+    !chosen.length || (Array.isArray(value) ? value.some((v) => chosen.includes(v)) : chosen.includes(value));
+  const height = sameRange(f.height, options.height) ? undefined : f.height;
+  const years = sameRange(f.years, options.years) ? undefined : f.years;
+  return (r) =>
+    any(f.classes, r.classId) &&
+    any(f.colors, r.colors) &&
+    any(f.fragrance, r.fragrance) &&
+    (!height || (r.heightCm[0] <= height[1] && r.heightCm[1] >= height[0])) &&
+    any(f.repeat, r.repeatFlowering) &&
+    any(f.habits, r.habit) &&
+    (!f.shade || r.shadeTolerant) &&
+    (f.diseaseMin === undefined || (r.diseaseResistance ?? 0) >= f.diseaseMin) &&
+    any(f.awards, r.awards.map((a) => a.awardId)) &&
+    any(f.breeders, r.breederId ?? []) &&
+    (!years || (r.year !== undefined && r.year >= years[0] && r.year <= years[1]));
+}
+
+type ListGroup = 'classes' | 'colors' | 'fragrance' | 'repeat' | 'habits' | 'awards' | 'breeders';
+type FlagGroup = 'height' | 'shade' | 'diseaseMin' | 'years';
+
+/** One choice in force, shown as a removable chip above the grid. */
+export interface ActiveFilter {
+  group: ListGroup | FlagGroup;
+  value?: string | number;
+  label: string;
+}
+
+/** The choices in force, in the order of the sheet; a range at its full width is not one. */
+export function activeFilters(f: Filters, cat: CatalogueIndex): ActiveFilter[] {
+  const list = <G extends ListGroup>(group: G, label: (v: Filters[G][number]) => string): ActiveFilter[] =>
+    (f[group] as (string | number)[]).map((value) => ({ group, value, label: label(value as Filters[G][number]) }));
+  const { height, years } = cat.options;
+  return [
+    ...list('classes', (id) => cat.className(id)),
+    ...list('colors', (id) => cat.color(id)?.name ?? id),
+    ...list('fragrance', (level) => fragranceName(level)),
+    ...(sameRange(f.height, height) ? [] : [{ group: 'height' as const, label: t('filters.heightChip', { value: formatRange(f.height!) }) }]),
+    ...list('repeat', (k) => t(`repeat.${k}`)),
+    ...list('habits', (h) => t(`habit.${h}`)),
+    ...(f.shade ? [{ group: 'shade' as const, label: t('shade.yes') }] : []),
+    ...(f.diseaseMin === undefined ? [] : [{ group: 'diseaseMin' as const, label: t('filters.diseaseChip', { value: f.diseaseMin }) }]),
+    ...list('awards', (id) => cat.award(id)?.name ?? id),
+    ...list('breeders', (id) => cat.breeder(id)?.name ?? id),
+    ...(sameRange(f.years, years) ? [] : [{ group: 'years' as const, label: t('filters.yearsChip', { value: formatYears(f.years!) }) }]),
+  ];
+}
+
+/** The filters without one choice; the given filters are left as they are. */
+export function removeFilter(f: Filters, active: ActiveFilter): Filters {
+  const next: Filters = { ...f };
+  switch (active.group) {
+    case 'height': case 'years': case 'diseaseMin': delete next[active.group]; break;
+    case 'shade': next.shade = false; break;
+    default: (next[active.group] as (string | number)[]) = (f[active.group] as (string | number)[]).filter((v) => v !== active.value);
+  }
+  return next;
+}
+
+/** How many choices a group has, for the "Цвят: 2" chips above the grid. */
+export const chosenIn = (f: Filters, group: ListGroup) => f[group].length;
 
 // ---- Search ----
 
@@ -131,12 +273,18 @@ export function formatRange([min, max]: [number, number]): string {
   return min === max ? number.format(min) : `${number.format(min)}–${number.format(max)}`;
 }
 
-const cm = (range: [number, number]) => t('unit.cm', { value: formatRange(range) });
+/** "120–150 см". */
+export const cm = (range: [number, number]) => t('unit.cm', { value: formatRange(range) });
 const fragrance = (rose: Rose) => t(`fragrance.${rose.fragrance}` as TextKey);
+/** "много силен аромат", or "без аромат", for a fragrance level. */
+export const fragranceName = (level: number) =>
+  level === 0 ? t('fragrance.0') : t('fragrance.chip', { strength: t(`fragrance.${level}` as TextKey) });
+/** Years without digit grouping: "1900–1980". */
+export const formatYears = ([a, b]: Range) => (a === b ? String(a) : `${a}–${b}`);
 
 /** "силен аромат", or "без аромат": the fragrance as a chip or a card icon's label says it. */
 export function fragranceLabel(rose: Rose): string {
-  return rose.fragrance === 0 ? t('fragrance.0') : t('fragrance.chip', { strength: fragrance(rose) });
+  return fragranceName(rose.fragrance);
 }
 
 /** The chips under a rose's name: class, height, fragrance, repeat flowering. */

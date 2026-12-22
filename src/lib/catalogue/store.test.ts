@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { buildCatalogue } from './build.ts';
 import { readInputs } from '../../../tools/data/files.ts';
-import { countLabel, fragranceLabel, indexCatalogue, largePhotoUrl, nameCollator, quickFacts, roseFacts } from './store.ts';
+import {
+  activeFilters, countLabel, fragranceLabel, indexCatalogue, largePhotoUrl, nameCollator, noFilters, quickFacts, removeFilter,
+  roseFacts, type Filters,
+} from './store.ts';
 
 // The real catalogue, built in memory from data/ as `npm run build:data` builds it.
 const built = buildCatalogue(readInputs());
@@ -94,7 +97,7 @@ describe('largePhotoUrl', () => {
 });
 
 describe('query: search', () => {
-  const found = (text: string) => cat.query({ text, sort: 'name' }).map((r) => r.id);
+  const found = (text: string) => cat.query({ text, sort: 'name', filters: noFilters() }).map((r) => r.id);
 
   it('finds everything for an empty search', () => {
     expect(found('')).toHaveLength(50);
@@ -124,7 +127,7 @@ describe('query: search', () => {
   });
 
   it('keeps the chosen order among the results', () => {
-    const names = cat.query({ text: 'Meilland', sort: 'name' }).map((r) => r.name);
+    const names = cat.query({ text: 'Meilland', sort: 'name', filters: noFilters() }).map((r) => r.name);
     expect(names.length).toBeGreaterThan(1);
     expect(names).toEqual([...names].sort(nameCollator.compare));
   });
@@ -132,11 +135,11 @@ describe('query: search', () => {
 
 describe('query: sort', () => {
   it('sorts by name by default order of the catalogue', () => {
-    expect(cat.query({ text: '', sort: 'name' })).toEqual(cat.roses);
+    expect(cat.query({ text: '', sort: 'name', filters: noFilters() })).toEqual(cat.roses);
   });
 
   it('sorts by year, oldest first, roses without a year last', () => {
-    const roses = cat.query({ text: '', sort: 'year' });
+    const roses = cat.query({ text: '', sort: 'year', filters: noFilters() });
     const years = roses.map((r) => r.year);
     const known = years.filter((y) => y !== undefined);
     expect(known).toEqual([...known].sort((a, b) => a - b));
@@ -145,7 +148,7 @@ describe('query: sort', () => {
   });
 
   it('sorts by fragrance, strongest first, then by name', () => {
-    const roses = cat.query({ text: '', sort: 'fragrance' });
+    const roses = cat.query({ text: '', sort: 'fragrance', filters: noFilters() });
     for (let i = 1; i < roses.length; i++) {
       const [a, b] = [roses[i - 1], roses[i]];
       expect(a.fragrance).toBeGreaterThanOrEqual(b.fragrance);
@@ -159,5 +162,114 @@ describe('countLabel', () => {
     expect(countLabel(1)).toBe('1 роза');
     expect(countLabel(12)).toBe('12 рози');
     expect(countLabel(0)).toBe('0 рози');
+  });
+});
+
+describe('query: filters', () => {
+  const filtered = (f: Partial<Filters>, text = '') => cat.query({ text, sort: 'name', filters: { ...noFilters(), ...f } });
+  const ids = (f: Partial<Filters>, text = '') => filtered(f, text).map((r) => r.id);
+
+  it('keeps every rose with no filter chosen', () => {
+    expect(filtered({})).toHaveLength(50);
+  });
+
+  // Counts from the 50 curated roses in data/curated (December 2026).
+  it.each<[string, Partial<Filters>, number]>([
+    ['a class', { classes: ['english'] }, 11],
+    ['two classes: either one', { classes: ['english', 'gallica'] }, 14],
+    ['a colour', { colors: ['orange'] }, 3],
+    ['a fragrance', { fragrance: [4] }, 10],
+    ['two fragrances', { fragrance: [3, 4] }, 26],
+    ['a repeat kind', { repeat: ['continuous'] }, 5],
+    ['a habit', { habits: ['climber'] }, 7],
+    ['shade', { shade: true }, 14],
+    ['an award', { awards: ['adr'] }, 9],
+    ['a breeder', { breeders: ['david-austin'] }, 11],
+    ['disease resistance of at least 4', { diseaseMin: 4 }, 18],
+    ['disease resistance of 5', { diseaseMin: 5 }, 3],
+  ])('filters by %s', (_, f, count) => {
+    expect(filtered(f)).toHaveLength(count);
+  });
+
+  it('matches a rose with any chosen colour', () => {
+    const roses = filtered({ colors: ['orange', 'mauve'] });
+    expect(roses.length).toBeGreaterThan(3);
+    expect(roses.every((r) => r.colors.includes('orange') || r.colors.includes('mauve'))).toBe(true);
+  });
+
+  it('needs every group to match', () => {
+    const roses = filtered({ classes: ['english'], fragrance: [4] });
+    expect(roses.length).toBeGreaterThan(0);
+    expect(roses.length).toBeLessThan(10);
+    expect(roses.every((r) => r.classId === 'english' && r.fragrance === 4)).toBe(true);
+  });
+
+  it('keeps roses whose height range overlaps the chosen one', () => {
+    const roses = filtered({ height: [300, 400] });
+    // 'Abraham Darby' grows 150–300 cm, so it touches the range; 'Peace' (120–150) does not.
+    expect(roses.map((r) => r.id)).toContain('abraham-darby');
+    expect(roses.map((r) => r.id)).not.toContain('peace');
+    expect(roses.every((r) => r.heightCm[0] <= 400 && r.heightCm[1] >= 300)).toBe(true);
+  });
+
+  it('keeps roses from the chosen years and leaves out roses without a year', () => {
+    const roses = filtered({ years: [1940, 1960] });
+    expect(roses.map((r) => r.id)).toContain('peace');
+    expect(roses.every((r) => r.year !== undefined && r.year >= 1940 && r.year <= 1960)).toBe(true);
+  });
+
+  it('keeps roses without a year while the year range is its full width', () => {
+    const { years } = cat.options;
+    expect(filtered({ years })).toHaveLength(50);
+  });
+
+  it('filters the search results', () => {
+    expect(ids({ breeders: ['meilland'] }, 'Peace')).toEqual(['peace']);
+    expect(ids({ breeders: ['david-austin'] }, 'Peace')).toEqual([]);
+  });
+});
+
+describe('options', () => {
+  it('offers the classes, colours and awards the roses have, by name', () => {
+    expect(cat.options.classes).toHaveLength(15);
+    expect(cat.options.colors).toHaveLength(10);
+    expect(cat.options.awards).toHaveLength(4);
+    const classNames = cat.options.classes.map((c) => c.name);
+    expect(classNames).toEqual([...classNames].sort(nameCollator.compare));
+  });
+
+  it('offers the breeders with the most roses first, then by name', () => {
+    const breeders = cat.options.breeders;
+    expect(breeders).toHaveLength(19);
+    expect(breeders[0].name).toBe('David Austin Roses');
+    expect(breeders[1].id).toBe('meilland');
+  });
+
+  it('spans the heights and years of the catalogue', () => {
+    expect(cat.options.height).toEqual([30, 700]);
+    expect(cat.options.years).toEqual([1843, 2013]);
+  });
+});
+
+describe('activeFilters and removeFilter', () => {
+  it('names each choice in Bulgarian, in the order of the sheet', () => {
+    const f: Filters = { ...noFilters(), classes: ['english'], colors: ['red'], fragrance: [4], shade: true, diseaseMin: 4, height: [100, 200], years: [1900, 1980] };
+    expect(activeFilters(f, cat).map((a) => a.label)).toEqual([
+      'Английска роза (Дейвид Остин)', 'червено', 'много силен аромат', 'Височина 100–200 см', 'понася полусянка', 'Устойчивост поне 4 от 5', 'Година 1900–1980',
+    ]);
+  });
+
+  it('leaves out a range at its full width', () => {
+    const f: Filters = { ...noFilters(), height: cat.options.height, years: cat.options.years };
+    expect(activeFilters(f, cat)).toEqual([]);
+  });
+
+  it('removes one choice and keeps the rest', () => {
+    const f: Filters = { ...noFilters(), classes: ['english', 'gallica'], shade: true };
+    const [english] = activeFilters(f, cat);
+    const after = removeFilter(f, english);
+    expect(after.classes).toEqual(['gallica']);
+    expect(after.shade).toBe(true);
+    expect(f.classes).toEqual(['english', 'gallica']);
   });
 });

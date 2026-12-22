@@ -248,7 +248,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
 2. **Catalogue data** (built 2026-12-21; spec: [catalogue-data](specs/catalogue-data.md))
    - Schema (zod), pipeline scripts, first 50 curated roses with licensed images and credits.
    - Done when: `npm run build:data` produces a valid `catalogue.json` and fails on missing licences.
-3. **Catalogue UI**
+3. **Catalogue UI** (built 2026-12-22; spec: [catalogue-ui](specs/catalogue-ui.md))
    - Card grid, rose detail page with gallery, search (MiniSearch, Latin and Cyrillic), filter sheet, sort, credits screen.
    - Done when: BDD scenarios for search, each filter and detail page pass.
 4. **Accounts and lists**
