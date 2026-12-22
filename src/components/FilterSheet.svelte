@@ -1,6 +1,6 @@
 <script lang="ts">
   // The bottom sheet behind the "Филтри" chip (docs/specs/catalogue-ui.md): grouped filter chips, the
-  // height and year sliders, the disabled "в моите списъци" and the sort. Within a group a rose matches any
+  // height and year sliders, "в моите списъци" (only when signed in) and the sort. Within a group a rose matches any
   // chosen value; across groups it must match all. The button at the bottom shows the live count and closes
   // the sheet; Back on Android (Escape) or a tap outside closes it too. The Цвят, Клас and Аромат chips above
   // the grid open it at their group.
@@ -13,17 +13,20 @@
 
   export type SheetGroup = 'classes' | 'colors' | 'fragrance';
 
-  let { sort = $bindable(), filters = $bindable(), cat, count, focus, onclose }: {
+  let { sort = $bindable(), filters = $bindable(), cat, count, focus, signedIn, onclose }: {
     sort: SortKey;
     filters: Filters;
     cat: CatalogueIndex;
     count: number;
     focus?: SheetGroup;
+    /** The lists group works only when signed in. */
+    signedIn: boolean;
     onclose: () => void;
   } = $props();
 
   const options = $derived(cat.options);
   const listsHint = $props.id();
+  const listChoices = ['favourites', 'wish', 'mine'] as const;
   let dialog: HTMLDialogElement | undefined = $state();
 
   onMount(() => {
@@ -127,13 +130,19 @@
           format={formatYears} onchange={(r) => (filters.years = r)} />
       </fieldset>
 
-      <fieldset>
-        <legend>{t('filters.lists')}</legend>
-        <div class="chips">
-          <button type="button" class="chip" aria-disabled="true" aria-describedby={listsHint}>{t('filters.inLists')}</button>
-        </div>
-        <p class="hint" id={listsHint}>{t('lists.soon')}</p>
-      </fieldset>
+      {#if signedIn}
+        {@render checks('lists', 'filters.lists', listChoices, (name) => t(`lists.${name}`), filters.lists)}
+      {:else}
+        <fieldset>
+          <legend>{t('filters.lists')}</legend>
+          <div class="chips">
+            {#each listChoices as name (name)}
+              <button type="button" class="chip" aria-disabled="true" aria-describedby={listsHint}>{t(`lists.${name}`)}</button>
+            {/each}
+          </div>
+          <p class="hint" id={listsHint}>{t('filters.listsSignedOut')}</p>
+        </fieldset>
+      {/if}
 
       <fieldset>
         <legend>{t('filters.sort')}</legend>

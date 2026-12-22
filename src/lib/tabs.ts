@@ -27,9 +27,9 @@ export function hashForTab(tab: Tab): string {
   return `#/${tab}`;
 }
 
-/** The address of a rose's page in Каталог. */
-export function hashForRose(roseId: string): string {
-  return `#/catalogue/${encodeURIComponent(roseId)}`;
+/** The address of a rose's page in Каталог, or in Градина for a rose in her lists. */
+export function hashForRose(roseId: string, tab: 'catalogue' | 'garden' = 'catalogue'): string {
+  return `#/${tab}/${encodeURIComponent(roseId)}`;
 }
 
 export const CREDITS_HASH = '#/profile/credits';

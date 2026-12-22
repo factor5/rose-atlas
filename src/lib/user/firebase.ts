@@ -24,6 +24,8 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 import { checkAccess, type Access } from './access';
+import type { ListsState } from './lists';
+import { watchLists, type ListsWatch } from './lists-firestore';
 import type { FirebaseTarget } from './config';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from './emulator';
 
@@ -46,6 +48,8 @@ export interface Connection {
   /** Signs out and clears the personal data cached on the device. */
   signOut(): Promise<void>;
   access(user: User): Promise<Access>;
+  /** Watches the signed-in account's lists, live and from the offline cache. */
+  watchLists(uid: string, onChange: (state: ListsState) => void): ListsWatch;
 }
 
 export function accountOf(user: User): Account {
@@ -94,5 +98,6 @@ export function connect(target: Exclude<FirebaseTarget, { kind: 'none' }>): Conn
       }
     },
     access: (user) => checkAccess(firestore(), user.email),
+    watchLists: (uid, onChange) => watchLists(firestore(), uid, onChange),
   };
 }

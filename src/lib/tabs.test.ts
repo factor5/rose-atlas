@@ -39,5 +39,6 @@ describe('routeFromHash', () => {
 
   it('round-trips with hashForRose', () => {
     expect(routeFromHash(hashForRose('rosa-canina'))).toEqual({ tab: 'catalogue', path: ['rosa-canina'] });
+    expect(routeFromHash(hashForRose('rosa-canina', 'garden'))).toEqual({ tab: 'garden', path: ['rosa-canina'] });
   });
 });

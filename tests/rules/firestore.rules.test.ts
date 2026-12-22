@@ -30,6 +30,9 @@ beforeEach(async () => {
   });
 });
 
+/** A list entry as the app writes it: the rose and when it was added. */
+const entry = (roseId: string, fields: Record<string, unknown> = {}) => ({ roseId, addedAt: new Date(), ...fields });
+
 const user = (uid: string, email: string, verified = true) =>
   env.authenticatedContext(uid, { email, email_verified: verified }).firestore();
 
@@ -37,19 +40,19 @@ describe('personal data', () => {
   it('an allowed account reads and writes under its own uid', async () => {
     const db = user('rose-uid', ALLOWED);
     await assertSucceeds(db.doc('users/rose-uid/lists/favourites/entries/peace').get());
-    await assertSucceeds(db.doc('users/rose-uid/lists/wish/entries/heidi-klum').set({ roseId: 'heidi-klum' }));
+    await assertSucceeds(db.doc('users/rose-uid/lists/wish/entries/heidi-klum').set(entry('heidi-klum')));
   });
 
   it("an allowed account cannot touch another uid's data", async () => {
     const db = user('other-uid', ALLOWED);
     await assertFails(db.doc('users/rose-uid/lists/favourites/entries/peace').get());
-    await assertFails(db.doc('users/rose-uid/lists/wish/entries/peace').set({ roseId: 'peace' }));
+    await assertFails(db.doc('users/rose-uid/lists/wish/entries/peace').set(entry('peace')));
   });
 
   it('an account without an allow-list document is refused, even under its own uid', async () => {
     const db = user('stranger-uid', STRANGER);
     await assertFails(db.doc('users/stranger-uid/lists/favourites/entries/peace').get());
-    await assertFails(db.doc('users/stranger-uid/lists/favourites/entries/peace').set({ roseId: 'peace' }));
+    await assertFails(db.doc('users/stranger-uid/lists/favourites/entries/peace').set(entry('peace')));
   });
 
   it('an allowed email that is not verified is refused', async () => {
@@ -77,5 +80,54 @@ describe('the allow-list', () => {
   it('no one writes the allow-list from the app', async () => {
     await assertFails(user('stranger-uid', STRANGER).doc(`allowed/${STRANGER}`).set({}));
     await assertFails(user('rose-uid', ALLOWED).doc(`allowed/${ALLOWED}`).delete());
+  });
+});
+
+describe('list entries', () => {
+  const rose = () => user('rose-uid', ALLOWED);
+  const at = (list: string, id = 'peace') => rose().doc(`users/rose-uid/lists/${list}/entries/${id}`);
+
+  it('the three lists take a catalogue rose and remove it again', async () => {
+    for (const list of ['favourites', 'wish', 'mine']) {
+      await assertSucceeds(at(list).set(entry('peace')));
+      await assertSucceeds(at(list).delete());
+    }
+  });
+
+  it('there are no other lists', async () => {
+    await assertFails(at('maybe').set(entry('peace')));
+  });
+
+  it('an entry is filed under its own rose', async () => {
+    await assertFails(at('favourites', 'heidi-klum').set(entry('peace')));
+    await assertSucceeds(at('favourites', 'custom-abc').set({ customRoseId: 'abc', addedAt: new Date() }));
+    await assertFails(at('favourites', 'custom-xyz').set({ customRoseId: 'abc', addedAt: new Date() }));
+  });
+
+  it('an entry needs the time it was added', async () => {
+    await assertFails(at('favourites').set({ roseId: 'peace' }));
+    await assertFails(at('favourites').set({ roseId: 'peace', addedAt: 'today' }));
+  });
+
+  it('takes the wish list fields on the wish list only', async () => {
+    const wish = { priority: 3, shop: 'Розариум Русе', price: 18.5, note: 'в саксия' };
+    await assertSucceeds(at('wish').set(entry('peace', wish)));
+    await assertFails(at('mine').set(entry('peace', wish)));
+    await assertFails(at('favourites').set(entry('peace', { note: 'хубава' })));
+  });
+
+  it('takes the My roses fields on My roses only', async () => {
+    const mine = { plantedAt: '2026-04-12', location: 'до оградата', source: 'разсадник' };
+    await assertSucceeds(at('mine').set(entry('peace', mine)));
+    await assertFails(at('wish').set(entry('peace', mine)));
+  });
+
+  it('refuses bad values', async () => {
+    for (const bad of [{ priority: 0 }, { priority: 4 }, { priority: 2.5 }, { price: -1 }, { price: '18' }, { note: 'x'.repeat(1001) }, { other: 1 }]) {
+      await assertFails(at('wish').set(entry('peace', bad)));
+    }
+    for (const bad of [{ plantedAt: '12.04.2026' }, { location: 'x'.repeat(201) }]) {
+      await assertFails(at('mine').set(entry('peace', bad)));
+    }
   });
 });

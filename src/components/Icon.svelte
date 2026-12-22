@@ -3,10 +3,11 @@
   type Name =
     | 'discover' | 'catalogue' | 'garden' | 'guides' | 'profile'
     | 'heart' | 'plus' | 'back' | 'close' | 'scent' | 'up' | 'star' | 'check' | 'filter' | 'search';
-  let { name, size = 24 }: { name: Name; size?: number } = $props();
+  /** `filled`: the shape filled in, e.g. the heart of a rose in Любими. */
+  let { name, size = 24, filled = false }: { name: Name; size?: number; filled?: boolean } = $props();
 </script>
 
-<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.6"
+<svg viewBox="0 0 24 24" width={size} height={size} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.6"
   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {#if name === 'discover'}
     <circle cx="12" cy="12" r="9" />

@@ -4,6 +4,7 @@ import { target } from './config';
 import type { User } from 'firebase/auth';
 import type { Account, Connection } from './firebase';
 import { loadWelcomeDone, saveWelcomeDone } from './welcome';
+import { userLists } from './lists.svelte';
 
 /** unavailable: Firebase is not set up yet, sign-in is hidden. starting: the stored sign-in is not known yet. */
 export type SessionStatus = 'unavailable' | 'starting' | 'signed-out' | 'signed-in';
@@ -36,6 +37,7 @@ class Session {
 
   async #settle(connection: Connection, user: User | null): Promise<void> {
     if (!user) {
+      userLists.disconnect();
       this.account = null;
       this.status = 'signed-out';
       return;
@@ -47,6 +49,7 @@ class Session {
     }
     const { accountOf } = await import('./firebase');
     this.account = accountOf(user);
+    userLists.connect(connection, user.uid);
     this.status = 'signed-in';
     this.problem = null;
     this.skipWelcome();
@@ -78,6 +81,7 @@ class Session {
   async signOut(): Promise<void> {
     if (!this.#connection) return;
     this.busy = true;
+    userLists.disconnect();
     try {
       await (await this.#connection).signOut();
     } finally {

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import type { BrowserContext, Page } from '@playwright/test';
 import { test as base } from 'playwright-bdd';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from '../../src/lib/user/emulator';
 
@@ -15,24 +16,32 @@ export interface GoogleAccount {
   allow(): Promise<void>;
 }
 
+/** A second device signed in to the same account, for changes that should reach it. */
+export interface SecondDevice {
+  /** Opens the app there, signed in; the same page on later calls. */
+  page(): Promise<Page>;
+}
+
+const FIXED_TIME = new Date('2026-06-15T10:00:00+03:00');
+
 const FIRESTORE = `http://${EMULATOR_HOST}:${EMULATOR_PORTS.firestore}/v1/projects/${EMULATOR_PROJECT_ID}/databases/(default)/documents`;
 
 // Every scenario starts with a fresh browser context (no stored theme, no service worker)
 // and a fixed clock, so nothing depends on the day the tests run. The welcome screen is passed as if
 // "По-късно" had been chosen, except in scenarios tagged @първо-отваряне.
-export const test = base.extend<{ fixedClock: void; commonsPhotos: void; welcomeDone: void; googleAccount: GoogleAccount }>({
+export const test = base.extend<{
+  fixedClock: void; commonsPhotos: void; welcomeDone: void; googleAccount: GoogleAccount; secondDevice: SecondDevice;
+}>({
   fixedClock: [
     async ({ page }, use) => {
-      await page.clock.setFixedTime(new Date('2026-06-15T10:00:00+03:00'));
+      await page.clock.setFixedTime(FIXED_TIME);
       await use();
     },
     { auto: true },
   ],
   commonsPhotos: [
     async ({ context }, use) => {
-      await context.route(/^https:\/\/(upload|thumb)\.wikimedia\.org\//, (route) =>
-        route.fulfill({ contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: PHOTO }),
-      );
+      await standInPhotos(context);
       await use();
     },
     { auto: true },
@@ -64,4 +73,32 @@ export const test = base.extend<{ fixedClock: void; commonsPhotos: void; welcome
     },
     { auto: true },
   ],
+  // Another browser with the same device settings, its own storage and the same Google account.
+  secondDevice: async ({ browser, googleAccount, $testInfo }, use) => {
+    let context: BrowserContext | undefined;
+    let page: Page | undefined;
+    await use({
+      async page() {
+        if (page) return page;
+        const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL } = $testInfo.project.use;
+        context = await browser.newContext({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL });
+        await standInPhotos(context);
+        const account = { email: googleAccount.email, name: googleAccount.name };
+        await context.addInitScript((value) => {
+          Object.assign(globalThis, { emulatorGoogleAccount: value });
+          localStorage.setItem('welcome', 'done');
+        }, account);
+        page = await context.newPage();
+        await page.clock.setFixedTime(FIXED_TIME);
+        return page;
+      },
+    });
+    await context?.close();
+  },
 });
+
+async function standInPhotos(context: BrowserContext): Promise<void> {
+  await context.route(/^https:\/\/(upload|thumb)\.wikimedia\.org\//, (route) =>
+    route.fulfill({ contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: PHOTO }),
+  );
+}
