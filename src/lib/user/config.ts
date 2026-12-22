@@ -6,7 +6,14 @@
 //   (README.md, "Firebase setup") it is null, and the app hides sign-in.
 import type { FirebaseOptions } from 'firebase/app';
 
-export const FIREBASE_WEB_CONFIG: FirebaseOptions | null = null;
+export const FIREBASE_WEB_CONFIG: FirebaseOptions | null = {
+  apiKey: "AIzaSyCA5A7Qiajo9tuJ7Gy_S2I_6xIAS45fcIY",
+  authDomain: "rose-atlas.firebaseapp.com",
+  projectId: "rose-atlas",
+  storageBucket: "rose-atlas.firebasestorage.app",
+  messagingSenderId: "1025583024259",
+  appId: "1:1025583024259:web:dfae9059d29f469c96b3b6"
+};
 
 /** The emulator, the real project, or nothing (sign-in hidden). */
 export type FirebaseTarget = { kind: 'emulator' } | { kind: 'project'; options: FirebaseOptions } | { kind: 'none' };
