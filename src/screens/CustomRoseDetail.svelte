@@ -1,11 +1,12 @@
 <script lang="ts">
   // The page of a rose she added by hand, in Градина (docs/specs/accounts-and-lists.md): like a catalogue rose's
   // page, with the line drawing in place of photos and her own facts in place of the catalogue's sections, the
-  // list buttons, the list's fields and her notes on it, and "Редактирай" and "Изтрий".
+  // list buttons, the list's fields, her photos and notes on it, and "Редактирай" and "Изтрий".
   import BackLink from '../components/BackLink.svelte';
   import CustomRoseSheet from '../components/CustomRoseSheet.svelte';
   import ListButtons from '../components/ListButtons.svelte';
   import ListFields from '../components/ListFields.svelte';
+  import MyPhotos from '../components/MyPhotos.svelte';
   import RoseDrawing from '../components/RoseDrawing.svelte';
   import RoseNotes from '../components/RoseNotes.svelte';
   import { t } from '../lib/i18n';
@@ -13,6 +14,7 @@
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { deleteCustomRose } from '../lib/user/list-actions';
   import type { CustomRose } from '../lib/user/lists';
+  import { userLists } from '../lib/user/lists.svelte';
 
   let { rose, cat }: { rose: CustomRose; cat: CatalogueIndex } = $props();
 
@@ -38,6 +40,7 @@
 
 <ListButtons {rose} />
 <ListFields {rose} />
+{#if !userLists.has('mine', rose.id)}<MyPhotos {rose} />{/if}
 <RoseNotes {rose} />
 
 <section class="about" aria-labelledby="custom-about">

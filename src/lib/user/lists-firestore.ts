@@ -6,7 +6,8 @@
 // edit updates only the fields it names, so edits from two devices to different fields both stay. Her own rose
 // lives only in her lists: taking it out of its last list deletes it in the same batch, with its notes.
 // Notes (docs/specs/notes.md) are in users/{uid}/notes, one document per note, and belong to a rose, not to a
-// list entry: they stay when a catalogue rose leaves its lists.
+// list entry: they stay when a catalogue rose leaves its lists. The "Мои снимки" gallery is in users/{uid}/photos,
+// one document per photo, and stays with the rose in the same way.
 import {
   Timestamp,
   collection,
@@ -22,7 +23,7 @@ import {
   FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
-import { isNoteType, photoRecord, photosOf, type Note, type NoteFields } from './notes';
+import { isNoteType, photoRecord, photosOf, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -44,6 +45,8 @@ export interface ListsWatch {
   customRoses(): CustomRoses;
   /** All her notes, in no particular order. */
   notes(): readonly Note[];
+  /** All her gallery photos, in no particular order. */
+  photos(): readonly GalleryPhoto[];
   /**
    * Adds a rose to a list with its first `fields`, moving it out of the other of Wish list and My roses (whose
    * fields go with it); null if it is there already.
@@ -68,20 +71,27 @@ export interface ListsWatch {
   editNote(noteId: string, fields: NoteFields): boolean;
   /** Deletes a note; returns its undo, or null if there is no such note. */
   deleteNote(noteId: string): (() => void) | null;
+  /** Adds a photo to a rose's gallery; returns the record's id. */
+  addPhoto(roseId: string, photo: NotePhoto): string;
+  /** Deletes a gallery photo's record; returns its undo, or null if there is no such photo. */
+  deletePhoto(photoId: string): (() => void) | null;
   stop(): void;
 }
 
 const CUSTOM_ROSES = 'customRoses';
 const NOTES = 'notes';
-type Store = ListName | typeof CUSTOM_ROSES | typeof NOTES;
-const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES, NOTES];
+const PHOTOS = 'photos';
+type Store = ListName | typeof CUSTOM_ROSES | typeof NOTES | typeof PHOTOS;
+const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES, NOTES, PHOTOS];
+/** The stores that are collections of their own under users/{uid}, not lists. */
+const OWN_COLLECTIONS: readonly Store[] = [CUSTOM_ROSES, NOTES, PHOTOS];
 
 /**
  * One document to set (to `local` on the device, `remote` on the server) or delete (null); with `update`, only
  * the fields in `remote` change on the server.
  */
 interface Write {
-  /** A list, her own roses, or the notes. */
+  /** A list, her own roses, the notes or the gallery. */
   store: Store;
   id: string;
   local: DocumentData | null;
@@ -118,17 +128,33 @@ function noteOf(id: string, data: DocumentData): Note | undefined {
   return { id, roseId, date: data.date, type: data.type, text: data.text, photos: photosOf(data.photos), createdAt: millis(data.createdAt) };
 }
 
-export function watchLists(
-  db: Firestore, uid: string, onChange?: (state: ListsState, customRoses: CustomRoses, notes: readonly Note[]) => void,
-): ListsWatch {
+/** A gallery photo as the screens see it, or undefined when the document is not one. */
+function galleryPhotoOf(id: string, data: DocumentData): GalleryPhoto | undefined {
+  const roseId = typeof data.roseId === 'string' ? data.roseId
+    : typeof data.customRoseId === 'string' ? customEntryId(data.customRoseId) : undefined;
+  const [photo] = photosOf([data]);
+  if (!roseId || !photo) return undefined;
+  return { id, roseId, ...photo, addedAt: millis(data.addedAt) };
+}
+
+/** What changed, handed to `onChange`. */
+export interface ListsSnapshot {
+  state: ListsState;
+  customRoses: CustomRoses;
+  notes: readonly Note[];
+  photos: readonly GalleryPhoto[];
+}
+
+export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: ListsSnapshot) => void): ListsWatch {
   const raw: Record<Store, Map<string, DocumentData>> = {
-    ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(),
+    ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(), [PHOTOS]: new Map(),
   };
   let state = emptyLists();
   let custom: CustomRoses = new Map();
   let notes: readonly Note[] = [];
+  let photos: readonly GalleryPhoto[] = [];
   const collectionOf = (store: Store) =>
-    store === CUSTOM_ROSES || store === NOTES ? collection(db, 'users', uid, store) : collection(db, 'users', uid, 'lists', store, 'entries');
+    OWN_COLLECTIONS.includes(store) ? collection(db, 'users', uid, store) : collection(db, 'users', uid, 'lists', store, 'entries');
 
   function publish() {
     state = emptyLists();
@@ -152,7 +178,8 @@ export function watchLists(
       return rose ? [[rose.id, rose] as const] : [];
     }));
     notes = [...raw[NOTES]].flatMap(([id, data]) => noteOf(id, data) ?? []);
-    onChange?.(state, custom, notes);
+    photos = [...raw[PHOTOS]].flatMap(([id, data]) => galleryPhotoOf(id, data) ?? []);
+    onChange?.({ state, customRoses: custom, notes, photos });
   }
 
   let settle: { resolve: () => void; reject: (e: unknown) => void };
@@ -215,10 +242,23 @@ export function watchLists(
     remote: { ...fields, ...entryFor(roseId), addedAt: serverTimestamp() },
   });
 
-  /** Deletes of her own rose's notes, to go in the same batch as the rose. */
+  /** Deletes of her own rose's notes and gallery photos, to go in the same batch as the rose. */
   const notesOfCustom = (customRoseId: string): Write[] =>
-    [...raw[NOTES]].filter(([, data]) => data.customRoseId === customRoseId)
-      .map(([id]): Write => ({ store: NOTES, id, local: null, remote: null }));
+    ([NOTES, PHOTOS] as const).flatMap((store) => [...raw[store]].filter(([, data]) => data.customRoseId === customRoseId)
+      .map(([id]): Write => ({ store, id, local: null, remote: null })));
+
+  /** Deletes a document of `store`; returns its undo, or null if there is no such document. */
+  function deleteWithUndo(store: Store, id: string): (() => void) | null {
+    if (!raw[store].has(id)) return null;
+    const before = keep(store, id);
+    apply([{ store, id, local: null, remote: null }]);
+    let undone = false;
+    return () => {
+      if (undone) return;
+      undone = true;
+      apply([before]);
+    };
+  }
 
   const noteData = (fields: NoteFields) => ({
     date: fields.date, type: fields.type, text: fields.text,
@@ -232,6 +272,7 @@ export function watchLists(
     state: () => state,
     customRoses: () => custom,
     notes: () => notes,
+    photos: () => photos,
     add(list, roseId, fields = {}) {
       if (raw[list].has(roseId)) return null;
       const writes: Write[] = [newEntry(list, roseId, fields)];
@@ -255,7 +296,7 @@ export function watchLists(
         before.push(keep(CUSTOM_ROSES, customRoseId));
         for (const write of notesOfCustom(customRoseId)) {
           writes.push(write);
-          before.push(keep(NOTES, write.id));
+          before.push(keep(write.store, write.id));
         }
       }
       return change(list, 'removed', writes, before);
@@ -323,17 +364,14 @@ export function watchLists(
       }]);
       return true;
     },
-    deleteNote(noteId) {
-      if (!raw[NOTES].has(noteId)) return null;
-      const before = keep(NOTES, noteId);
-      apply([{ store: NOTES, id: noteId, local: null, remote: null }]);
-      let undone = false;
-      return () => {
-        if (undone) return;
-        undone = true;
-        apply([before]);
-      };
+    deleteNote: (noteId) => deleteWithUndo(NOTES, noteId),
+    addPhoto(roseId, photo) {
+      const id = doc(collectionOf(PHOTOS)).id;
+      const data = { ...entryFor(roseId), ...photoRecord(photo) };
+      apply([{ store: PHOTOS, id, local: { ...data, addedAt: Timestamp.now() }, remote: { ...data, addedAt: serverTimestamp() } }]);
+      return id;
     },
+    deletePhoto: (photoId) => deleteWithUndo(PHOTOS, photoId),
     edit(list, roseId, edit) {
       const before = raw[list].get(roseId);
       if (!before) return false;

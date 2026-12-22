@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byMonth, cleanNote, newestNotesFirst, ofTypes, type Note } from './notes';
+import { byMonth, cleanNote, newestNotesFirst, newestPhotosFirst, ofTypes, type Note } from './notes';
 
 const note = (id: string, date: string, fields: Partial<Note> = {}): Note =>
   ({ id, roseId: 'peace', date, type: 'other', text: id, photos: [], createdAt: 0, ...fields });
@@ -59,5 +59,12 @@ describe('ofTypes', () => {
 
   it('keeps all when no type is chosen', () => {
     expect(ofTypes(notes, [])).toHaveLength(3);
+  });
+});
+
+describe('newestPhotosFirst', () => {
+  it('puts the last added gallery photo first', () => {
+    const photo = (id: string, addedAt: number) => ({ ...PHOTO, id, roseId: 'peace', addedAt });
+    expect(newestPhotosFirst([photo('a', 1), photo('c', 3), photo('b', 2)]).map((p) => p.id)).toEqual(['c', 'b', 'a']);
   });
 });

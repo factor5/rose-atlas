@@ -1,7 +1,9 @@
 <script lang="ts">
   // A rose in a grid: a catalogue rose, or one she added by hand (in Градина), which has no photo, only the
-  // line drawing, and no fragrance.
+  // line drawing, and no fragrance. In Градина (`ownPhoto`) the photo she added last to the rose's "Мои снимки"
+  // stands in for the catalogue picture or the drawing (docs/specs/notes.md).
   import Icon from './Icon.svelte';
+  import MyPhoto from './MyPhoto.svelte';
   import ListButtons from './ListButtons.svelte';
   import Photo from './Photo.svelte';
   import RoseDrawing from './RoseDrawing.svelte';
@@ -9,10 +11,18 @@
   import { hashForRose } from '../lib/tabs';
   import { fragranceName, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import type { CustomRose } from '../lib/user/lists';
+  import { userLists } from '../lib/user/lists.svelte';
 
-  let { rose, cat, href = hashForRose(rose.id), onopen }: { rose: Rose | CustomRose; cat: CatalogueIndex; href?: string; onopen?: () => void } = $props();
+  let { rose, cat, href = hashForRose(rose.id), onopen, ownPhoto = false }: {
+    rose: Rose | CustomRose;
+    cat: CatalogueIndex;
+    href?: string;
+    onopen?: () => void;
+    ownPhoto?: boolean;
+  } = $props();
 
   const photo = $derived(cat.photos(rose.id)[0]);
+  const mine = $derived(ownPhoto ? userLists.latestPhoto(rose.id) : undefined);
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
   const fragrance = $derived('fragrance' in rose ? rose.fragrance : 0);
   const scent = $derived(fragranceName(fragrance));
@@ -21,7 +31,7 @@
 <li class="card">
   <a {href} onclick={onopen}>
     <div class="photo">
-      {#if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{:else if !('fragrance' in rose)}<div class="drawing"><RoseDrawing size={96} /></div>{/if}
+      {#if mine}<MyPhoto path={mine.path} alt={rose.name} />{:else if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{:else if !('fragrance' in rose)}<div class="drawing"><RoseDrawing size={96} /></div>{/if}
     </div>
     <div class="text">
       <h2>{rose.name}</h2>

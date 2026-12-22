@@ -1,8 +1,9 @@
 <script lang="ts">
   // The card on a rose's page in Градина for the list it is in (docs/specs/accounts-and-lists.md): for Имам я
-  // ("Моето растение") the planting date, place and source; for Искам я the priority, where to buy it, the price
+  // ("Моето растение") the planting date, place and source, and her "Мои снимки" (docs/specs/notes.md); for Искам я the priority, where to buy it, the price
   // and a note, with "Купих я". Each field is saved as she leaves it; there is no Save button.
   import Icon from './Icon.svelte';
+  import MyPhotos from './MyPhotos.svelte';
   import { t } from '../lib/i18n';
   import { openPicker } from '../lib/picker';
   import { addTo, type RoseRef } from '../lib/user/list-actions';
@@ -60,6 +61,7 @@
       <span>{t('fields.source')}</span>
       <input type="text" value={entry.source ?? ''} maxlength={MAX_LENGTH.source} onchange={(e) => saveMine({ source: text(e) })} />
     </label>
+    <MyPhotos {rose} inCard />
   </section>
 {:else if list === 'wish' && entry}
   <section class="card" aria-labelledby="{id}-title">

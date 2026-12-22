@@ -208,3 +208,35 @@ describe('notes', () => {
     }
   });
 });
+
+describe('gallery photos', () => {
+  const at = (id = 'p1') => user('rose-uid', ALLOWED).doc(`users/rose-uid/photos/${id}`);
+  // A gallery record as the app writes it; a field set to null is left out.
+  const photo = (fields: Record<string, unknown> = {}) => Object.fromEntries(Object.entries(
+    { roseId: 'peace', path: 'users/rose-uid/photos/a.webp', width: 1600, height: 1200, addedAt: new Date(), ...fields },
+  ).filter(([, value]) => value !== null));
+
+  it('are added on a catalogue rose or her own, and deleted again', async () => {
+    await assertSucceeds(at().set(photo()));
+    await assertSucceeds(at('p2').set(photo({ roseId: null, customRoseId: 'abc' })));
+    await assertSucceeds(at().get());
+    await assertSucceeds(at().delete());
+  });
+
+  it('are only under her own uid', async () => {
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/photos/p1').set(photo()));
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/photos/p1').get());
+    await assertFails(user('stranger-uid', STRANGER).doc('users/stranger-uid/photos/p1')
+      .set(photo({ path: 'users/stranger-uid/photos/a.webp' })));
+  });
+
+  it('refuse bad values', async () => {
+    for (const bad of [
+      { path: 'users/other-uid/photos/a.webp' }, { path: 'users/rose-uid/photos/a.jpg' }, { path: null },
+      { width: 1601 }, { height: 0 }, { width: 10.5 }, { addedAt: 'today' }, { addedAt: null }, { other: 1 },
+      { roseId: null }, { customRoseId: 'abc' },
+    ]) {
+      await assertFails(at().set(photo(bad)));
+    }
+  });
+});

@@ -1,8 +1,8 @@
 // What the list buttons do (docs/specs/accounts-and-lists.md): signed out, they ask her to sign in first and
 // then do what she tapped; signed in, they add or remove, with a toast to undo. Taking a rose out of Имам я
 // asks first, since its planting date, place and source go with it; its notes stay (docs/specs/notes.md). Her
-// own rose leaving its last list is deleted with it, and with its notes: if it has any, that asks first from
-// any list. Deleting her own rose from its page asks first.
+// own rose leaving its last list is deleted with it, and with its notes and photos: if it has any, that asks
+// first from any list. Deleting her own rose from its page asks first.
 import { t, type TextKey } from '../i18n';
 import { prompts } from '../prompts.svelte';
 import { userLists } from './lists.svelte';
@@ -50,7 +50,7 @@ async function remove(list: ListName, rose: RoseRef): Promise<void> {
 /** What to ask before taking a rose out of a list, if anything: the question and the button that does it. */
 function removalQuestion(list: ListName, roseId: string): { text: TextKey; answer: TextKey } | null {
   const last = userLists.isLastList(list, roseId);
-  if (last && userLists.hasNotes(roseId)) return { text: 'custom.confirmDeleteNotes', answer: 'custom.delete' };
+  if (last && userLists.hasNotesOrPhotos(roseId)) return { text: 'custom.confirmDeleteNotes', answer: 'custom.delete' };
   if (list !== 'mine') return null;
   return { text: last ? 'lists.confirmRemoveMineLast' : 'lists.confirmRemoveMine', answer: 'lists.remove' };
 }
@@ -66,6 +66,6 @@ export const toggle = inTurn(async (list: ListName, rose: RoseRef) => {
 
 /** Deletes her own rose from every list, once she confirms; true when deleted. */
 export const deleteCustomRose = async (rose: RoseRef): Promise<boolean> => {
-  const question = userLists.hasNotes(rose.id) ? 'custom.confirmDeleteNotes' : 'custom.confirmDelete';
+  const question = userLists.hasNotesOrPhotos(rose.id) ? 'custom.confirmDeleteNotes' : 'custom.confirmDelete';
   return (await prompts.confirm(t(question, { name: rose.name }), t('custom.delete'))) && userLists.deleteCustom(rose.id);
 };

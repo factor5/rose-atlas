@@ -101,3 +101,18 @@ export function byMonth(notes: readonly Note[]): MonthGroup[] {
 export function ofTypes(notes: readonly Note[], types: readonly NoteType[]): Note[] {
   return types.length ? notes.filter((note) => types.includes(note.type)) : [...notes];
 }
+
+/** A photo in a rose's "Мои снимки" gallery (docs/specs/notes.md): its file, and when she added it. */
+export interface GalleryPhoto extends NotePhoto {
+  /** The gallery record's document id. */
+  id: string;
+  /** The catalogue rose's id, or `custom-<customRoseId>` for her own rose, as in the lists. */
+  roseId: string;
+  /** When she added it, in milliseconds. */
+  addedAt: number;
+}
+
+/** Gallery photos, the last added first. */
+export function newestPhotosFirst(photos: Iterable<GalleryPhoto>): GalleryPhoto[] {
+  return [...photos].sort((a, b) => b.addedAt - a.addedAt);
+}
