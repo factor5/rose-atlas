@@ -11,8 +11,8 @@ export interface ResizedPhoto {
 }
 
 /** The size a photo is kept at: the longest side at most 1600 px, the same shape, whole pixels. */
-export function fitWithin(width: number, height: number, max = MAX_PHOTO_SIDE): { width: number; height: number } {
-  const scale = Math.min(1, max / Math.max(width, height));
+export function fitWithin(width: number, height: number): { width: number; height: number } {
+  const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(width, height));
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 

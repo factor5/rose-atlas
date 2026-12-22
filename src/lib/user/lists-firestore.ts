@@ -22,7 +22,7 @@ import {
   FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
-import { isNoteType, photosOf, type Note, type NoteFields } from './notes';
+import { isNoteType, photoRecord, photosOf, type Note, type NoteFields } from './notes';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -222,9 +222,10 @@ export function watchLists(
 
   const noteData = (fields: NoteFields) => ({
     date: fields.date, type: fields.type, text: fields.text,
-    photos: fields.photos.map(({ path, width, height }) => ({ path, width, height })),
+    photos: fields.photos.map(photoRecord),
   });
-  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  /** Whether two field values are equal, lists of photos included. */
+  const sameValue = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
   return {
     ready,
@@ -311,7 +312,7 @@ export function watchLists(
     editNote(noteId, fields) {
       const before = raw[NOTES].get(noteId);
       if (!before) return false;
-      const changed = Object.fromEntries(Object.entries(noteData(fields)).filter(([field, value]) => !same(before[field] ?? (field === 'photos' ? [] : undefined), value)));
+      const changed = Object.fromEntries(Object.entries(noteData(fields)).filter(([field, value]) => !sameValue(before[field] ?? (field === 'photos' ? [] : undefined), value)));
       if (!Object.keys(changed).length) return true;
       apply([{
         store: NOTES,

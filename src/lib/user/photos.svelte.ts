@@ -10,6 +10,10 @@ import { PhotoQueue, type PendingPhoto, type PendingStore } from './photo-queue'
 const DB = 'rozov-atlas-photos';
 const PENDING = 'pending';
 const URLS_KEY = 'photo-urls';
+/** The service worker's cache of her photos, as named in vite.config.ts. */
+const PHOTO_CACHE = 'my-photos';
+/** How long a photo Storage did not have waits before it is asked for again. */
+const RETRY_MS = 30_000;
 
 function request<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -94,6 +98,8 @@ class UserPhotos {
       this.#urls.clear();
       this.#asked.clear();
       localStorage.removeItem(URLS_KEY);
+      // The service worker's copies of her photos (vite.config.ts) go too.
+      await globalThis.caches?.delete(PHOTO_CACHE).catch(() => {});
     }
   }
 
@@ -136,8 +142,15 @@ class UserPhotos {
       this.#urls.set(path, url);
       localStorage.setItem(URLS_KEY, JSON.stringify(Object.fromEntries([...this.#urls].filter(([, u]) => u))));
     } catch {
-      // Not uploaded yet from another device, deleted, or no network: the placeholder, until she is online.
-      if (this.#files === files) this.#urls.set(path, null);
+      // Not uploaded yet from another device, deleted, or no network: the placeholder for now, asked again a
+      // little later (or when the network returns), so a photo another device uploads meanwhile shows up.
+      if (this.#files !== files) return;
+      this.#urls.set(path, null);
+      setTimeout(() => {
+        if (this.#urls.get(path) !== null) return;
+        this.#asked.delete(path);
+        this.#urls.delete(path);
+      }, RETRY_MS);
     }
   }
 

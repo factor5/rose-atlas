@@ -8,13 +8,11 @@ import {
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
 import { newestNotesFirst, type Note, type NoteFields } from './notes';
+import type { PendingPhoto } from './photo-queue';
 import { userPhotos } from './photos.svelte';
 
 /** A photo she has just added in the editor: where it goes in Storage, and its file. */
-export interface NewPhotoFile {
-  path: string;
-  blob: Blob;
-}
+export type NewPhotoFile = PendingPhoto;
 
 /** A deleted note's undo, and what to do once the undo has gone unused: delete its photo files. */
 export interface NoteDeletion {

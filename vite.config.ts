@@ -6,7 +6,7 @@ import pkg from './package.json' with { type: 'json' };
 // Served by GitHub Pages at https://factor5.github.io/rose-atlas/
 const base = '/rose-atlas/';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
@@ -56,12 +56,15 @@ export default defineConfig({
             },
           },
           // Her own photos from Firebase Storage (docs/specs/notes.md), by their download address, kept on first
-          // view so the ones she has seen show offline. The same address on the emulator in tests. At most 1600 px
+          // view so the ones she has seen show offline. In emulator builds (tests), the Storage emulator instead. At most 1600 px
           // WebP, a few hundred KB each.
           {
-            urlPattern: ({ url, request }) => request.method === 'GET' && url.pathname.startsWith('/v0/b/')
-              && url.searchParams.get('alt') === 'media'
-              && (url.hostname === 'firebasestorage.googleapis.com' || url.port === '9199'),
+            // Written out whole: Workbox copies the function into the service worker, without this file around it.
+            urlPattern: mode === 'emulator'
+              ? ({ url, request }) => request.method === 'GET' && url.port === '9199' && url.pathname.startsWith('/v0/b/')
+                && url.searchParams.get('alt') === 'media'
+              : ({ url, request }) => request.method === 'GET' && url.hostname === 'firebasestorage.googleapis.com'
+                && url.pathname.startsWith('/v0/b/') && url.searchParams.get('alt') === 'media',
             handler: 'CacheFirst',
             options: {
               cacheName: 'my-photos',
@@ -73,4 +76,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

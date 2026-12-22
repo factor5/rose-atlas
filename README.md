@@ -58,7 +58,7 @@ For photos in notes (milestone 5, [notes spec](docs/specs/notes.md)), once more:
 
 6. Switch the project to the Blaze plan (Storage needs it, even within the free amount) and set a budget alert, for example 1 €, under Billing → Budgets & alerts.
 7. Storage: create the default bucket in an EU region (e.g. `europe-west3`), in production mode.
-8. Deploy the Storage rules and the updated Firestore rules: `npx firebase deploy --only storage,firestore:rules --project <project-id>`. Do it again whenever `storage.rules` or `firestore.rules` changes.
+8. Deploy the Storage rules and the updated Firestore rules: `npx firebase deploy --only storage,firestore:rules --project <project-id>`. The first time, the deploy asks to let the Storage rules read Firestore (they check the `allowed` list); answer yes. Do it again whenever `storage.rules` or `firestore.rules` changes.
 
 ## Licences
 
