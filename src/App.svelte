@@ -5,15 +5,18 @@
   import Garden from './screens/Garden.svelte';
   import Guides from './screens/Guides.svelte';
   import Profile from './screens/Profile.svelte';
+  import Welcome from './screens/Welcome.svelte';
   import { t } from './lib/i18n';
   import { routeFromHash } from './lib/tabs';
+  import { session } from './lib/user/session.svelte';
 
   // Screens without addresses below the tab; Каталог (rose pages) and Профил (credits) get the rest of the route.
   const screens = { discover: Discover, garden: Garden, guides: Guides };
 
   let route = $state(routeFromHash(location.hash));
   const Screen = $derived(screens[route.tab as keyof typeof screens]);
-  
+
+  session.start();
 
   // The app places the scroll itself: the top of each new screen, or the remembered spot in the catalogue grid.
   history.scrollRestoration = 'manual';
@@ -28,6 +31,9 @@
   });
 </script>
 
+{#if session.showWelcome}
+<Welcome />
+{:else}
 <header>
   <span class="name">{t('app.name')}</span>
 </header>
@@ -43,6 +49,7 @@
 </main>
 
 <TabBar current={route.tab} />
+{/if}
 
 <style>
   header {

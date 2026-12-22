@@ -1,7 +1,9 @@
 <script lang="ts">
   import Credits from './Credits.svelte';
+  import SignInButton from '../components/SignInButton.svelte';
   import { t } from '../lib/i18n';
   import { CREDITS_HASH } from '../lib/tabs';
+  import { session } from '../lib/user/session.svelte';
   import { THEME_CHOICES, loadThemeChoice, saveThemeChoice, type ThemeChoice } from '../lib/theme';
 
   let { path }: { path: string[] } = $props();
@@ -18,6 +20,30 @@
 <Credits />
 {:else}
 <h1>{t('profile.title')}</h1>
+
+{#if session.status === 'signed-in' && session.account}
+<section aria-labelledby="account-heading">
+  <h2 id="account-heading">{t('account.signedIn')}</h2>
+  <div class="account">
+    {#if session.account.photoUrl}
+      <img src={session.account.photoUrl} alt={t('account.photo')} width="48" height="48" referrerpolicy="no-referrer" />
+    {:else}
+      <span class="initial" aria-hidden="true">{session.account.name.slice(0, 1).toUpperCase()}</span>
+    {/if}
+    <div>
+      <p class="name">{session.account.name}</p>
+      <p class="hint">{session.account.email}</p>
+    </div>
+  </div>
+  <button type="button" class="sign-out" onclick={() => session.signOut()} disabled={session.busy}>{t('account.signOut')}</button>
+</section>
+{:else if session.status !== 'unavailable'}
+<section aria-labelledby="account-heading">
+  <h2 id="account-heading">{t('account.heading')}</h2>
+  <p class="hint">{t('account.hint')}</p>
+  <div><SignInButton /></div>
+</section>
+{/if}
 
 <section aria-labelledby="theme-heading">
   <h2 id="theme-heading">{t('profile.theme')}</h2>
@@ -93,6 +119,49 @@
     margin-left: auto;
     color: var(--muted);
     font-size: 22px;
+  }
+
+  .account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .account img,
+  .initial {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .initial {
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .account p {
+    margin: 0;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .sign-out {
+    align-self: flex-start;
+    min-height: var(--touch);
+    padding: 0 24px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
   }
 
   .hint {

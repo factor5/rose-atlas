@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Розов атлас: personal data (docs/specs/accounts-and-lists.md, docs/plan.md "Firestore structure and security").
+// Only accounts with a hand-made allowed/{email} document, created in the Firebase console and never in the
+// repo, may use the app, and each only under users/{their own uid}. Deploy by hand:
+//   npx firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function allowed() {
+      return signedIn() && exists(/databases/$(database)/documents/allowed/$(request.auth.token.email));
+    }
+
+    // The app reads its own allow-list document to tell "no access" from other errors; nobody lists or writes them.
+    match /allowed/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
+    }
+
+    // Lists, entries and custom roses come in the next pull requests, with their field checks.
+    match /users/{uid}/{document=**} {
+      allow read, write: if allowed() && request.auth.uid == uid;
+    }
+  }
+}

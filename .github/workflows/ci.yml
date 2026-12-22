@@ -24,6 +24,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # The Firebase emulator needs Java 25 or later.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: tools/check.sh

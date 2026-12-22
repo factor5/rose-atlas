@@ -14,15 +14,19 @@ Milestone 2, the catalogue data: 50 roses (modern, David Austin English roses, A
 
 Milestone 3, the catalogue screens ([spec](docs/specs/catalogue-ui.md)): Каталог shows every rose as a card; a rose's page has its photos (swipe, tap for full screen, pinch to zoom), facts, care notes, awards, links and photo credits; Профил → „Снимки и права“ lists the author and licence of every photo. Photos you have looked at stay available offline. The heart and list buttons are greyed out until sign-in arrives in milestone 4. Search finds a rose as you type, by its Latin name, a Bulgarian spelling, a synonym or its breeder, and the roses can be sorted by name, year or fragrance; „Филтри“ opens a sheet to narrow the roses by class, colour, fragrance, height, flowering, growth habit, shade, disease resistance, award, breeder and year, with the count shown as you choose; the Цвят, Клас and Аромат chips open it at their group. The chosen filters stay above the roses, each one removable, with „Изчисти всички“. The search, filters and sort stay while the app is open.
 
+Milestone 4, accounts and lists ([spec](docs/specs/accounts-and-lists.md)), in progress: sign-in with Google is built (a welcome screen on the first start, with „По-късно“, and „Вход“ / „Изход“ in Профил) and appears in the app once the Firebase project below is set up. The lists come next.
+
 ## Develop
 
-Needs Node 22 (`.nvmrc`).
+Needs Node 22 (`.nvmrc`) and, for the Firebase emulator, Java 25 or later.
 
 ```sh
 npm ci
 npm run dev          # http://localhost:5173/rose-atlas/
 tools/check.sh       # everything CI runs: commit checks, lint, types, unit and behaviour tests, build
 tools/check.sh fast  # without the browser tests
+npm run dev:emulator # the app against a local Firebase emulator, with a made-up Google sign-in
+npm run test:emulator # the security rules and the user store against the emulator
 ```
 
 Catalogue data (see [docs/specs/catalogue-data.md](docs/specs/catalogue-data.md)):
@@ -37,6 +41,16 @@ npm run fetch:data -- files "Rosa canina"   # list a Commons category's images a
 Behind an HTTPS proxy, run `fetch:data` with `NODE_USE_ENV_PROXY=1`.
 
 Tests are described in [tests/README.md](tests/README.md). App icons are rendered from `public/favicon.svg` with `node tools/icons.mjs`.
+
+## Firebase setup
+
+Personal data lives in Firebase (Google sign-in, Firestore). Code and tests only ever use the local emulator; the deployed app hides sign-in until the steps below are done. For the author, once:
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project (Spark plan, no Analytics) and add a web app. Copy its config object into `FIREBASE_WEB_CONFIG` in `src/lib/user/config.ts` (it is public by design; the security rules guard the data), in its own pull request.
+2. Authentication → Sign-in method: enable Google. Settings → Authorised domains: add `factor5.github.io`.
+3. Firestore Database: create it in an EU region (e.g. `europe-west3`, Frankfurt), in production mode.
+4. In Firestore, create a collection `allowed` with one empty document per Google account that may use the app, its id the account's email address. Never put these addresses in the repo.
+5. Deploy the rules from this repo: `npx firebase login`, then `npx firebase deploy --only firestore:rules --project <project-id>`. Do it again whenever `firestore.rules` changes.
 
 ## Licences
 

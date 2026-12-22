@@ -1,13 +1,26 @@
+import { randomUUID } from 'node:crypto';
 import { test as base } from 'playwright-bdd';
+import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from '../../src/lib/user/emulator';
 
 // A stand-in for every Wikimedia Commons photo, so tests never need the network (tests/README.md).
 // Commons sends CORS headers, and the app asks for photos with crossorigin, so the stand-in does too.
 const PHOTO = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
 <rect width="400" height="500" fill="#e8c6cf"/><circle cx="200" cy="230" r="90" fill="#b23a5b"/></svg>`;
 
+/** The Google account a scenario signs in with: made up by the Auth emulator, new for every scenario. */
+export interface GoogleAccount {
+  email: string;
+  name: string;
+  /** Lets the account in: the hand-made allow-list document, written past the rules like the console does. */
+  allow(): Promise<void>;
+}
+
+const FIRESTORE = `http://${EMULATOR_HOST}:${EMULATOR_PORTS.firestore}/v1/projects/${EMULATOR_PROJECT_ID}/databases/(default)/documents`;
+
 // Every scenario starts with a fresh browser context (no stored theme, no service worker)
-// and a fixed clock, so nothing depends on the day the tests run.
-export const test = base.extend<{ fixedClock: void; commonsPhotos: void }>({
+// and a fixed clock, so nothing depends on the day the tests run. The welcome screen is passed as if
+// "По-късно" had been chosen, except in scenarios tagged @първо-отваряне.
+export const test = base.extend<{ fixedClock: void; commonsPhotos: void; welcomeDone: void; googleAccount: GoogleAccount }>({
   fixedClock: [
     async ({ page }, use) => {
       await page.clock.setFixedTime(new Date('2026-06-15T10:00:00+03:00'));
@@ -21,6 +34,33 @@ export const test = base.extend<{ fixedClock: void; commonsPhotos: void }>({
         route.fulfill({ contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: PHOTO }),
       );
       await use();
+    },
+    { auto: true },
+  ],
+  welcomeDone: [
+    async ({ context, $tags }, use) => {
+      if (!$tags.includes('@първо-отваряне')) await context.addInitScript(() => localStorage.setItem('welcome', 'done'));
+      await use();
+    },
+    { auto: true },
+  ],
+  // Scenarios run side by side against one emulator, so each gets its own account and never clears the others'.
+  googleAccount: [
+    async ({ context }, use) => {
+      const email = `rose-${randomUUID().slice(0, 8)}@example.com`;
+      const account = { email, name: 'Роза Петрова' };
+      await context.addInitScript((value) => Object.assign(globalThis, { emulatorGoogleAccount: value }), account);
+      await use({
+        ...account,
+        async allow() {
+          const response = await fetch(`${FIRESTORE}/allowed/${email}`, {
+            method: 'PATCH',
+            headers: { Authorization: 'Bearer owner', 'content-type': 'application/json' },
+            body: '{"fields":{}}',
+          });
+          if (!response.ok) throw new Error(`allow-list: ${response.status} ${await response.text()}`);
+        },
+      });
     },
     { auto: true },
   ],

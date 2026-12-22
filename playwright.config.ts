@@ -24,10 +24,21 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],
-  webServer: {
-    command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173/rose-atlas/',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  // The Firebase emulator (never the real project), and the app built to talk to it (--mode emulator).
+  webServer: [
+    {
+      command: 'npx firebase emulators:start --only auth,firestore',
+      url: 'http://127.0.0.1:4400/emulators',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      // Let the Firebase CLI stop its emulators, so none is left holding the ports for the next run.
+      gracefulShutdown: { signal: 'SIGINT', timeout: 15_000 },
+    },
+    {
+      command: 'npx vite build --mode emulator && npm run preview',
+      url: 'http://localhost:4173/rose-atlas/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });
