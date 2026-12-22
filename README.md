@@ -12,7 +12,7 @@ Milestone 1, the foundation: the app installs and works offline, follows the pho
 
 Milestone 2, the catalogue data: 50 roses (modern, David Austin English roses, ADR winners, old garden roses and species, among them the Kazanlak rose and the white oil rose), with openly licensed photos from Wikimedia Commons and Bulgarian texts still to be proofread.
 
-Milestone 3, the catalogue screens (in progress, [spec](docs/specs/catalogue-ui.md)): Каталог shows every rose as a card; a rose's page has its photos (swipe, tap for full screen, pinch to zoom), facts, care notes, awards, links and photo credits; Профил → „Снимки и права“ lists the author and licence of every photo. Photos you have looked at stay available offline. The heart and list buttons are greyed out until sign-in arrives in milestone 4. Search, sort and filters come next.
+Milestone 3, the catalogue screens (in progress, [spec](docs/specs/catalogue-ui.md)): Каталог shows every rose as a card; a rose's page has its photos (swipe, tap for full screen, pinch to zoom), facts, care notes, awards, links and photo credits; Профил → „Снимки и права“ lists the author and licence of every photo. Photos you have looked at stay available offline. The heart and list buttons are greyed out until sign-in arrives in milestone 4. Search finds a rose as you type, by its Latin name, a Bulgarian spelling, a synonym or its breeder, and the roses can be sorted by name, year or fragrance; the search and sort stay while the app is open. Filters come next.
 
 ## Develop
 
