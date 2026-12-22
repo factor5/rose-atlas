@@ -2,20 +2,29 @@ import { describe, expect, it } from 'vitest';
 import { byMonth, cleanNote, newestNotesFirst, ofTypes, type Note } from './notes';
 
 const note = (id: string, date: string, fields: Partial<Note> = {}): Note =>
-  ({ id, roseId: 'peace', date, type: 'other', text: id, createdAt: 0, ...fields });
+  ({ id, roseId: 'peace', date, type: 'other', text: id, photos: [], createdAt: 0, ...fields });
+
+const PHOTO = { path: 'users/rose/photos/a.webp', width: 1600, height: 1200 };
 
 describe('cleanNote', () => {
   it('trims the text and keeps the date and type', () => {
-    expect(cleanNote({ date: '2026-06-15', type: 'pruned', text: '  Резитба до третото око.  ' }))
-      .toEqual({ date: '2026-06-15', type: 'pruned', text: 'Резитба до третото око.' });
+    expect(cleanNote({ date: '2026-06-15', type: 'pruned', text: '  Резитба до третото око.  ', photos: [PHOTO] }))
+      .toEqual({ date: '2026-06-15', type: 'pruned', text: 'Резитба до третото око.', photos: [PHOTO] });
   });
 
-  it('refuses a note without text', () => {
-    expect(cleanNote({ date: '2026-06-15', type: 'other', text: '  \n ' })).toBeNull();
+  it('refuses a note with neither text nor a photo', () => {
+    expect(cleanNote({ date: '2026-06-15', type: 'other', text: '  \n ', photos: [] })).toBeNull();
   });
 
-  it('cuts the text at 5,000 characters', () => {
-    expect(cleanNote({ date: '2026-06-15', type: 'other', text: 'а'.repeat(6000) })?.text).toHaveLength(5000);
+  it('takes a note with a photo and no text', () => {
+    expect(cleanNote({ date: '2026-06-15', type: 'firstBloom', text: ' ', photos: [PHOTO] }))
+      .toEqual({ date: '2026-06-15', type: 'firstBloom', text: '', photos: [PHOTO] });
+  });
+
+  it('cuts the text at 5,000 characters and keeps at most 4 photos', () => {
+    const cleaned = cleanNote({ date: '2026-06-15', type: 'other', text: 'а'.repeat(6000), photos: Array(5).fill(PHOTO) });
+    expect(cleaned?.text).toHaveLength(5000);
+    expect(cleaned?.photos).toHaveLength(4);
   });
 });
 

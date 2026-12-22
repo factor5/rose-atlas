@@ -1,4 +1,4 @@
-// The Firebase side of the user store: one app, Auth and Firestore with its offline cache.
+// The Firebase side of the user store: one app, Auth, Firestore with its offline cache, and Storage for her photos.
 // Loaded on demand by session.svelte.ts, so the catalogue never waits for the Firebase code.
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
@@ -23,7 +23,17 @@ import {
   terminate,
   type Firestore,
 } from 'firebase/firestore';
+import {
+  connectStorageEmulator,
+  deleteObject,
+  getDownloadURL,
+  getStorage,
+  ref,
+  uploadBytes,
+  type FirebaseStorage,
+} from 'firebase/storage';
 import { checkAccess, type Access } from './access';
+import type { Upload } from './photo-queue';
 import type { ListsState } from './lists';
 import type { Note } from './notes';
 import { watchLists, type CustomRoses, type ListsWatch } from './lists-firestore';
@@ -51,6 +61,16 @@ export interface Connection {
   access(user: User): Promise<Access>;
   /** Watches the signed-in account's lists, own roses and notes, live and from the offline cache. */
   watchLists(uid: string, onChange: (state: ListsState, customRoses: CustomRoses, notes: readonly Note[]) => void): ListsWatch;
+  /** Her photo files in Storage (storage.rules). */
+  photos: PhotoFiles;
+}
+
+export interface PhotoFiles {
+  upload: Upload;
+  /** The file's download address; rejects when there is no such file (yet) or no network. */
+  url(path: string): Promise<string>;
+  /** Deletes a file; one already gone, or no network, is let be. */
+  remove(path: string): Promise<void>;
 }
 
 export function accountOf(user: User): Account {
@@ -59,7 +79,9 @@ export function accountOf(user: User): Account {
 
 export function connect(target: Exclude<FirebaseTarget, { kind: 'none' }>): Connection {
   const emulator = target.kind === 'emulator';
-  const app: FirebaseApp = initializeApp(emulator ? { projectId: EMULATOR_PROJECT_ID, apiKey: 'emulator' } : target.options);
+  const app: FirebaseApp = initializeApp(
+    emulator ? { projectId: EMULATOR_PROJECT_ID, apiKey: 'emulator', storageBucket: `${EMULATOR_PROJECT_ID}.appspot.com` } : target.options,
+  );
 
   // Sign-in stays on the device (IndexedDB) until she signs out, so it is asked for once per device.
   const auth: Auth = initializeAuth(app, { persistence: indexedDBLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
@@ -75,7 +97,37 @@ export function connect(target: Exclude<FirebaseTarget, { kind: 'none' }>): Conn
     return db;
   }
 
+  let files: FirebaseStorage | null = null;
+  function storage(): FirebaseStorage {
+    if (!files) {
+      files = getStorage(app);
+      // An upload that cannot get through gives up after a minute and waits in the queue for the next try.
+      files.maxUploadRetryTime = 60_000;
+      if (emulator) connectStorageEmulator(files, EMULATOR_HOST, EMULATOR_PORTS.storage);
+    }
+    return files;
+  }
+
+  const photos: PhotoFiles = {
+    async upload(path, blob) {
+      try {
+        await uploadBytes(ref(storage(), path), blob, { contentType: 'image/webp' });
+        return 'uploaded';
+      } catch (error) {
+        if ((error as { code?: string }).code === 'storage/unauthorized') return 'refused';
+        throw error;
+      }
+    },
+    url: (path) => getDownloadURL(ref(storage(), path)),
+    async remove(path) {
+      await deleteObject(ref(storage(), path)).catch((error) => {
+        if ((error as { code?: string }).code !== 'storage/object-not-found') console.error('Розов атлас: a photo was not deleted', path, error);
+      });
+    },
+  };
+
   return {
+    photos,
     watchUser: (onChange) => void onAuthStateChanged(auth, onChange),
     async signIn() {
       const testAccount = emulator ? (globalThis as { emulatorGoogleAccount?: EmulatorAccount }).emulatorGoogleAccount : undefined;

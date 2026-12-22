@@ -2,13 +2,21 @@
   import Credits from './Credits.svelte';
   import SignInButton from '../components/SignInButton.svelte';
   import { t } from '../lib/i18n';
+  import { prompts } from '../lib/prompts.svelte';
   import { CREDITS_HASH } from '../lib/tabs';
+  import { userPhotos } from '../lib/user/photos.svelte';
   import { session } from '../lib/user/session.svelte';
   import { THEME_CHOICES, loadThemeChoice, saveThemeChoice, type ThemeChoice } from '../lib/theme';
 
   let { path }: { path: string[] } = $props();
 
   let choice: ThemeChoice = $state(loadThemeChoice());
+
+  /** "Изход": photos not uploaded yet would be lost, so that asks first. */
+  async function signOut() {
+    if (userPhotos.waitingCount && !(await prompts.confirm(t('account.signOutWaiting'), t('account.signOutYes')))) return;
+    await session.signOut();
+  }
 
   function pick(next: ThemeChoice) {
     choice = next;
@@ -35,7 +43,7 @@
       <p class="hint">{session.account.email}</p>
     </div>
   </div>
-  <button type="button" class="sign-out" onclick={() => session.signOut()} disabled={session.busy}>{t('account.signOut')}</button>
+  <button type="button" class="sign-out" onclick={signOut} disabled={session.busy}>{t('account.signOut')}</button>
 </section>
 {:else if session.status !== 'unavailable'}
 <section aria-labelledby="account-heading">

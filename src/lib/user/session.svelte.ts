@@ -5,6 +5,7 @@ import type { User } from 'firebase/auth';
 import type { Account, Connection } from './firebase';
 import { loadWelcomeDone, saveWelcomeDone } from './welcome';
 import { userLists } from './lists.svelte';
+import { userPhotos } from './photos.svelte';
 
 /** unavailable: Firebase is not set up yet, sign-in is hidden. starting: the stored sign-in is not known yet. */
 export type SessionStatus = 'unavailable' | 'starting' | 'signed-out' | 'signed-in';
@@ -38,6 +39,7 @@ class Session {
   async #settle(connection: Connection, user: User | null): Promise<void> {
     if (!user) {
       userLists.disconnect();
+      void userPhotos.disconnect();
       this.account = null;
       this.status = 'signed-out';
       return;
@@ -50,6 +52,7 @@ class Session {
     const { accountOf } = await import('./firebase');
     this.account = accountOf(user);
     userLists.connect(connection, user.uid);
+    userPhotos.connect(connection.photos, user.uid);
     this.status = 'signed-in';
     this.problem = null;
     this.skipWelcome();
@@ -78,11 +81,13 @@ class Session {
     return this.status === 'signed-in';
   }
 
+  /** Signs out; photos still waiting to be uploaded are dropped from the device ("Изход" asks first). */
   async signOut(): Promise<void> {
     if (!this.#connection) return;
     this.busy = true;
     userLists.disconnect();
     try {
+      await userPhotos.disconnect(true);
       await (await this.#connection).signOut();
     } finally {
       this.busy = false;

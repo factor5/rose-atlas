@@ -34,7 +34,7 @@
       <SignInButton />
     {:else if notes.length}
       <ul aria-label={t('notes.list')}>
-        {#each notes as note (note.id)}<NoteItem {note} onopen={() => (editing = note)} />{/each}
+        {#each notes as note (note.id)}<NoteItem {note} roseName={rose.name} onopen={() => (editing = note)} />{/each}
       </ul>
     {:else if userLists.ready}
       <EmptyState text={t('notes.empty')} />

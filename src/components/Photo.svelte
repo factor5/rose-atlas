@@ -1,13 +1,14 @@
 <script lang="ts">
-  // A catalogue photo from Wikimedia Commons. Asked for with CORS, so the service worker can keep it
-  // for offline use (vite.config.ts); a photo that cannot load shows a calm placeholder instead.
+  // A photo: from Wikimedia Commons in the catalogue, or one of hers (from the device or Storage). Asked for with
+  // CORS, so the service worker can keep it for offline use (vite.config.ts); a photo that cannot load, or has
+  // nowhere to load from yet, shows a calm placeholder instead.
   import { t } from '../lib/i18n';
 
-  let { src, alt, eager = false }: { src: string; alt: string; eager?: boolean } = $props();
+  let { src, alt, eager = false }: { src: string | null | undefined; alt: string; eager?: boolean } = $props();
   let failed = $state(false);
 </script>
 
-{#if failed}
+{#if failed || !src}
   <div class="placeholder" role="img" aria-label={alt} title={t('photo.unavailable')}>
     <svg viewBox="0 0 120 120" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

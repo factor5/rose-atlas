@@ -5,10 +5,16 @@
   import Icon from './Icon.svelte';
   import Photo from './Photo.svelte';
   import { t } from '../lib/i18n';
-  import { largePhotoUrl, type Photo as PhotoData } from '../lib/catalogue/store';
+
+  /** A photo to show: where from (none yet: the placeholder), and a line under it, such as a catalogue photo's credit. */
+  export interface ViewerPhoto {
+    id: string;
+    src: string | null | undefined;
+    caption?: string;
+  }
 
   let { photos, name, start, onclose }: {
-    photos: PhotoData[];
+    photos: ViewerPhoto[];
     name: string;
     start: number;
     onclose: (index: number) => void;
@@ -98,10 +104,10 @@
           role="presentation"
           style:transform={i === current ? `translate(${x}px, ${y}px) scale(${scale})` : undefined}>
           {#if Math.abs(i - current) <= 1}
-            <Photo src={largePhotoUrl(photo)} alt={t('photo.alt', { name, n: i + 1, count: photos.length })} eager />
+            <Photo src={photo.src} alt={t('photo.alt', { name, n: i + 1, count: photos.length })} eager />
           {/if}
         </div>
-        <figcaption>{t('photo.credit', { author: photo.author, license: photo.license })}</figcaption>
+        {#if photo.caption}<figcaption>{photo.caption}</figcaption>{/if}
       </figure>
     {/each}
   </div>

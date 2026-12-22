@@ -9,6 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from './emulator';
 import { watchLists, type ListsWatch } from './lists-firestore';
 import { listsOf, newestFirst } from './lists';
+import type { NotePhoto } from './notes';
 
 const EMAIL = 'rose@example.com';
 let env: RulesTestEnvironment;
@@ -269,7 +270,7 @@ describe('her own roses', () => {
 });
 
 describe('notes', () => {
-  const pruned = { date: '2026-03-20', type: 'pruned', text: 'Резитба до третото око.' } as const;
+  const pruned = { date: '2026-03-20', type: 'pruned', text: 'Резитба до третото око.', photos: [] as NotePhoto[] } as const;
   const notesOf = (watch: ListsWatch, roseId: string) => watch.notes().filter((n) => n.roseId === roseId);
 
   it('are added to a rose, at once on the device and soon after on the other one', async () => {
@@ -289,11 +290,21 @@ describe('notes', () => {
   it('are edited', async () => {
     const [phone, laptop] = await twoDevices();
     const id = phone.addNote('peace', pruned);
-    expect(phone.editNote(id, { date: '2026-09-01', type: 'fed', text: 'Есенно торене.' })).toBe(true);
+    expect(phone.editNote(id, { date: '2026-09-01', type: 'fed', text: 'Есенно торене.', photos: [] })).toBe(true);
     await expect.poll(() => notesOf(laptop, 'peace')).toEqual([
       expect.objectContaining({ id, date: '2026-09-01', type: 'fed', text: 'Есенно торене.' }),
     ]);
     expect(phone.editNote('no-such-note', pruned)).toBe(false);
+  });
+
+  it('carry their photos, which an edit can change', async () => {
+    const [phone, laptop] = await twoDevices();
+    const uid = `user-${users}`;
+    const photo = (id: string) => ({ path: `users/${uid}/photos/${id}.webp`, width: 1600, height: 1200 });
+    const id = phone.addNote('peace', { ...pruned, text: '', photos: [photo('a'), photo('b')] });
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([expect.objectContaining({ id, text: '', photos: [photo('a'), photo('b')] })]);
+    phone.editNote(id, { ...pruned, photos: [photo('b')] });
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([expect.objectContaining({ id, text: pruned.text, photos: [photo('b')] })]);
   });
 
   it('edited on two devices keep both, when each changed a different field', async () => {

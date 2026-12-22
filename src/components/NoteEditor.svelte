@@ -1,17 +1,25 @@
 <script lang="ts">
   // The note editor (docs/specs/notes.md): a full-screen sheet with the rose's name, the date (today by default,
-  // any day), the type chips (Друго by default) and the text. "Запази" saves and closes; a note needs text.
-  // Closing with changes asks first. An existing note also has "Изтрий", which deletes it at once with an undo
-  // toast. Back on Android (Escape) closes it like the close button.
-  import { onMount } from 'svelte';
+  // any day), the type chips (Друго by default), the text and up to 4 photos. "+ Снимка" opens the phone's own
+  // picker (camera or gallery, several at once); each photo is made smaller here (at most 1600 px, WebP) and kept
+  // on the device when she saves. "Запази" saves and closes; a note needs text or a photo. Closing with changes
+  // asks first. An existing note also has "Изтрий", which deletes it at once with an undo toast; its photo files
+  // go when the toast does. Back on Android (Escape) closes it like the close button.
+  import { onDestroy, onMount } from 'svelte';
   import Icon from './Icon.svelte';
+  import MyPhoto from './MyPhoto.svelte';
   import { t } from '../lib/i18n';
   import { openPicker } from '../lib/picker';
   import { prompts } from '../lib/prompts.svelte';
   import type { RoseRef } from '../lib/user/list-actions';
   import { formatDate, localDate } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
-  import { DEFAULT_NOTE_TYPE, MAX_NOTE_TEXT, NOTE_TYPES, cleanNote, type Note } from '../lib/user/notes';
+  import { DEFAULT_NOTE_TYPE, MAX_NOTE_PHOTOS, MAX_NOTE_TEXT, NOTE_TYPES, cleanNote, type Note, type NotePhoto } from '../lib/user/notes';
+  import { resizePhoto } from '../lib/user/photo-resize';
+  import { userPhotos } from '../lib/user/photos.svelte';
+
+  /** A photo in the editor: one the note has, or one just added, with its file and where to show it from. */
+  type EditorPhoto = NotePhoto & { blob?: Blob; local?: string };
 
   let { rose, note, onclose }: {
     rose: RoseRef;
@@ -25,8 +33,16 @@
   // svelte-ignore state_referenced_locally
   const start = { date: note?.date ?? localDate(new Date()), type: note?.type ?? DEFAULT_NOTE_TYPE, text: note?.text ?? '' };
   const form = $state({ ...start });
-  const changed = $derived(form.date !== start.date || form.type !== start.type || form.text !== start.text);
+  // svelte-ignore state_referenced_locally
+  const startPhotos = note?.photos ?? [];
+  let photos: EditorPhoto[] = $state([...startPhotos]);
+  /** Photos being made smaller; they count towards the limit, and "Запази" waits for them. */
+  let resizing = $state(0);
+  let photoFailed = $state(false);
+  const changed = $derived(form.date !== start.date || form.type !== start.type || form.text !== start.text
+    || photos.map((p) => p.path).join() !== startPhotos.map((p) => p.path).join());
   let textMissing = $state(false);
+  let fileInput: HTMLInputElement | undefined = $state();
   let done = false;
   let dialog: HTMLDialogElement | undefined = $state();
   let textField: HTMLTextAreaElement | undefined = $state();
@@ -36,9 +52,39 @@
     if (!note) textField?.focus();
   });
 
+  onDestroy(() => photos.forEach((photo) => photo.local && URL.revokeObjectURL(photo.local)));
+
   function close() {
     done = true;
     dialog?.close();
+  }
+
+  /** Makes the picked photos smaller and adds them, up to the limit. */
+  async function picked() {
+    const files = [...(fileInput?.files ?? [])].slice(0, MAX_NOTE_PHOTOS - photos.length - resizing);
+    if (fileInput) fileInput.value = '';
+    photoFailed = false;
+    resizing += files.length;
+    await Promise.all(files.map(async (file) => {
+      try {
+        const path = userPhotos.newPath();
+        if (!path) return;
+        const { blob, width, height } = await resizePhoto(file);
+        if (done) return;
+        photos.push({ path, width, height, blob, local: URL.createObjectURL(blob) });
+        textMissing = false;
+      } catch (error) {
+        console.error('Розов атлас: a photo could not be added', error);
+        photoFailed = true;
+      } finally {
+        resizing -= 1;
+      }
+    }));
+  }
+
+  function removePhoto(index: number) {
+    const [photo] = photos.splice(index, 1);
+    if (photo?.local) URL.revokeObjectURL(photo.local);
   }
 
   /** Closes, asking first when something was changed. */
@@ -55,22 +101,23 @@
 
   function save(e: SubmitEvent) {
     e.preventDefault();
-    if (done) return;
-    const fields = cleanNote({ ...form, date: form.date || start.date });
+    if (done || resizing) return;
+    const fields = cleanNote({ ...form, date: form.date || start.date, photos });
     textMissing = !fields;
     if (!fields) {
       textField?.focus();
       return;
     }
-    void (note ? userLists.editNote(note.id, fields) : userLists.addNote(rose.id, fields));
+    const files = photos.flatMap((photo) => (photo.blob ? [{ path: photo.path, blob: photo.blob }] : []));
+    void (note ? userLists.editNote(note.id, fields, files) : userLists.addNote(rose.id, fields, files));
     close();
   }
 
   async function remove() {
     if (!note) return;
     close();
-    const undo = await userLists.deleteNote(note.id);
-    if (undo) prompts.showToast(t('notes.deleted'), undo);
+    const deletion = await userLists.deleteNote(note.id);
+    if (deletion) prompts.showToast(t('notes.deleted'), deletion.undo, deletion.settle);
   }
 </script>
 
@@ -79,7 +126,7 @@
     <header>
       <button type="button" class="icon" aria-label={t('lists.cancel')} onclick={leave}><Icon name="close" size={22} /></button>
       <h2 id="{id}-title">{t(note ? 'notes.edit' : 'notes.new')}</h2>
-      <button type="submit" class="save">{t('notes.save')}</button>
+      <button type="submit" class="save" disabled={resizing > 0}>{t('notes.save')}</button>
     </header>
 
     <div class="fields">
@@ -112,7 +159,30 @@
           aria-invalid={textMissing} aria-describedby={textMissing ? `${id}-text-error` : undefined}
           oninput={() => (textMissing = false)}></textarea>
       </div>
-      {#if textMissing}<p class="error" id="{id}-text-error">{t('notes.textRequired')}</p>{/if}
+      {#if textMissing}<p class="error text-error" id="{id}-text-error">{t('notes.textRequired')}</p>{/if}
+
+      <div class="field">
+        <span class="label" id="{id}-photos">{t('notes.photos')}</span>
+        <ul class="photos" aria-labelledby="{id}-photos">
+          {#each photos as photo, i (photo.path)}
+            <li>
+              <MyPhoto path={photo.path} src={photo.local} alt={t('notes.photo', { n: i + 1, count: photos.length })} />
+              <button type="button" class="remove" aria-label={t('notes.removePhoto', { n: i + 1 })} onclick={() => removePhoto(i)}>
+                <Icon name="close" size={16} />
+              </button>
+            </li>
+          {/each}
+          {#each { length: resizing }, i (i)}<li class="busy" aria-busy="true"></li>{/each}
+        </ul>
+        {#if photos.length + resizing < MAX_NOTE_PHOTOS}
+          <button type="button" class="add-photo" onclick={() => fileInput?.click()}>
+            <Icon name="plus" size={20} />{t('notes.addPhoto')}
+          </button>
+        {/if}
+        <input type="file" accept="image/*" multiple hidden bind:this={fileInput} onchange={picked}
+          aria-label={t('notes.addPhoto')} />
+        {#if photoFailed}<p class="error" role="alert">{t('notes.photoFailed')}</p>{/if}
+      </div>
 
       {#if note}<button type="button" class="delete" onclick={remove}>{t('notes.delete')}</button>{/if}
     </div>
@@ -204,6 +274,7 @@
   }
 
   .field > label,
+  .label,
   legend {
     color: var(--muted);
     font-size: 14px;
@@ -241,7 +312,7 @@
   }
 
   .error {
-    margin: -12px 0 0;
+    margin: 0;
     color: var(--primary);
     font-size: 14px;
   }
@@ -306,6 +377,68 @@
     position: absolute;
     opacity: 0;
     pointer-events: none;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .photos:empty {
+    display: none;
+  }
+
+  .photos li {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--viewer-button);
+    color: var(--viewer-text);
+    cursor: pointer;
+  }
+
+  .add-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 6px;
+    min-height: var(--touch);
+    padding: 0 18px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .save:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .text-error {
+    margin-top: -12px;
   }
 
   .delete {
