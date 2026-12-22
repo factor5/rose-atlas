@@ -174,6 +174,25 @@ describe('notes', () => {
     await assertSucceeds(at().delete());
   });
 
+  it('take up to 4 photos under her own folder', async () => {
+    const photo = (id: string) => ({ path: `users/rose-uid/photos/${id}.webp`, width: 1600, height: 1200 });
+    await assertSucceeds(at().set(note({ photos: [photo('a')] })));
+    await assertSucceeds(at().set(note({ text: '', photos: ['a', 'b', 'c', 'd'].map(photo) })));
+    await assertSucceeds(at().set(note({ photos: [] })));
+  });
+
+  it('refuse bad photos', async () => {
+    const photo = { path: 'users/rose-uid/photos/a.webp', width: 800, height: 600 };
+    for (const bad of [
+      { ...photo, path: 'users/other-uid/photos/a.webp' }, { ...photo, path: 'users/rose-uid/photos/a.jpg' },
+      { ...photo, path: 'users/rose-uid/photos/../a.webp' }, { ...photo, width: 1601 }, { ...photo, height: 0 },
+      { ...photo, width: 10.5 }, { path: photo.path, width: 800 }, { ...photo, other: 1 }, 'users/rose-uid/photos/a.webp',
+    ]) {
+      await assertFails(at().set(note({ photos: [photo, bad] })));
+    }
+    await assertFails(at().set(note({ photos: Array(5).fill(photo) })));
+  });
+
   it('are only under her own uid', async () => {
     await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/notes/n1').set(note()));
     await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/notes/n1').get());
