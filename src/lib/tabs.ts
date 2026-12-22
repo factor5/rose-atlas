@@ -5,15 +5,34 @@ export type Tab = (typeof TABS)[number];
 
 export const DEFAULT_TAB: Tab = 'discover';
 
+/** Where a location hash points: a tab and the parts after it, as in `#/catalogue/peace`. */
+export interface Route {
+  tab: Tab;
+  path: string[];
+}
+
+/** The route a location hash such as `#/catalogue/peace` points at; an unknown tab opens the default tab. */
+export function routeFromHash(hash: string): Route {
+  const [name, ...rest] = hash.replace(/^#\/?/, '').split('?')[0].split('/');
+  if (!(TABS as readonly string[]).includes(name)) return { tab: DEFAULT_TAB, path: [] };
+  return { tab: name as Tab, path: rest.filter(Boolean).map(decodeURIComponent) };
+}
+
 /** The tab a location hash such as `#/garden` points at; anything else opens the default tab. */
 export function tabFromHash(hash: string): Tab {
-  const name = hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return (TABS as readonly string[]).includes(name) ? (name as Tab) : DEFAULT_TAB;
+  return routeFromHash(hash).tab;
 }
 
 export function hashForTab(tab: Tab): string {
   return `#/${tab}`;
 }
+
+/** The address of a rose's page in Каталог. */
+export function hashForRose(roseId: string): string {
+  return `#/catalogue/${encodeURIComponent(roseId)}`;
+}
+
+export const CREDITS_HASH = '#/profile/credits';
 
 export function tabLabel(tab: Tab): TextKey {
   return `tab.${tab}`;

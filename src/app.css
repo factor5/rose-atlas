@@ -20,6 +20,12 @@
   --touch: 48px;
   --tabbar-height: 64px;
 
+  /* The full-screen photo viewer is dark in both themes, so photos keep their colours. */
+  --viewer-bg: #000000;
+  --viewer-text: #ffffff;
+  --viewer-button: rgb(0 0 0 / 0.5);
+  --photo-dot: rgb(255 255 255 / 0.9);
+
   color-scheme: light;
 }
 

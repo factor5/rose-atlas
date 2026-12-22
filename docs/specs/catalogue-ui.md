@@ -52,7 +52,7 @@ Milestone 2 built `catalogue.json` with 50 roses, their photos and credits, but 
 
 ## Data
 
-- Reads `public/data/catalogue.json` (milestone 2) through a **catalogue store** in `src/lib/catalogue/`: loads and validates the file once, builds the search index, and exposes search, filter, sort and lookups (class, breeder, award, colour, images by rose). Screens never parse the JSON themselves.
+- Reads `public/data/catalogue.json` (milestone 2) through a **catalogue store** in `src/lib/catalogue/`: loads the file once (the data build has already checked it), builds the search index, and exposes search, filter, sort and lookups (class, breeder, award, colour, images by rose). Screens never parse the JSON themselves.
 - Nothing is stored: no Firestore, no Storage, nothing on the device except the existing theme choice. The search, filters, sort and scroll position live in memory while the app is open.
 - New dependency: `minisearch`.
 

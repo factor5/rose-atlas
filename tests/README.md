@@ -4,7 +4,7 @@ Two kinds, both run by `tools/check.sh` (and CI):
 
 | Kind | Where | Run one | What it covers |
 |---|---|---|---|
-| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the catalogue schema, licence rules and data build (`src/lib/catalogue/`) |
+| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the catalogue schema, licence rules and data build, and the catalogue store on the real data (`src/lib/catalogue/`) |
 | Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
 
 ## Behaviour scenarios
@@ -15,6 +15,8 @@ Two kinds, both run by `tools/check.sh` (and CI):
 - `bddgen` turns the features into Playwright tests in `.features-gen/` (not committed) before every run.
 - Every scenario runs twice: on a phone (`Pixel 7`) and on a desktop window. Each starts with a fresh browser (no stored theme, no service worker).
 - The clock is fixed at 15 June 2026, 10:00, Sofia (`fixtures.ts`), and the locale is `bg-BG`.
+- Catalogue photos from Wikimedia Commons are answered with a local stand-in image (`fixtures.ts`, through the browser context, so the service worker's requests are caught too); tests never reach Commons.
+- The scenarios use the real `public/data/catalogue.json`, so run `npm run build:data` first (`tools/check.sh` does).
 - Playwright builds the app and serves it with `vite preview` at `http://localhost:4173/rose-atlas/`, so the service worker and offline behaviour are the real ones.
 - No fixed waits: wait for a condition with `expect(...)` or `expect.poll`.
 - Firebase arrives in milestone 4; its tests will use the Firebase emulator only.

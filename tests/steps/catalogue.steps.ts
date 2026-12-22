@@ -1,0 +1,80 @@
+import { expect, type Page } from '@playwright/test';
+import { createBdd } from 'playwright-bdd';
+import { test } from './fixtures';
+
+const { When, Then } = createBdd(test);
+
+const roses = (page: Page) => page.getByRole('list', { name: 'Рози' }).getByRole('listitem');
+const rose = (page: Page, name: string) => roses(page).filter({ has: page.getByRole('heading', { name, exact: true }) });
+
+Then('виждам {int} рози', async ({ page }, count: number) => {
+  await expect(roses(page)).toHaveCount(count);
+});
+
+Then('първата роза е {текст}', async ({ page }, name: string) => {
+  await expect(roses(page).first().getByRole('heading')).toHaveText(name);
+});
+
+Then('всяка роза има снимка', async ({ page }) => {
+  for (const card of await roses(page).all()) {
+    const name = await card.getByRole('heading').textContent();
+    await expect(card.getByRole('img', { name: name!, exact: true })).toHaveCount(1);
+  }
+});
+
+When('докосна розата {текст}', async ({ page }, name: string) => {
+  await rose(page, name).getByRole('link').click();
+});
+
+When('се върна назад', async ({ page }) => {
+  await page.goBack();
+});
+
+Then('розата {текст} се вижда на екрана', async ({ page }, name: string) => {
+  await expect(rose(page, name)).toBeInViewport();
+});
+
+When('докосна връзката {текст}', async ({ page }, name: string) => {
+  await page.getByRole('link', { name, exact: true }).click();
+});
+
+When('докосна връзката {текст} над розата', async ({ page }, name: string) => {
+  await page.getByRole('main').getByRole('link', { name, exact: true }).click();
+});
+
+When('докосна бутона {текст}', async ({ page }, name: string) => {
+  await page.getByRole('button', { name, exact: true }).click();
+});
+
+Then('виждам {текст}', async ({ page }, text: string) => {
+  await expect(page.getByRole('main').getByText(text, { exact: true }).first()).toBeVisible();
+});
+
+Then('в {текст} пише {текст}: {текст}', async ({ page }, section: string, label: string, value: string) => {
+  const facts = page.getByRole('region', { name: section });
+  await expect(facts.locator(`dt:text-is("${label}") + dd`)).toHaveText(value);
+});
+
+Then('в {текст} пише {текст}', async ({ page }, section: string, text: string) => {
+  await expect(page.getByRole('region', { name: section }).getByText(text).first()).toBeAttached();
+});
+
+Then('галерията има {int} снимки', async ({ page }, count: number) => {
+  await expect(page.getByRole('region', { name: 'Снимки на розата' }).getByRole('img')).toHaveCount(count);
+});
+
+When('докосна първата снимка в галерията', async ({ page }) => {
+  await page.getByRole('region', { name: 'Снимки на розата' }).getByRole('button').first().click();
+});
+
+Then('виждам снимката на цял екран', async ({ page }) => {
+  await expect(page.getByRole('dialog', { name: 'Снимка на цял екран' })).toBeVisible();
+});
+
+Then('не виждам снимка на цял екран', async ({ page }) => {
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+Then('бутонът {текст} е неактивен', async ({ page }, name: string) => {
+  await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-disabled', 'true');
+});

@@ -10,7 +10,9 @@ An installable phone web app, in Bulgarian, about roses: a catalogue of rose var
 
 Milestone 1, the foundation: the app installs and works offline, follows the phone's light or dark theme (with a switch in Профил), and has its five tabs (Открий, Каталог, Градина, Съвети, Профил) with empty screens.
 
-Milestone 2, the catalogue data: 50 roses (modern, David Austin English roses, ADR winners, old garden roses and species, among them the Kazanlak rose and the white oil rose), with openly licensed photos from Wikimedia Commons and Bulgarian texts still to be proofread. The screens that show them arrive in milestone 3.
+Milestone 2, the catalogue data: 50 roses (modern, David Austin English roses, ADR winners, old garden roses and species, among them the Kazanlak rose and the white oil rose), with openly licensed photos from Wikimedia Commons and Bulgarian texts still to be proofread.
+
+Milestone 3, the catalogue screens (in progress, [spec](docs/specs/catalogue-ui.md)): Каталог shows every rose as a card; a rose's page has its photos (swipe, tap for full screen, pinch to zoom), facts, care notes, awards, links and photo credits; Профил → „Снимки и права“ lists the author and licence of every photo. Photos you have looked at stay available offline. The heart and list buttons are greyed out until sign-in arrives in milestone 4. Search, sort and filters come next.
 
 ## Develop
 
@@ -38,4 +40,4 @@ Tests are described in [tests/README.md](tests/README.md). App icons are rendere
 
 ## Licences
 
-Code under MIT. Fonts (Cormorant Garamond, Inter, Great Vibes) under the SIL Open Font License, bundled through Fontsource. Catalogue text under CC BY 4.0; each catalogue image keeps its own licence, listed in [DATA-LICENSES.md](DATA-LICENSES.md) (and, from milestone 3, in the app).
+Code under MIT. Fonts (Cormorant Garamond, Inter, Great Vibes) under the SIL Open Font License, bundled through Fontsource. Catalogue text under CC BY 4.0; each catalogue image keeps its own licence, listed in [DATA-LICENSES.md](DATA-LICENSES.md) and in the app (Профил → „Снимки и права“).
