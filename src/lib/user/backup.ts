@@ -6,6 +6,7 @@
 import { z } from 'zod';
 import { LIST_NAMES, MAX_LENGTH, MAX_PRICE, CUSTOM_LIMITS, type ListName } from './lists';
 import { MAX_NOTE_PHOTOS, MAX_NOTE_TEXT, NOTE_TYPES } from './notes';
+import { MAX_PHOTO_SIDE } from './photo-resize';
 
 export const BACKUP_APP = 'rozov-atlas';
 export const BACKUP_VERSION = 1;
@@ -53,7 +54,7 @@ const withRose = <T extends z.ZodRawShape>(shape: T) =>
 function schemaFor(uid: string) {
   const pathPrefix = `users/${uid}/photos/`;
   const path = z.string().refine((p) => p.startsWith(pathPrefix) && /^[A-Za-z0-9_-]{1,100}\.webp$/.test(p.slice(pathPrefix.length)));
-  const size = z.number().int().min(1).max(1600);
+  const size = z.number().int().min(1).max(MAX_PHOTO_SIDE);
   const photo = z.strictObject({ path, width: size, height: size });
 
   const entry = {
@@ -100,6 +101,11 @@ function schemaFor(uid: string) {
       updatedAt: time,
     })),
     photos: z.array(withRose({ id: docId, path, width: size, height: size, addedAt: time })),
+  }).refine((backup) => {
+    // Her own rose's entries, notes and photos never outlive it in the app, so a file where they do is broken.
+    const ownRoses = new Set(backup.customRoses.map((rose) => rose.id));
+    const records: object[] = [...LIST_NAMES.flatMap((list) => backup.lists[list]), ...backup.notes, ...backup.photos];
+    return records.every((record) => !('customRoseId' in record) || ownRoses.has(record.customRoseId as string));
   });
 }
 
