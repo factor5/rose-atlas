@@ -16,7 +16,7 @@ Milestone 3, the catalogue screens ([spec](docs/specs/catalogue-ui.md)): Кат�
 
 Milestone 4, accounts and lists ([spec](docs/specs/accounts-and-lists.md)): sign-in with Google is built (a welcome screen on the first start, with „По-късно“, and „Вход“ / „Изход“ in Профил) and appears in the app once the Firebase project below is set up. The lists work: the heart on a card or a rose's page puts the rose in Любими, the „+“ menu puts it in Искам я or Имам я (a rose is in one of the two at a time), and each change shows a toast with „Отмени“; taking a rose out of Имам я asks first. Signed out, a list button asks to sign in and then does what was tapped. Градина shows Имам я, Искам я and Любими, newest first, each with its own search and a sort (по име, по дата на добавяне, and for Искам я по приоритет), and Каталог's filters can show only the roses in chosen lists. A rose's page in Градина has a card for its list, saved as you leave each field: for Имам я („Моето растение“) the planting date, its place in the garden and where it came from; for Искам я a priority of 1 to 3 stars, where to buy it (a link opens in a new tab), the price in euros and a note. „Купих я“ (on that card, or in a card's „+“ menu, or „Имам я“ on the rose's page) moves a wished-for rose to Имам я, planted today. „Добави роза“ in Градина adds a rose that is not in the catalogue: a name (required), and if she likes a class, colours and a short description, in the list she picks; its page shows a line drawing in place of photos, her facts, the list's card, and „Редактирай“ and „Изтрий розата“. Such a rose shows only in Градина, and taking it out of its last list deletes it („Отмени“ brings it back). The lists work offline and appear on her other devices.
 
-Milestone 5, notes ([spec](docs/specs/notes.md)), part 1 of 4: every rose's page, in Каталог or Градина and in any list or none, has „Бележки“ with „+ Бележка“. A note has a date (today by default, any day, also in the future), a type (Засаждане, Резитба, Торене, Пръскане, Първи цвят, Проблем, Друго) and text; tapping a note opens it to change it or „Изтрий“ it („Отмени“ brings it back), and closing the editor with changes asks first. „Дневник“, the fourth segment in Градина, shows all notes by month, the latest first, with chips to show only some types; each note's rose name opens the rose's page. A rose's notes stay when it leaves Имам я; a rose added by hand takes its notes with it, and asks first. Notes work offline and appear on her other devices. Photos, the backup and its restore come in the next parts.
+Milestone 5, notes ([spec](docs/specs/notes.md)), parts 1 and 2 of 4: every rose's page, in Каталог or Градина and in any list or none, has „Бележки“ with „+ Бележка“. A note has a date (today by default, any day, also in the future), a type (Засаждане, Резитба, Торене, Пръскане, Първи цвят, Проблем, Друго) and text; tapping a note opens it to change it or „Изтрий“ it („Отмени“ brings it back), and closing the editor with changes asks first. „Дневник“, the fourth segment in Градина, shows all notes by month, the latest first, with chips to show only some types; each note's rose name opens the rose's page. A note can hold up to 4 photos: „+ Снимка“ opens the phone's camera or gallery, the photos are made smaller on the phone, and a tap on a thumbnail shows the photo full screen. A photo added without network shows „чака връзка“ and uploads by itself when the network returns; „Изход“ asks first while any wait. A rose's notes stay when it leaves Имам я; a rose added by hand takes its notes and their photos with it, and asks first. Notes work offline and appear on her other devices. The „Мои снимки“ gallery, the backup and its restore come in the next parts.
 
 ## Develop
 
@@ -46,13 +46,19 @@ Tests are described in [tests/README.md](tests/README.md). App icons are rendere
 
 ## Firebase setup
 
-Personal data lives in Firebase (Google sign-in, Firestore). Code and tests only ever use the local emulator; the deployed app hides sign-in until the steps below are done. For the author, once:
+Personal data lives in Firebase (Google sign-in, Firestore, and Storage for her photos). Code and tests only ever use the local emulator; the deployed app hides sign-in until the steps below are done. For the author, once:
 
 1. In the [Firebase console](https://console.firebase.google.com/), create a project (Spark plan, no Analytics) and add a web app. Copy its config object into `FIREBASE_WEB_CONFIG` in `src/lib/user/config.ts` (it is public by design; the security rules guard the data), in its own pull request.
 2. Authentication → Sign-in method: enable Google. Settings → Authorised domains: add `factor5.github.io`.
 3. Firestore Database: create it in an EU region (e.g. `europe-west3`, Frankfurt), in production mode.
 4. In Firestore, create a collection `allowed` with one empty document per Google account that may use the app, its id the account's email address. Never put these addresses in the repo.
 5. Deploy the rules from this repo: `npx firebase login`, then `npx firebase deploy --only firestore:rules --project <project-id>`. Do it again whenever `firestore.rules` changes.
+
+For photos in notes (milestone 5, [notes spec](docs/specs/notes.md)), once more:
+
+6. Switch the project to the Blaze plan (Storage needs it, even within the free amount) and set a budget alert, for example 1 €, under Billing → Budgets & alerts.
+7. Storage: create the default bucket in an EU region (e.g. `europe-west3`), in production mode.
+8. Deploy the Storage rules and the updated Firestore rules: `npx firebase deploy --only storage,firestore:rules --project <project-id>`. Do it again whenever `storage.rules` or `firestore.rules` changes.
 
 ## Licences
 

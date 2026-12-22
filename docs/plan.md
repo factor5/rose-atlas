@@ -255,7 +255,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
    - Firebase project, Google sign-in, Firestore with offline persistence and security rules.
    - Favourites, Wish list, My roses with their extra fields; “Bought it” flow; custom roses.
    - Done when: lists sync between two devices and work offline.
-5. **Notes** (spec: [notes](specs/notes.md); part 1 of 4, text notes and Дневник, built 2026-12-22)
+5. **Notes** (spec: [notes](specs/notes.md); part 1 of 4, text notes and Дневник, built 2026-12-22; part 2, Storage and note photos with offline upload, built 2026-12-22)
    - Notes journal per rose, note editor with photo upload to Storage, timeline across roses, export and import JSON.
 6. **Guides and calendar**
    - Twelve guide articles in Bulgarian, month-by-month calendar for Ruse, weather-based watering tip for Ruse, Discover home with rose of the day and seasonal tip; links from rose pages to guides.
