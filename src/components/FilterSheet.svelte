@@ -26,6 +26,7 @@
 
   const options = $derived(cat.options);
   const listsHint = $props.id();
+  // In the spec's order for this group (Любими first), not Градина's segment order.
   const listChoices = ['favourites', 'wish', 'mine'] as const;
   let dialog: HTMLDialogElement | undefined = $state();
 

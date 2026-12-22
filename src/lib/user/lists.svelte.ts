@@ -2,7 +2,7 @@
 // rose is in, each list's roses, and adding and removing. The session connects it on sign-in and empties it on
 // sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Connection } from './firebase';
-import { emptyLists, listsOf, newestFirst, type Entry, type ListName, type ListsState } from './lists';
+import { emptyLists, listsOf, newestFirst, wishOrMine, type Entry, type ListName, type ListsState } from './lists';
 import type { ListChange, ListsWatch } from './lists-firestore';
 
 class UserLists {
@@ -52,6 +52,10 @@ class UserLists {
 
   listsOf(roseId: string): ListName[] {
     return listsOf(this.state, roseId);
+  }
+
+  wishOrMine(roseId: string): 'wish' | 'mine' | null {
+    return wishOrMine(this.state, roseId);
   }
 
   entries(list: ListName): Entry[] {

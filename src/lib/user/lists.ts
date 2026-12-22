@@ -16,11 +16,20 @@ export interface Entry {
 /** Each list's entries by rose id. */
 export type ListsState = Record<ListName, ReadonlyMap<string, Entry>>;
 
-export const emptyLists = (): ListsState => ({ mine: new Map(), wish: new Map(), favourites: new Map() });
+/** One empty value per list, e.g. an empty map. */
+export const perList = <T>(empty: () => T): Record<ListName, T> =>
+  Object.fromEntries(LIST_NAMES.map((list) => [list, empty()])) as Record<ListName, T>;
+
+export const emptyLists = (): ListsState => perList(() => new Map());
 
 /** Wish list and My roses exclude each other; Любими goes with either. */
 export function otherList(list: ListName): ListName | null {
   return list === 'wish' ? 'mine' : list === 'mine' ? 'wish' : null;
+}
+
+/** Which of Wish list and My roses a rose is in, if either. */
+export function wishOrMine(state: ListsState, roseId: string): 'wish' | 'mine' | null {
+  return state.wish.has(roseId) ? 'wish' : state.mine.has(roseId) ? 'mine' : null;
 }
 
 /** The lists a rose is in, in segment order. */

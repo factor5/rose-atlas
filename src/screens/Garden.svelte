@@ -37,11 +37,13 @@
   <EmptyState text={t('rose.notFound')} />
 {:else if !roseId}
   <h1>{t('garden.title')}</h1>
-  <div class="segmented" role="radiogroup" aria-label={t('garden.lists')}>
-    {#each LIST_NAMES as list (list)}
-      <button type="button" role="radio" aria-checked={segment === list} onclick={() => (segment = list)}>{t(`lists.${list}`)}</button>
-    {/each}
-  </div>
+  {#if session.status === 'signed-in'}
+    <div class="segmented" role="radiogroup" aria-label={t('garden.lists')}>
+      {#each LIST_NAMES as list (list)}
+        <button type="button" role="radio" aria-checked={segment === list} onclick={() => (segment = list)}>{t(`lists.${list}`)}</button>
+      {/each}
+    </div>
+  {/if}
 
   {#if session.status !== 'signed-in'}
     <EmptyState text={t('garden.signedOut')}>
