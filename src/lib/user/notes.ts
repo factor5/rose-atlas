@@ -11,12 +11,24 @@ export const DEFAULT_NOTE_TYPE: NoteType = 'other';
 /** The longest a note's text may be, as in firestore.rules. */
 export const MAX_NOTE_TEXT = 5000;
 
+/** The most photos a note takes, as in firestore.rules. */
+export const MAX_NOTE_PHOTOS = 4;
+
+/** One of her photos: its file in Storage (users/{uid}/photos/{id}.webp) and its size in pixels. */
+export interface NotePhoto {
+  path: string;
+  width: number;
+  height: number;
+}
+
 /** What she fills in for a note. */
 export interface NoteFields {
   /** The day it is about, `YYYY-MM-DD`; any day, past or future. */
   date: string;
   type: NoteType;
   text: string;
+  /** Up to 4, in the order she added them. */
+  photos: NotePhoto[];
 }
 
 export interface Note extends NoteFields {
@@ -30,11 +42,23 @@ export interface Note extends NoteFields {
 
 export const isNoteType = (value: unknown): value is NoteType => (NOTE_TYPES as readonly unknown[]).includes(value);
 
-/** A note as she left the editor: text trimmed and cut to the limit; null when there is nothing written. */
+/**
+ * A note as she left the editor: text trimmed and cut to the limit, at most 4 photos; null when there is
+ * neither text nor a photo.
+ */
 export function cleanNote(fields: NoteFields): NoteFields | null {
   const text = fields.text.trim().slice(0, MAX_NOTE_TEXT);
-  if (!text) return null;
-  return { date: fields.date, type: fields.type, text };
+  const photos = fields.photos.slice(0, MAX_NOTE_PHOTOS).map(({ path, width, height }) => ({ path, width, height }));
+  if (!text && !photos.length) return null;
+  return { date: fields.date, type: fields.type, text, photos };
+}
+
+/** The photos of a note document, leaving out anything that is not one. */
+export function photosOf(value: unknown): NotePhoto[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((p): p is NotePhoto =>
+    typeof p === 'object' && p !== null && typeof p.path === 'string' && typeof p.width === 'number' && typeof p.height === 'number')
+    .map(({ path, width, height }) => ({ path, width, height }));
 }
 
 /** Notes by their day, the latest first (so future-dated ones are on top); on the same day the later written first. */

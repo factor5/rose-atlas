@@ -3,7 +3,7 @@
   import Photo from './Photo.svelte';
   import PhotoViewer from './PhotoViewer.svelte';
   import { t } from '../lib/i18n';
-  import type { Photo as PhotoData } from '../lib/catalogue/store';
+  import { largePhotoUrl, type Photo as PhotoData } from '../lib/catalogue/store';
 
   let { photos, name }: { photos: PhotoData[]; name: string } = $props();
 
@@ -39,7 +39,9 @@
 </section>
 
 {#if viewing !== undefined}
-  <PhotoViewer {photos} {name} start={viewing} onclose={closed} />
+  <PhotoViewer {name} start={viewing} onclose={closed} photos={photos.map((photo) => ({
+    id: photo.id, src: largePhotoUrl(photo), caption: t('photo.credit', { author: photo.author, license: photo.license }),
+  }))} />
 {/if}
 
 <style>

@@ -8,6 +8,8 @@ export interface Toast {
   id: number;
   text: string;
   undo?: () => void;
+  /** Called once the toast has gone without "Отмени": timed out, closed, or replaced by another. */
+  settle?: () => void;
 }
 
 export interface Confirmation {
@@ -25,15 +27,28 @@ class Prompts {
   #toasts = 0;
   #timer: ReturnType<typeof setTimeout> | undefined;
 
-  showToast(text: string, undo?: () => void): void {
+  showToast(text: string, undo?: () => void, settle?: () => void): void {
     clearTimeout(this.#timer);
+    this.toast?.settle?.();
     const id = ++this.#toasts;
-    this.toast = { id, text, undo };
+    this.toast = { id, text, undo, settle };
     this.#timer = setTimeout(() => this.hideToast(id), TOAST_MS);
   }
 
   hideToast(id = this.toast?.id): void {
-    if (this.toast?.id === id) this.toast = null;
+    const toast = this.toast;
+    if (!toast || toast.id !== id) return;
+    this.toast = null;
+    toast.settle?.();
+  }
+
+  /** "Отмени" on the toast: undoes, and the toast goes. */
+  undoToast(): void {
+    const toast = this.toast;
+    if (!toast) return;
+    this.toast = null;
+    clearTimeout(this.#timer);
+    toast.undo?.();
   }
 
   /** Asks a yes-or-no question; true when she confirms. */

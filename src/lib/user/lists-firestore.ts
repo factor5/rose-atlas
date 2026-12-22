@@ -22,7 +22,7 @@ import {
   FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
-import { isNoteType, type Note, type NoteFields } from './notes';
+import { isNoteType, photosOf, type Note, type NoteFields } from './notes';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -62,7 +62,7 @@ export interface ListsWatch {
   /** Writes a note on a rose (in a list or not); returns the note's id. */
   addNote(roseId: string, fields: NoteFields): string;
   /**
-   * Saves a note's date, type and text; only the ones that changed are written, so edits from two devices to
+   * Saves a note's date, type, text and photos; only the ones that changed are written, so edits from two devices to
    * different fields both stay. False if there is no such note.
    */
   editNote(noteId: string, fields: NoteFields): boolean;
@@ -115,7 +115,7 @@ function noteOf(id: string, data: DocumentData): Note | undefined {
   const roseId = typeof data.roseId === 'string' ? data.roseId
     : typeof data.customRoseId === 'string' ? customEntryId(data.customRoseId) : undefined;
   if (!roseId || typeof data.date !== 'string' || typeof data.text !== 'string' || !isNoteType(data.type)) return undefined;
-  return { id, roseId, date: data.date, type: data.type, text: data.text, createdAt: millis(data.createdAt) };
+  return { id, roseId, date: data.date, type: data.type, text: data.text, photos: photosOf(data.photos), createdAt: millis(data.createdAt) };
 }
 
 export function watchLists(
@@ -220,7 +220,11 @@ export function watchLists(
     [...raw[NOTES]].filter(([, data]) => data.customRoseId === customRoseId)
       .map(([id]): Write => ({ store: NOTES, id, local: null, remote: null }));
 
-  const noteData = (fields: NoteFields) => ({ date: fields.date, type: fields.type, text: fields.text });
+  const noteData = (fields: NoteFields) => ({
+    date: fields.date, type: fields.type, text: fields.text,
+    photos: fields.photos.map(({ path, width, height }) => ({ path, width, height })),
+  });
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
   return {
     ready,
@@ -307,7 +311,7 @@ export function watchLists(
     editNote(noteId, fields) {
       const before = raw[NOTES].get(noteId);
       if (!before) return false;
-      const changed = Object.fromEntries(Object.entries(noteData(fields)).filter(([field, value]) => before[field] !== value));
+      const changed = Object.fromEntries(Object.entries(noteData(fields)).filter(([field, value]) => !same(before[field] ?? (field === 'photos' ? [] : undefined), value)));
       if (!Object.keys(changed).length) return true;
       apply([{
         store: NOTES,

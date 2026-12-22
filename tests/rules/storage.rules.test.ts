@@ -38,8 +38,8 @@ const user = (uid: string, email: string, verified = true) =>
   env.authenticatedContext(uid, { email, email_verified: verified }).storage();
 
 /** Puts `bytes` bytes at `path` as one of her photos would be sent. */
-const put = (storage: ReturnType<typeof user>, path: string, bytes = 1000, contentType = 'image/webp') =>
-  storage.ref(path).put(new Uint8Array(bytes), { contentType });
+const put = async (storage: ReturnType<typeof user>, path: string, bytes = 1000, contentType = 'image/webp') =>
+  await storage.ref(path).put(new Uint8Array(bytes), { contentType });
 
 describe('her photos', () => {
   it('an allowed account writes, reads and deletes WebP files under its own uid', async () => {

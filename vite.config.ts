@@ -55,6 +55,20 @@ export default defineConfig({
               cacheableResponse: { statuses: [200] },
             },
           },
+          // Her own photos from Firebase Storage (docs/specs/notes.md), by their download address, kept on first
+          // view so the ones she has seen show offline. The same address on the emulator in tests. At most 1600 px
+          // WebP, a few hundred KB each.
+          {
+            urlPattern: ({ url, request }) => request.method === 'GET' && url.pathname.startsWith('/v0/b/')
+              && url.searchParams.get('alt') === 'media'
+              && (url.hostname === 'firebasestorage.googleapis.com' || url.port === '9199'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'my-photos',
+              expiration: { maxEntries: 1000, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
         ],
       },
     }),

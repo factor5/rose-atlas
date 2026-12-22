@@ -8,6 +8,19 @@ import {
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
 import { newestNotesFirst, type Note, type NoteFields } from './notes';
+import { userPhotos } from './photos.svelte';
+
+/** A photo she has just added in the editor: where it goes in Storage, and its file. */
+export interface NewPhotoFile {
+  path: string;
+  blob: Blob;
+}
+
+/** A deleted note's undo, and what to do once the undo has gone unused: delete its photo files. */
+export interface NoteDeletion {
+  undo(): void;
+  settle(): void;
+}
 
 class UserLists {
   /** The three lists; empty while signed out. */
@@ -106,8 +119,14 @@ class UserLists {
     return (await this.#ready)?.edit(list, roseId, edit) ?? false;
   }
 
+  /** Takes a rose out of a list; her own rose leaving its last list goes, and with it its notes' photo files. */
   async remove(list: ListName, roseId: string): Promise<ListChange | null> {
-    return (await this.#ready)?.remove(list, roseId) ?? null;
+    const watch = await this.#ready;
+    if (!watch) return null;
+    const photos = this.isLastList(list, roseId) ? this.#photoPathsOf(roseId) : [];
+    const change = watch.remove(list, roseId);
+    if (change && photos.length) void userPhotos.remove(photos);
+    return change;
   }
 
   /** Adds her own rose to a list (to Имам я planted today); its id in the lists, or null while signed out. */
@@ -121,8 +140,18 @@ class UserLists {
     return (await this.#ready)?.editCustom(roseId, rose) ?? false;
   }
 
+  /** Deletes her own rose, with its notes and, after them, their photo files. */
   async deleteCustom(roseId: string): Promise<boolean> {
-    return (await this.#ready)?.deleteCustom(roseId) ?? false;
+    const watch = await this.#ready;
+    if (!watch) return false;
+    const photos = this.#photoPathsOf(roseId);
+    const deleted = watch.deleteCustom(roseId);
+    if (deleted && photos.length) void userPhotos.remove(photos);
+    return deleted;
+  }
+
+  #photoPathsOf(roseId: string): string[] {
+    return this.notesOf(roseId).flatMap((note) => note.photos.map((photo) => photo.path));
   }
 
   /** A rose's notes, the latest day first. */
@@ -134,18 +163,49 @@ class UserLists {
     return this.notes.some((note) => note.roseId === roseId);
   }
 
-  /** Writes a note on a rose; its id, or null while signed out. */
-  async addNote(roseId: string, fields: NoteFields): Promise<string | null> {
-    return (await this.#ready)?.addNote(roseId, fields) ?? null;
+  /**
+   * Writes a note on a rose; its id, or null while signed out. `files` are the photos just added in the editor:
+   * kept on the device and uploaded when there is network, while the note is written at once.
+   */
+  async addNote(roseId: string, fields: NoteFields, files: readonly NewPhotoFile[] = []): Promise<string | null> {
+    const watch = await this.#ready;
+    if (!watch) return null;
+    for (const file of files) userPhotos.add(file.path, file.blob);
+    return watch.addNote(roseId, fields);
   }
 
-  async editNote(noteId: string, fields: NoteFields): Promise<boolean> {
-    return (await this.#ready)?.editNote(noteId, fields) ?? false;
+  /** Saves a note; the files of photos she took out of it are deleted. */
+  async editNote(noteId: string, fields: NoteFields, files: readonly NewPhotoFile[] = []): Promise<boolean> {
+    const watch = await this.#ready;
+    const before = this.notes.find((note) => note.id === noteId);
+    if (!watch || !before) return false;
+    for (const file of files) userPhotos.add(file.path, file.blob);
+    const saved = watch.editNote(noteId, fields);
+    const kept = new Set(fields.photos.map((photo) => photo.path));
+    const gone = before.photos.map((photo) => photo.path).filter((path) => !kept.has(path));
+    if (saved && gone.length) void userPhotos.remove(gone);
+    return saved;
   }
 
-  /** Deletes a note; returns its undo, or null if there was no such note. */
-  async deleteNote(noteId: string): Promise<(() => void) | null> {
-    return (await this.#ready)?.deleteNote(noteId) ?? null;
+  /**
+   * Deletes a note; returns its undo, and `settle` to call once the undo has gone unused, which deletes its
+   * photo files. Null if there was no such note.
+   */
+  async deleteNote(noteId: string): Promise<NoteDeletion | null> {
+    const watch = await this.#ready;
+    const note = this.notes.find((n) => n.id === noteId);
+    const undo = note ? watch?.deleteNote(noteId) : null;
+    if (!note || !undo) return null;
+    let undone = false;
+    return {
+      undo() {
+        undone = true;
+        undo();
+      },
+      settle() {
+        if (!undone && note.photos.length) void userPhotos.remove(note.photos.map((photo) => photo.path));
+      },
+    };
   }
 }
 

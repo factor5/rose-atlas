@@ -2,11 +2,6 @@
   // The toast above the tab bar ("Добавена в Искам я · Отмени"); it goes after a few seconds.
   import { t } from '../lib/i18n';
   import { prompts } from '../lib/prompts.svelte';
-
-  function undo() {
-    prompts.toast?.undo?.();
-    prompts.hideToast();
-  }
 </script>
 
 <div class="place" role="status">
@@ -14,7 +9,7 @@
     <div class="toast">
       <span>{prompts.toast.text}</span>
       {#if prompts.toast.undo}
-        <button type="button" onclick={undo}>{t('lists.undo')}</button>
+        <button type="button" onclick={() => prompts.undoToast()}>{t('lists.undo')}</button>
       {/if}
     </div>
   {/if}
