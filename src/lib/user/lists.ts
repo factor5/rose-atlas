@@ -86,6 +86,10 @@ export function listsOf(state: ListsState, roseId: string): ListName[] {
   return LIST_NAMES.filter((list) => state[list].has(roseId));
 }
 
+/** Whether `list` is the only list a rose is in, so taking it out leaves it in none. */
+export const onlyIn = (has: (list: ListName) => boolean, list: ListName): boolean =>
+  LIST_NAMES.every((other) => other === list || !has(other));
+
 /** A list's entries, the most recently added first. */
 export function newestFirst(state: ListsState, list: ListName): Entry[] {
   return [...state[list].values()].sort((a, b) => b.addedAt - a.addedAt);

@@ -17,7 +17,7 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 import {
-  FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, otherList, perList,
+  FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
 
@@ -66,7 +66,8 @@ const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES];
  * the fields in `remote` change on the server.
  */
 interface Write {
-  list: Store;
+  /** A list, or her own roses. */
+  store: Store;
   id: string;
   local: DocumentData | null;
   remote: DocumentData | null;
@@ -145,10 +146,10 @@ export function watchLists(
 
   function apply(writes: Write[]) {
     const batch = writeBatch(db);
-    for (const { list, id, local, remote, update } of writes) {
-      if (local) raw[list].set(id, local);
-      else raw[list].delete(id);
-      const ref = doc(collectionOf(list), id);
+    for (const { store, id, local, remote, update } of writes) {
+      if (local) raw[store].set(id, local);
+      else raw[store].delete(id);
+      const ref = doc(collectionOf(store), id);
       if (remote && update) batch.update(ref, remote);
       else if (remote) batch.set(ref, remote);
       else batch.delete(ref);
@@ -174,14 +175,14 @@ export function watchLists(
     };
   }
 
-  const keep = (list: Store, id: string): Write => {
-    const data = raw[list].get(id) ?? null;
-    return { list, id, local: data, remote: data };
+  const keep = (store: Store, id: string): Write => {
+    const data = raw[store].get(id) ?? null;
+    return { store, id, local: data, remote: data };
   };
 
   /** A new entry for `roseId` in `list`, added now. */
   const newEntry = (list: ListName, roseId: string, fields: object): Write => ({
-    list,
+    store: list,
     id: roseId,
     local: { ...fields, ...entryFor(roseId), addedAt: Timestamp.now() },
     remote: { ...fields, ...entryFor(roseId), addedAt: serverTimestamp() },
@@ -194,23 +195,23 @@ export function watchLists(
     add(list, roseId, fields = {}) {
       if (raw[list].has(roseId)) return null;
       const writes: Write[] = [newEntry(list, roseId, fields)];
-      const before: Write[] = [{ list, id: roseId, local: null, remote: null }];
+      const before: Write[] = [{ store: list, id: roseId, local: null, remote: null }];
       const other = otherList(list);
       const moved = other && raw[other].has(roseId) ? other : undefined;
       if (moved) {
         before.push(keep(moved, roseId));
-        writes.push({ list: moved, id: roseId, local: null, remote: null });
+        writes.push({ store: moved, id: roseId, local: null, remote: null });
       }
       return change(list, 'added', writes, before, moved);
     },
     remove(list, roseId) {
       if (!raw[list].has(roseId)) return null;
-      const writes: Write[] = [{ list, id: roseId, local: null, remote: null }];
+      const writes: Write[] = [{ store: list, id: roseId, local: null, remote: null }];
       const before = [keep(list, roseId)];
       // Her own rose lives only in her lists: leaving the last one deletes it, and undo brings it back.
       const customRoseId = customRoseIdOf(roseId);
-      if (customRoseId !== null && raw[CUSTOM_ROSES].has(customRoseId) && LIST_NAMES.every((other) => other === list || !raw[other].has(roseId))) {
-        writes.push({ list: CUSTOM_ROSES, id: customRoseId, local: null, remote: null });
+      if (customRoseId !== null && raw[CUSTOM_ROSES].has(customRoseId) && onlyIn((other) => raw[other].has(roseId), list)) {
+        writes.push({ store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null });
         before.push(keep(CUSTOM_ROSES, customRoseId));
       }
       return change(list, 'removed', writes, before);
@@ -220,7 +221,7 @@ export function watchLists(
       const roseId = customEntryId(customRoseId);
       apply([
         {
-          list: CUSTOM_ROSES,
+          store: CUSTOM_ROSES,
           id: customRoseId,
           local: { ...rose, createdAt: Timestamp.now(), updatedAt: Timestamp.now() },
           remote: { ...rose, createdAt: serverTimestamp(), updatedAt: serverTimestamp() },
@@ -240,15 +241,15 @@ export function watchLists(
       delete local.description;
       Object.assign(local, classId ? { classId } : {}, description ? { description } : {});
       const remote = { ...rest, classId: classId ?? deleteField(), description: description ?? deleteField(), updatedAt: serverTimestamp() };
-      apply([{ list: CUSTOM_ROSES, id: customRoseId!, local, remote, update: true }]);
+      apply([{ store: CUSTOM_ROSES, id: customRoseId!, local, remote, update: true }]);
       return true;
     },
     deleteCustom(roseId) {
       const customRoseId = customRoseIdOf(roseId);
       if (customRoseId === null || !raw[CUSTOM_ROSES].has(customRoseId)) return false;
       apply([
-        { list: CUSTOM_ROSES, id: customRoseId, local: null, remote: null },
-        ...LIST_NAMES.filter((list) => raw[list].has(roseId)).map((list): Write => ({ list, id: roseId, local: null, remote: null })),
+        { store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null },
+        ...LIST_NAMES.filter((list) => raw[list].has(roseId)).map((list): Write => ({ store: list, id: roseId, local: null, remote: null })),
       ]);
       return true;
     },
@@ -263,7 +264,7 @@ export function watchLists(
         else local[field] = value;
         remote[field] = value ?? deleteField();
       }
-      if (Object.keys(remote).length) apply([{ list, id: roseId, local, remote, update: true }]);
+      if (Object.keys(remote).length) apply([{ store: list, id: roseId, local, remote, update: true }]);
       return true;
     },
     stop: () => unsubscribes.forEach((unsubscribe) => unsubscribe()),
