@@ -161,3 +161,33 @@ When('махна филтъра {текст}', async ({ page }, label: string) =
 Then('групата {текст} се вижда във филтрите', async ({ page }, legend: string) => {
   await expect(sheet(page).getByRole('group', { name: legend, exact: true })).toBeInViewport();
 });
+
+// A finger on a slider's track: from the low end, or from the high end, to the other end or the middle.
+async function drag(page: Page, slider: string, from: 'left' | 'right', to: 'right' | 'middle') {
+  const box = (await sheet(page).getByRole('slider', { name: slider, exact: true }).boundingBox())!;
+  const y = box.y + box.height / 2;
+  const x = { left: box.x + 24, right: box.x + box.width - 24, middle: box.x + box.width / 2 };
+  await page.mouse.move(x[from], y);
+  await page.mouse.down();
+  await page.mouse.move(to === 'right' ? box.x + box.width : x.middle, y, { steps: 10 });
+  await page.mouse.up();
+}
+
+When('плъзна {текст} до десния край', async ({ page }, slider: string) => {
+  await sheet(page).getByRole('slider', { name: slider, exact: true }).scrollIntoViewIfNeeded();
+  await drag(page, slider, 'left', 'right');
+});
+
+When('плъзна от десния край на {текст} до средата', async ({ page }, slider: string) => {
+  await drag(page, slider, 'right', 'middle');
+});
+
+const heightShown = (page: Page) => sheet(page).getByRole('group', { name: 'Височина', exact: true }).locator('output');
+
+Then('виждам височина {текст} във филтрите', async ({ page }, text: string) => {
+  await expect(heightShown(page)).toHaveText(text);
+});
+
+Then('височината във филтрите не е {текст}', async ({ page }, text: string) => {
+  await expect(heightShown(page)).not.toHaveText(text);
+});

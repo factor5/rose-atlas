@@ -119,6 +119,7 @@
   "profile.credits": "Снимки и права",
   "filters.heightChip": "Височина {value} см",
   "filters.diseaseChip": "Устойчивост поне {value} от 5",
+  "filters.diseaseChip.5": "Устойчивост 5 от 5",
   "filters.yearsChip": "Година {value}",
   "filters.class": "Клас",
   "filters.color": "Цвят",
