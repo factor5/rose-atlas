@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildCatalogue } from './build.ts';
 import { readInputs } from '../../../tools/data/files.ts';
-import { fragranceLabel, indexCatalogue, largePhotoUrl, quickFacts, roseFacts } from './store.ts';
+import { countLabel, fragranceLabel, indexCatalogue, largePhotoUrl, nameCollator, quickFacts, roseFacts } from './store.ts';
 
 // The real catalogue, built in memory from data/ as `npm run build:data` builds it.
 const built = buildCatalogue(readInputs());
@@ -90,5 +90,74 @@ describe('largePhotoUrl', () => {
 
   it('uses the original of a photo no wider than that', () => {
     expect(largePhotoUrl({ ...photo, width: 1000 })).toBe(photo.url);
+  });
+});
+
+describe('query: search', () => {
+  const found = (text: string) => cat.query({ text, sort: 'name' }).map((r) => r.id);
+
+  it('finds everything for an empty search', () => {
+    expect(found('')).toHaveLength(50);
+    expect(found('   ')).toHaveLength(50);
+  });
+
+  it.each([
+    ['a Latin name', 'Pierre de Ronsard', 'pierre-de-ronsard'],
+    ['a Cyrillic spelling, in any case', 'пиер дьо ронсар', 'pierre-de-ronsard'],
+    ['a name without its accents', 'zephirine', 'zephirine-drouhin'],
+    ['a name with them', 'Zéphirine', 'zephirine-drouhin'],
+    ['a Bulgarian common name', 'шипка', 'rosa-canina'],
+    ['a synonym', 'Gloria Dei', 'peace'],
+    ['a breeder', 'Meilland', 'peace'],
+    ['the start of a word, as she types', 'ронс', 'pierre-de-ronsard'],
+    ['a missing letter', 'Ronsad', 'pierre-de-ronsard'],
+  ])('finds a rose by %s', (_, text, id) => {
+    expect(found(text)).toContain(id);
+  });
+
+  it('needs every word to match', () => {
+    expect(found('Pierre de Ronsard')).toEqual(['pierre-de-ronsard']);
+  });
+
+  it('finds nothing for words no rose has', () => {
+    expect(found('xyzzy')).toEqual([]);
+  });
+
+  it('keeps the chosen order among the results', () => {
+    const names = cat.query({ text: 'Meilland', sort: 'name' }).map((r) => r.name);
+    expect(names.length).toBeGreaterThan(1);
+    expect(names).toEqual([...names].sort(nameCollator.compare));
+  });
+});
+
+describe('query: sort', () => {
+  it('sorts by name by default order of the catalogue', () => {
+    expect(cat.query({ text: '', sort: 'name' })).toEqual(cat.roses);
+  });
+
+  it('sorts by year, oldest first, roses without a year last', () => {
+    const roses = cat.query({ text: '', sort: 'year' });
+    const years = roses.map((r) => r.year);
+    const known = years.filter((y) => y !== undefined);
+    expect(known).toEqual([...known].sort((a, b) => a - b));
+    expect(years.slice(known.length).every((y) => y === undefined)).toBe(true);
+    expect(roses.at(-1)?.year).toBeUndefined();
+  });
+
+  it('sorts by fragrance, strongest first, then by name', () => {
+    const roses = cat.query({ text: '', sort: 'fragrance' });
+    for (let i = 1; i < roses.length; i++) {
+      const [a, b] = [roses[i - 1], roses[i]];
+      expect(a.fragrance).toBeGreaterThanOrEqual(b.fragrance);
+      if (a.fragrance === b.fragrance) expect(nameCollator.compare(a.name, b.name)).toBeLessThanOrEqual(0);
+    }
+  });
+});
+
+describe('countLabel', () => {
+  it('says how many roses, in Bulgarian', () => {
+    expect(countLabel(1)).toBe('1 роза');
+    expect(countLabel(12)).toBe('12 рози');
+    expect(countLabel(0)).toBe('0 рози');
   });
 });
