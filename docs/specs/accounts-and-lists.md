@@ -67,6 +67,8 @@ The catalogue works, but the heart and "+" buttons are greyed out: she can look 
 - "+ Добави роза" in Градина opens a full-screen sheet: name (required), class (pick from the catalogue's classes, optional), colours (the catalogue's colour swatches, optional), a short description (optional), and which list (Имам я, Искам я or Любими; the current segment by default).
 - A custom rose is shown only in Градина, not in Каталог. It can be edited and deleted (with a confirmation) from its page; deleting removes it from every list.
 - No photo until milestone 5; a placeholder drawing is shown.
+- After saving a new custom rose, the sheet closes and its page opens (`#/garden/custom-<id>`), ready for the list's fields. (Decided 2026-12-22, with PR 4.)
+- A custom rose lives only in her lists: taking it out of its last list deletes it too, in the same write. From Любими or Искам я the toast's "Отмени" brings both back; from Имам я the confirmation says the rose will be deleted. (Decided 2026-12-22, with PR 4.)
 
 ### Каталог: "в моите списъци"
 
