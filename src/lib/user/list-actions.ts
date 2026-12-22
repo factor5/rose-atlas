@@ -1,6 +1,7 @@
 // What the list buttons do (docs/specs/accounts-and-lists.md): signed out, they ask her to sign in first and
 // then do what she tapped; signed in, they add or remove, with a toast to undo. Taking a rose out of Имам я
-// asks first, since its planting date, place and notes go with it.
+// asks first, since its planting date, place and notes go with it. Her own rose leaving its last list is
+// deleted with it; deleting her own rose from its page asks first.
 import { t } from '../i18n';
 import { prompts } from '../prompts.svelte';
 import { userLists } from './lists.svelte';
@@ -37,7 +38,8 @@ async function add(list: ListName, rose: RoseRef): Promise<void> {
 }
 
 async function remove(list: ListName, rose: RoseRef): Promise<void> {
-  if (list === 'mine' && !(await prompts.confirm(t('lists.confirmRemoveMine', { name: rose.name }), t('lists.remove')))) return;
+  const question = userLists.isLastList('mine', rose.id) ? 'lists.confirmRemoveMineLast' : 'lists.confirmRemoveMine';
+  if (list === 'mine' && !(await prompts.confirm(t(question, { name: rose.name }), t('lists.remove')))) return;
   const change = await userLists.remove(list, rose.id);
   if (!change) return;
   // Имам я was confirmed, so there is nothing to undo.
@@ -52,3 +54,7 @@ export const toggle = inTurn(async (list: ListName, rose: RoseRef) => {
   if (!(await userLists.whenReady())) return;
   await (userLists.has(list, rose.id) ? remove(list, rose) : add(list, rose));
 });
+
+/** Deletes her own rose from every list, once she confirms; true when deleted. */
+export const deleteCustomRose = async (rose: RoseRef): Promise<boolean> =>
+  (await prompts.confirm(t('custom.confirmDelete', { name: rose.name }), t('custom.delete'))) && userLists.deleteCustom(rose.id);

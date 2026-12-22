@@ -280,6 +280,13 @@ describe('options', () => {
     expect(classNames).toEqual([...classNames].sort(nameCollator.compare));
   });
 
+  it('lists every class by name and every colour, for her own roses', () => {
+    expect(cat.allClasses.length).toBeGreaterThan(cat.options.classes.length);
+    const classNames = cat.allClasses.map((c) => c.name);
+    expect(classNames).toEqual([...classNames].sort(nameCollator.compare));
+    expect(cat.allColors).toHaveLength(10);
+  });
+
   it('offers the breeders with the most roses first, then by name', () => {
     const breeders = cat.options.breeders;
     expect(breeders).toHaveLength(19);

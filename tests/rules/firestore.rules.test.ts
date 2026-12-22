@@ -131,3 +131,30 @@ describe('list entries', () => {
     }
   });
 });
+
+describe('her own roses', () => {
+  const rose = () => user('rose-uid', ALLOWED);
+  const at = (id = 'abc') => rose().doc(`users/rose-uid/customRoses/${id}`);
+  const custom = (fields: Record<string, unknown> = {}) => ({ name: 'Бабината роза', colors: [], createdAt: new Date(), updatedAt: new Date(), ...fields });
+
+  it('take a name and optional class, colours and description, and are deleted again', async () => {
+    await assertSucceeds(at().set(custom()));
+    await assertSucceeds(at().set(custom({ classId: 'shrub', colors: ['red', 'pink'], description: 'От село.' })));
+    await assertSucceeds(at().delete());
+  });
+
+  it('are only under her own uid', async () => {
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/customRoses/abc').set(custom()));
+    await assertFails(user('stranger-uid', STRANGER).doc('users/stranger-uid/customRoses/abc').set(custom()));
+  });
+
+  it('refuse bad values', async () => {
+    for (const bad of [
+      { name: '' }, { name: 'x'.repeat(101) }, { name: 7 }, { classId: 3 }, { colors: 'red' }, { colors: Array(21).fill('red') },
+      { description: 'x'.repeat(1001) }, { createdAt: 'today' }, { photo: 'x' },
+    ]) {
+      await assertFails(at().set(custom(bad)));
+    }
+    await assertFails(at().set({ colors: [], createdAt: new Date(), updatedAt: new Date() }));
+  });
+});

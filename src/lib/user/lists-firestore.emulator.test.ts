@@ -203,3 +203,67 @@ describe('list fields', () => {
     await expect.poll(() => entry(laptop, 'wish')).toMatchObject({ priority: 3, note: 'за бордюра' });
   });
 });
+
+describe('her own roses', () => {
+  const grandma = { name: 'Бабината роза', classId: 'shrub', colors: ['pink'], description: 'От село.' };
+  const custom = (watch: ListsWatch, id: string) => watch.customRoses().get(id);
+
+  it('are added to a list, at once on the device and soon after on the other one', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.createCustom(grandma, 'mine', { plantedAt: '2026-06-15' });
+    expect(id).toMatch(/^custom-/);
+    expect(custom(phone, id)).toMatchObject({ id, ...grandma });
+    expect(lists(phone, id)).toEqual(['mine']);
+    expect(phone.state().mine.get(id)).toMatchObject({ roseId: id, plantedAt: '2026-06-15' });
+    await expect.poll(() => custom(laptop, id)).toMatchObject(grandma);
+    await expect.poll(() => lists(laptop, id)).toEqual(['mine']);
+  });
+
+  it('go into the other lists and move between Wish list and My roses like catalogue roses', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.createCustom({ name: 'Бабината роза', colors: [] }, 'wish');
+    phone.add('favourites', id);
+    expect(phone.add('mine', id)).toMatchObject({ movedFrom: 'wish' });
+    await expect.poll(() => lists(laptop, id)).toEqual(['mine', 'favourites']);
+    expect(custom(laptop, id)).toBeDefined();
+  });
+
+  it('are edited, a fact she took away cleared', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.createCustom(grandma, 'favourites');
+    expect(phone.editCustom(id, { name: 'Розата на баба', colors: ['red', 'white'] })).toBe(true);
+    expect(custom(phone, id)).toEqual({ id, customRoseId: id.slice('custom-'.length), name: 'Розата на баба', colors: ['red', 'white'] });
+    await expect.poll(() => custom(laptop, id)).toEqual(custom(phone, id));
+    expect(phone.editCustom('custom-none', grandma)).toBe(false);
+  });
+
+  it('are deleted from every list', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.createCustom(grandma, 'wish');
+    phone.add('favourites', id);
+    await expect.poll(() => lists(laptop, id)).toEqual(['wish', 'favourites']);
+    expect(laptop.deleteCustom(id)).toBe(true);
+    expect(custom(laptop, id)).toBeUndefined();
+    expect(lists(laptop, id)).toEqual([]);
+    await expect.poll(() => custom(phone, id)).toBeUndefined();
+    await expect.poll(() => lists(phone, id)).toEqual([]);
+    expect(laptop.deleteCustom(id)).toBe(false);
+    expect(laptop.deleteCustom('peace')).toBe(false);
+  });
+
+  it('stay while in another list, and are deleted with their last list, undo bringing both back', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.createCustom(grandma, 'wish');
+    phone.add('favourites', id);
+    phone.remove('wish', id);
+    expect(custom(phone, id)).toBeDefined();
+    const change = phone.remove('favourites', id);
+    expect(custom(phone, id)).toBeUndefined();
+    await expect.poll(() => custom(laptop, id)).toBeUndefined();
+    change!.undo();
+    expect(custom(phone, id)).toMatchObject(grandma);
+    expect(lists(phone, id)).toEqual(['favourites']);
+    await expect.poll(() => custom(laptop, id)).toMatchObject(grandma);
+    await expect.poll(() => lists(laptop, id)).toEqual(['favourites']);
+  });
+});

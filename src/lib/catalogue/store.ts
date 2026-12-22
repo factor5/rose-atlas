@@ -81,6 +81,9 @@ export interface CatalogueIndex {
   search(text: string): Set<string> | undefined;
   /** What the filter sheet offers. */
   options: FilterOptions;
+  /** Every class, by name, and every colour, in the curated order: what her own roses can be. */
+  allClasses: Named[];
+  allColors: Catalogue['colors'];
   rose(id: string): Rose | undefined;
   /** A rose's photos in the curated order; the first one is its card photo. */
   photos(roseId: string): Image[];
@@ -113,6 +116,8 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
   return {
     roses: byName,
     options,
+    allClasses: [...cat.classes].sort((a, b) => nameCollator.compare(a.name, b.name)),
+    allColors: cat.colors,
     search: (text) => (text.trim() ? new Set(search.search(text).map((hit) => hit.id as string)) : undefined),
     query({ text, sort, filters, inLists = () => [] }) {
       const found = this.search(text);

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatPrice, localDate, parsePrice, priorityOf, sortEntries, type Entry } from './lists';
+import {
+  cleanCustomRose, customEntryId, customRoseIdOf, formatDate, formatPrice, localDate, nameMatches, parsePrice, priorityOf, sortEntries,
+  type Entry,
+} from './lists';
 
 const entry = (roseId: string, addedAt: number, fields: Partial<Entry> = {}): Entry => ({ list: 'wish', roseId, addedAt, ...fields });
 const names: Record<string, string> = { peace: 'Peace', iceberg: 'Iceberg', 'mary-rose': 'Mary Rose', 'abraham-darby': 'Abraham Darby' };
@@ -71,5 +74,32 @@ describe('a local date', () => {
   it('is the day on the device, as YYYY-MM-DD', () => {
     expect(localDate(new Date(2026, 5, 15, 23, 30))).toBe('2026-06-15');
     expect(localDate(new Date(2026, 0, 2, 0, 5))).toBe('2026-01-02');
+  });
+});
+
+describe('her own roses', () => {
+  it("have an id in the lists apart from the catalogue's", () => {
+    expect(customEntryId('a1B2')).toBe('custom-a1B2');
+    expect(customRoseIdOf('custom-a1B2')).toBe('a1B2');
+    expect(customRoseIdOf('peace')).toBeNull();
+  });
+
+  it('need a name', () => {
+    expect(cleanCustomRose({ name: '  ', colors: [] })).toBeNull();
+  });
+
+  it('are kept with texts trimmed and empty ones left out', () => {
+    expect(cleanCustomRose({ name: ' Бабината роза ', classId: '', colors: ['red', 'red'], description: '  ' }))
+      .toEqual({ name: 'Бабината роза', colors: ['red'] });
+    expect(cleanCustomRose({ name: 'Бабината роза', classId: 'shrub', colors: [], description: ' От село. ' }))
+      .toEqual({ name: 'Бабината роза', classId: 'shrub', colors: [], description: 'От село.' });
+  });
+
+  it('are found by every word of their name, in any case and without accents', () => {
+    expect(nameMatches('Бабината роза', 'роза')).toBe(true);
+    expect(nameMatches('Бабината роза', 'РОЗА баб')).toBe(true);
+    expect(nameMatches('Rosé de Provence', 'rose')).toBe(true);
+    expect(nameMatches('Бабината роза', 'лале')).toBe(false);
+    expect(nameMatches('Бабината роза', '')).toBe(true);
   });
 });

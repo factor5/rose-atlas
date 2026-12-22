@@ -53,9 +53,20 @@ service cloud.firestore {
         allow create, update: if owner() && validEntry(list, entryId);
       }
 
-      // Custom roses get their field checks with the pull request that adds them (accounts-and-lists, PR 4).
+      // Her own roses: users/{uid}/customRoses/{id}, a name and optional class, colours and description.
+      function validCustomRose(id) {
+        let d = request.resource.data;
+        return id.size() <= 100
+          && d.keys().hasOnly(['name', 'classId', 'colors', 'description', 'createdAt', 'updatedAt'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 100
+          && optionalText(d, 'classId', 100) && optionalText(d, 'description', 1000)
+          && (!('colors' in d) || (d.colors is list && d.colors.size() <= 20))
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
       match /customRoses/{id} {
-        allow read, write: if owner();
+        allow read, delete: if owner();
+        allow create, update: if owner() && validCustomRose(id);
       }
     }
   }
