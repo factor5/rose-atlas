@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Розов атлас: personal data (docs/specs/accounts-and-lists.md, docs/plan.md "Firestore structure and security").
+// Розов атлас: personal data (docs/specs/accounts-and-lists.md, docs/specs/notes.md, docs/plan.md "Firestore structure and security").
 // Only accounts with a hand-made allowed/{email} document, created in the Firebase console and never in the
 // repo, may use the app, and each only under users/{their own uid}. Deploy by hand:
 //   npx firebase deploy --only firestore:rules
@@ -67,6 +67,26 @@ service cloud.firestore {
       match /customRoses/{id} {
         allow read, delete: if owner();
         allow create, update: if owner() && validCustomRose(id);
+      }
+
+      // Notes (docs/specs/notes.md): users/{uid}/notes/{id}, on a catalogue rose or her own, with a day, a type
+      // tag and text. Photos (at most 4, under her own folder) come with milestone 5's second part.
+      function validNote(id) {
+        let d = request.resource.data;
+        return id.size() <= 100
+          && d.keys().hasOnly(['roseId', 'customRoseId', 'date', 'type', 'text', 'photos', 'createdAt', 'updatedAt'])
+          && (('roseId' in d && !('customRoseId' in d) && d.roseId is string && d.roseId.size() <= 100)
+            || ('customRoseId' in d && !('roseId' in d) && d.customRoseId is string && d.customRoseId.size() <= 100))
+          && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && d.type in ['planted', 'pruned', 'fed', 'sprayed', 'firstBloom', 'problem', 'other']
+          && d.text is string && d.text.size() <= 5000
+          && (!('photos' in d) || (d.photos is list && d.photos.size() <= 4))
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      match /notes/{id} {
+        allow read, delete: if owner();
+        allow create, update: if owner() && validNote(id);
       }
     }
   }

@@ -267,3 +267,66 @@ describe('her own roses', () => {
     await expect.poll(() => lists(laptop, id)).toEqual(['favourites']);
   });
 });
+
+describe('notes', () => {
+  const pruned = { date: '2026-03-20', type: 'pruned', text: 'Резитба до третото око.' } as const;
+  const notesOf = (watch: ListsWatch, roseId: string) => watch.notes().filter((n) => n.roseId === roseId);
+
+  it('are added to a rose, at once on the device and soon after on the other one', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.addNote('peace', pruned);
+    expect(notesOf(phone, 'peace')).toEqual([expect.objectContaining({ id, roseId: 'peace', ...pruned })]);
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([expect.objectContaining({ id, ...pruned })]);
+  });
+
+  it('are written on any rose, in a list or not', async () => {
+    const [phone] = await twoDevices();
+    phone.addNote('iceberg', pruned);
+    expect(lists(phone, 'iceberg')).toEqual([]);
+    expect(notesOf(phone, 'iceberg')).toHaveLength(1);
+  });
+
+  it('are edited', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.addNote('peace', pruned);
+    expect(phone.editNote(id, { date: '2026-09-01', type: 'fed', text: 'Есенно торене.' })).toBe(true);
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([
+      expect.objectContaining({ id, date: '2026-09-01', type: 'fed', text: 'Есенно торене.' }),
+    ]);
+    expect(phone.editNote('no-such-note', pruned)).toBe(false);
+  });
+
+  it('are deleted, and undo brings them back', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.addNote('peace', pruned);
+    const undo = phone.deleteNote(id);
+    expect(notesOf(phone, 'peace')).toEqual([]);
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([]);
+    undo?.();
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual([expect.objectContaining({ id, ...pruned })]);
+    expect(phone.deleteNote('no-such-note')).toBeNull();
+  });
+
+  it('stay when the rose leaves My roses or moves to the Wish list', async () => {
+    const [phone, laptop] = await twoDevices();
+    phone.add('mine', 'peace');
+    phone.addNote('peace', pruned);
+    phone.add('wish', 'peace');
+    phone.remove('wish', 'peace');
+    expect(notesOf(phone, 'peace')).toHaveLength(1);
+    await expect.poll(() => notesOf(laptop, 'peace')).toHaveLength(1);
+  });
+
+  it("of her own rose go with it, from its page or its last list, and undo brings them back", async () => {
+    const [phone, laptop] = await twoDevices();
+    const roseId = phone.createCustom({ name: 'Бабината роза', colors: [] }, 'favourites');
+    phone.addNote(roseId, pruned);
+    const change = phone.remove('favourites', roseId);
+    expect(notesOf(phone, roseId)).toEqual([]);
+    await expect.poll(() => notesOf(laptop, roseId)).toEqual([]);
+    change?.undo();
+    await expect.poll(() => notesOf(laptop, roseId)).toHaveLength(1);
+    expect(phone.deleteCustom(roseId)).toBe(true);
+    await expect.poll(() => notesOf(laptop, roseId)).toEqual([]);
+  });
+});

@@ -1,9 +1,11 @@
 <script module lang="ts">
-  import { perList, type ListName, type ListSort } from '../lib/user/lists';
+  import { LIST_NAMES, perList, type ListName, type ListSort } from '../lib/user/lists';
 
-  // The chosen segment, and each list's search and sort, are kept while the app is open
-  // (docs/specs/accounts-and-lists.md).
-  let segment: ListName = $state('mine');
+  // The chosen segment (a list, or Дневник), and each list's search and sort, are kept while the app is open
+  // (docs/specs/accounts-and-lists.md, docs/specs/notes.md).
+  type Segment = ListName | 'journal';
+  const SEGMENTS: readonly Segment[] = [...LIST_NAMES, 'journal'];
+  let segment: Segment = $state('mine');
   const views = $state(perList((): { text: string; sort: ListSort } => ({ text: '', sort: 'added' })));
 </script>
 
@@ -11,10 +13,12 @@
   // Градина: Имам я, Искам я and Любими as the catalogue's cards, each with a search (the catalogue's, over the
   // roses in the list; her own roses by name) and a sort (newest first by default; Искам я also by priority),
   // and each rose's page, with the list's fields, at #/garden/<rose-id> (#/garden/custom-<id> for her own).
-  // "Добави роза" adds her own rose. Signed out, one sentence and "Влез с Google".
+  // "Добави роза" adds her own rose. The fourth segment, Дневник, is the timeline of her notes. Signed out, one
+  // sentence and "Влез с Google".
   import CustomRoseDetail from './CustomRoseDetail.svelte';
   import CustomRoseSheet from '../components/CustomRoseSheet.svelte';
   import EmptyState from '../components/EmptyState.svelte';
+  import Journal from '../components/Journal.svelte';
   import Icon from '../components/Icon.svelte';
   import RoseCard from '../components/RoseCard.svelte';
   import SignInButton from '../components/SignInButton.svelte';
@@ -22,7 +26,7 @@
   import { t } from '../lib/i18n';
   import { hashForRose, hashForTab } from '../lib/tabs';
   import { loadCatalogue, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
-  import { LIST_NAMES, LIST_SORTS, customRoseIdOf, nameMatches, sortEntries, type CustomRose } from '../lib/user/lists';
+  import { LIST_SORTS, customRoseIdOf, nameMatches, sortEntries, type CustomRose } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { session } from '../lib/user/session.svelte';
 
@@ -43,12 +47,14 @@
   $effect(() => {
     if (isCustom && !customRose && userLists.ready) location.replace(hashForTab('garden'));
   });
-  const view = $derived(views[segment]);
-  const sorts = $derived(LIST_SORTS.filter((sort) => sort !== 'priority' || segment === 'wish'));
+  /** The list shown; Имам я behind Дневник, so the lists' code always has one. */
+  const list: ListName = $derived(segment === 'journal' ? 'mine' : segment);
+  const view = $derived(views[list]);
+  const sorts = $derived(LIST_SORTS.filter((sort) => sort !== 'priority' || list === 'wish'));
   // A list's roses that are in the catalogue or her own, found by the catalogue's search (her own by name) and in
   // the chosen order.
   const inList: ReadonlyMap<string, Rose | CustomRose> = $derived(
-    new Map(userLists.entries(segment).flatMap((entry) => {
+    new Map(userLists.entries(list).flatMap((entry) => {
       const r = cat?.rose(entry.roseId) ?? userLists.customRose(entry.roseId);
       return r ? [[entry.roseId, r] as const] : [];
     })),
@@ -56,7 +62,7 @@
   const roses = $derived.by(() => {
     const found = cat?.search(view.text);
     const matches = (r: Rose | CustomRose) => !found || ('fragrance' in r ? found.has(r.id) : nameMatches(r.name, view.text));
-    const entries = userLists.entries(segment).filter((entry) => inList.has(entry.roseId) && matches(inList.get(entry.roseId)!));
+    const entries = userLists.entries(list).filter((entry) => inList.has(entry.roseId) && matches(inList.get(entry.roseId)!));
     return sortEntries(entries, view.sort, (entry) => inList.get(entry.roseId)!.name).map((entry) => inList.get(entry.roseId)!);
   });
 </script>
@@ -74,8 +80,10 @@
   <h1>{t('garden.title')}</h1>
   {#if session.status === 'signed-in'}
     <div class="segmented" role="radiogroup" aria-label={t('garden.lists')}>
-      {#each LIST_NAMES as list (list)}
-        <button type="button" role="radio" aria-checked={segment === list} onclick={() => (segment = list)}>{t(`lists.${list}`)}</button>
+      {#each SEGMENTS as s (s)}
+        <button type="button" role="radio" aria-checked={segment === s} onclick={() => (segment = s)}>
+          {t(s === 'journal' ? 'garden.journal' : `lists.${s}`)}
+        </button>
       {/each}
     </div>
   {/if}
@@ -86,9 +94,11 @@
     </EmptyState>
   {:else if failed}
     <EmptyState text={t('catalogue.error')} />
+  {:else if cat && userLists.ready && segment === 'journal'}
+    <Journal {cat} />
   {:else if cat && userLists.ready}
     <button type="button" class="add" onclick={() => (adding = true)}><Icon name="plus" size={20} />{t('garden.addCustom')}</button>
-    {#if adding}<CustomRoseSheet {cat} list={segment} onclose={() => (adding = false)} />{/if}
+    {#if adding}<CustomRoseSheet {cat} {list} onclose={() => (adding = false)} />{/if}
     {#if inList.size}
       <div class="bar">
         <label class="search">
@@ -113,7 +123,7 @@
         <EmptyState text={t('garden.none')} />
       {/if}
     {:else}
-      <EmptyState text={t(`garden.empty.${segment}`)}>
+      <EmptyState text={t(`garden.empty.${list}`)}>
         <a class="browse" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
       </EmptyState>
     {/if}
@@ -123,7 +133,7 @@
 <style>
   .segmented {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: 12px;
     padding: 4px;
     gap: 4px;

@@ -4,7 +4,9 @@
 // goes to the server when it can: Firestore's offline cache keeps it until the network returns, so writes are
 // never awaited. A move between Wish list and My roses is one batch, so the two never both hold a rose. A field
 // edit updates only the fields it names, so edits from two devices to different fields both stay. Her own rose
-// lives only in her lists: taking it out of its last list deletes it in the same batch.
+// lives only in her lists: taking it out of its last list deletes it in the same batch, with its notes.
+// Notes (docs/specs/notes.md) are in users/{uid}/notes, one document per note, and belong to a rose, not to a
+// list entry: they stay when a catalogue rose leaves its lists.
 import {
   Timestamp,
   collection,
@@ -20,6 +22,7 @@ import {
   FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
+import { isNoteType, type Note, type NoteFields } from './notes';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -39,6 +42,8 @@ export interface ListsWatch {
   ready: Promise<void>;
   state(): ListsState;
   customRoses(): CustomRoses;
+  /** All her notes, in no particular order. */
+  notes(): readonly Note[];
   /**
    * Adds a rose to a list with its first `fields`, moving it out of the other of Wish list and My roses (whose
    * fields go with it); null if it is there already.
@@ -54,19 +59,26 @@ export interface ListsWatch {
   editCustom(roseId: string, rose: CustomRoseFields): boolean;
   /** Deletes her own rose and takes it out of every list; false if there is no such rose. */
   deleteCustom(roseId: string): boolean;
+  /** Writes a note on a rose (in a list or not); returns the note's id. */
+  addNote(roseId: string, fields: NoteFields): string;
+  /** Replaces a note's date, type and text; false if there is no such note. */
+  editNote(noteId: string, fields: NoteFields): boolean;
+  /** Deletes a note; returns its undo, or null if there is no such note. */
+  deleteNote(noteId: string): (() => void) | null;
   stop(): void;
 }
 
 const CUSTOM_ROSES = 'customRoses';
-type Store = ListName | typeof CUSTOM_ROSES;
-const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES];
+const NOTES = 'notes';
+type Store = ListName | typeof CUSTOM_ROSES | typeof NOTES;
+const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES, NOTES];
 
 /**
  * One document to set (to `local` on the device, `remote` on the server) or delete (null); with `update`, only
  * the fields in `remote` change on the server.
  */
 interface Write {
-  /** A list, or her own roses. */
+  /** A list, her own roses, or the notes. */
   store: Store;
   id: string;
   local: DocumentData | null;
@@ -95,14 +107,25 @@ function customRoseOf(customRoseId: string, data: DocumentData): CustomRose | un
   };
 }
 
+/** A note as the screens see it, or undefined when the document is not one. */
+function noteOf(id: string, data: DocumentData): Note | undefined {
+  const roseId = typeof data.roseId === 'string' ? data.roseId
+    : typeof data.customRoseId === 'string' ? customEntryId(data.customRoseId) : undefined;
+  if (!roseId || typeof data.date !== 'string' || typeof data.text !== 'string' || !isNoteType(data.type)) return undefined;
+  return { id, roseId, date: data.date, type: data.type, text: data.text, createdAt: millis(data.createdAt) };
+}
+
 export function watchLists(
-  db: Firestore, uid: string, onChange?: (state: ListsState, customRoses: CustomRoses) => void,
+  db: Firestore, uid: string, onChange?: (state: ListsState, customRoses: CustomRoses, notes: readonly Note[]) => void,
 ): ListsWatch {
-  const raw: Record<Store, Map<string, DocumentData>> = { ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map() };
+  const raw: Record<Store, Map<string, DocumentData>> = {
+    ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(),
+  };
   let state = emptyLists();
   let custom: CustomRoses = new Map();
+  let notes: readonly Note[] = [];
   const collectionOf = (store: Store) =>
-    store === CUSTOM_ROSES ? collection(db, 'users', uid, CUSTOM_ROSES) : collection(db, 'users', uid, 'lists', store, 'entries');
+    store === CUSTOM_ROSES || store === NOTES ? collection(db, 'users', uid, store) : collection(db, 'users', uid, 'lists', store, 'entries');
 
   function publish() {
     state = emptyLists();
@@ -125,7 +148,8 @@ export function watchLists(
       const rose = customRoseOf(id, data);
       return rose ? [[rose.id, rose] as const] : [];
     }));
-    onChange?.(state, custom);
+    notes = [...raw[NOTES]].flatMap(([id, data]) => noteOf(id, data) ?? []);
+    onChange?.(state, custom, notes);
   }
 
   let settle: { resolve: () => void; reject: (e: unknown) => void };
@@ -188,10 +212,18 @@ export function watchLists(
     remote: { ...fields, ...entryFor(roseId), addedAt: serverTimestamp() },
   });
 
+  /** Deletes of her own rose's notes, to go in the same batch as the rose. */
+  const notesOfCustom = (customRoseId: string): Write[] =>
+    [...raw[NOTES]].filter(([, data]) => data.customRoseId === customRoseId)
+      .map(([id]): Write => ({ store: NOTES, id, local: null, remote: null }));
+
+  const noteData = (fields: NoteFields) => ({ date: fields.date, type: fields.type, text: fields.text });
+
   return {
     ready,
     state: () => state,
     customRoses: () => custom,
+    notes: () => notes,
     add(list, roseId, fields = {}) {
       if (raw[list].has(roseId)) return null;
       const writes: Write[] = [newEntry(list, roseId, fields)];
@@ -213,6 +245,10 @@ export function watchLists(
       if (customRoseId !== null && raw[CUSTOM_ROSES].has(customRoseId) && onlyIn((other) => raw[other].has(roseId), list)) {
         writes.push({ store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null });
         before.push(keep(CUSTOM_ROSES, customRoseId));
+        for (const write of notesOfCustom(customRoseId)) {
+          writes.push(write);
+          before.push(keep(NOTES, write.id));
+        }
       }
       return change(list, 'removed', writes, before);
     },
@@ -250,8 +286,43 @@ export function watchLists(
       apply([
         { store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null },
         ...LIST_NAMES.filter((list) => raw[list].has(roseId)).map((list): Write => ({ store: list, id: roseId, local: null, remote: null })),
+        ...notesOfCustom(customRoseId),
       ]);
       return true;
+    },
+    addNote(roseId, fields) {
+      const id = doc(collectionOf(NOTES)).id;
+      const data = { ...entryFor(roseId), ...noteData(fields) };
+      apply([{
+        store: NOTES,
+        id,
+        local: { ...data, createdAt: Timestamp.now(), updatedAt: Timestamp.now() },
+        remote: { ...data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() },
+      }]);
+      return id;
+    },
+    editNote(noteId, fields) {
+      const before = raw[NOTES].get(noteId);
+      if (!before) return false;
+      apply([{
+        store: NOTES,
+        id: noteId,
+        local: { ...before, ...noteData(fields), updatedAt: Timestamp.now() },
+        remote: { ...noteData(fields), updatedAt: serverTimestamp() },
+        update: true,
+      }]);
+      return true;
+    },
+    deleteNote(noteId) {
+      if (!raw[NOTES].has(noteId)) return null;
+      const before = keep(NOTES, noteId);
+      apply([{ store: NOTES, id: noteId, local: null, remote: null }]);
+      let undone = false;
+      return () => {
+        if (undone) return;
+        undone = true;
+        apply([before]);
+      };
     },
     edit(list, roseId, edit) {
       const before = raw[list].get(roseId);
