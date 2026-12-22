@@ -19,16 +19,12 @@
   let sheetOpen = $state(false);
 
   // The search and sort live in the session, so they are still there after opening a rose.
-  let text = $state(catalogueSession.text);
-  let sort = $state(catalogueSession.sort);
-  const results = $derived(cat?.query({ text, sort }) ?? []);
-  $effect(() => {
-    catalogueSession.text = text;
-    catalogueSession.sort = sort;
-  });
+  const query = $state(catalogueSession.query);
+  catalogueSession.query = query;
+  const results = $derived(cat?.query(query) ?? []);
 
   function showAll() {
-    text = '';
+    query.text = '';
   }
 
   loadCatalogue().then((c) => (cat = c), () => (failed = true));
@@ -72,7 +68,7 @@
   <div class="bar">
     <label class="search">
       <Icon name="search" size={20} />
-      <input type="search" bind:value={text} aria-label={t('catalogue.search')} placeholder={t('catalogue.searchHint')}
+      <input type="search" bind:value={query.text} aria-label={t('catalogue.search')} placeholder={t('catalogue.searchHint')}
         autocomplete="off" spellcheck="false" enterkeyhint="search" />
     </label>
     <div class="chips">
@@ -93,7 +89,7 @@
     <p class="center"><button type="button" class="clear" onclick={showAll}>{t('catalogue.showAll')}</button></p>
   {/if}
   {#if sheetOpen}
-    <FilterSheet bind:sort count={results.length} onclose={() => (sheetOpen = false)} />
+    <FilterSheet bind:sort={query.sort} count={results.length} onclose={() => (sheetOpen = false)} />
   {/if}
   {#if scrolled}
     <button type="button" class="top" aria-label={t('catalogue.toTop')} onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
@@ -157,7 +153,7 @@
     flex: none;
     align-items: center;
     gap: 6px;
-    min-height: 40px;
+    min-height: var(--touch);
     padding: 0 14px;
     border: 1px solid var(--line);
     border-radius: 999px;

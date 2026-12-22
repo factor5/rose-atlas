@@ -97,11 +97,11 @@ function searchIndex(roses: Rose[], breederName: (id: string) => string | undefi
 }
 
 const plural = new Intl.PluralRules('bg-BG');
-const count = new Intl.NumberFormat('bg-BG');
+const countFormat = new Intl.NumberFormat('bg-BG');
 
 /** "1 роза", "12 рози". */
 export function countLabel(n: number): string {
-  return t(plural.select(n) === 'one' ? 'catalogue.count.one' : 'catalogue.count.other', { count: count.format(n) });
+  return t(plural.select(n) === 'one' ? 'catalogue.count.one' : 'catalogue.count.other', { count: countFormat.format(n) });
 }
 
 let loading: Promise<CatalogueIndex> | undefined;
