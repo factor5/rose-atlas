@@ -2,7 +2,7 @@
   // Line icons drawn for this app (stroke only, 24 px grid).
   type Name =
     | 'discover' | 'catalogue' | 'garden' | 'guides' | 'profile'
-    | 'heart' | 'plus' | 'back' | 'close' | 'scent' | 'up' | 'star' | 'check';
+    | 'heart' | 'plus' | 'back' | 'close' | 'scent' | 'up' | 'star' | 'check' | 'filter' | 'search';
   let { name, size = 24 }: { name: Name; size?: number } = $props();
 </script>
 
@@ -43,6 +43,13 @@
     <path d="M12 19V5M6 11l6-6 6 6" />
   {:else if name === 'star'}
     <path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" />
+  {:else if name === 'filter'}
+    <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+    <circle cx="16" cy="7" r="2" />
+    <circle cx="10" cy="17" r="2" />
+  {:else if name === 'search'}
+    <circle cx="11" cy="11" r="6" />
+    <path d="M15.5 15.5L20 20" />
   {:else if name === 'check'}
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   {/if}

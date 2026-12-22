@@ -1,15 +1,28 @@
 // The catalogue store: loads public/data/catalogue.json once (the data build has already checked it)
-// and answers what the screens ask: roses in name order, a rose, its photos, its facts in Bulgarian.
-// Screens never read the JSON themselves (docs/specs/catalogue-ui.md).
+// and answers what the screens ask: roses in name order, search and sort, a rose, its photos, its facts
+// in Bulgarian. Screens never read the JSON themselves (docs/specs/catalogue-ui.md).
+import MiniSearch from 'minisearch';
 import { t, type TextKey } from '../i18n.ts';
 import type { Catalogue, Image, Rose } from './schema.ts';
 
 export type { Image as Photo, Rose } from './schema.ts';
 type Named = { id: string; name: string };
 
+/** By name (Bulgarian collation of the Latin names), by year (oldest first), by fragrance (strongest first). */
+export const sortKeys = ['name', 'year', 'fragrance'] as const;
+export type SortKey = (typeof sortKeys)[number];
+
+export interface CatalogueQuery {
+  /** What she typed in the search field; empty for every rose. */
+  text: string;
+  sort: SortKey;
+}
+
 export interface CatalogueIndex {
   /** Every rose, by name in Bulgarian collation. */
   roses: Rose[];
+  /** The roses that match the search, in the chosen order. */
+  query(q: CatalogueQuery): Rose[];
   rose(id: string): Rose | undefined;
   /** A rose's photos in the curated order; the first one is its card photo. */
   photos(roseId: string): Image[];
@@ -30,8 +43,21 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
   const breeders = byId(cat.breeders);
   const awards = byId(cat.awards);
   const colors = byId(cat.colors);
+  const byName = [...cat.roses].sort((a, b) => nameCollator.compare(a.name, b.name));
+  const sorted: Record<SortKey, Rose[]> = {
+    name: byName,
+    // Array.sort is stable, so roses that tie stay in name order.
+    year: [...byName].sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity)),
+    fragrance: [...byName].sort((a, b) => b.fragrance - a.fragrance),
+  };
+  const search = searchIndex(cat.roses, (id) => breeders.get(id)?.name);
   return {
-    roses: [...cat.roses].sort((a, b) => nameCollator.compare(a.name, b.name)),
+    roses: byName,
+    query: ({ text, sort }) => {
+      if (!text.trim()) return sorted[sort];
+      const found = new Set(search.search(text).map((hit) => hit.id as string));
+      return sorted[sort].filter((r) => found.has(r.id));
+    },
     rose: (id) => roses.get(id),
     photos: (roseId) => (roses.get(roseId)?.imageIds ?? []).flatMap((id) => images.get(id) ?? []),
     className: (id) => classes.get(id)?.name ?? id,
@@ -39,6 +65,43 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
     award: (id) => awards.get(id),
     color: (id) => colors.get(id),
   };
+}
+
+// ---- Search ----
+
+/** Lower case, without accents, so "Zéphirine" and "zephirine", "Пиер" and "пиер" are the same word. */
+const plain = (term: string) => term.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+const searchFields = ['name', 'registrationName', 'synonyms', 'bgNames', 'breeder', 'description'] as const;
+
+function searchIndex(roses: Rose[], breederName: (id: string) => string | undefined) {
+  const index = new MiniSearch<Rose>({
+    fields: [...searchFields],
+    extractField: (rose, field) => {
+      if (field === 'id') return rose.id;
+      if (field === 'breeder') return rose.breederId ? (breederName(rose.breederId) ?? '') : '';
+      const value = rose[field as keyof Rose];
+      return Array.isArray(value) ? value.join(' ') : String(value ?? '');
+    },
+    processTerm: plain,
+    searchOptions: {
+      boost: { name: 3, bgNames: 3, synonyms: 2, registrationName: 2, breeder: 1.5 },
+      combineWith: 'AND',
+      prefix: true,
+      // A slip of one letter in longer words; short words must be typed as they are.
+      fuzzy: (term) => (term.length >= 5 ? 0.2 : false),
+    },
+  });
+  index.addAll(roses);
+  return index;
+}
+
+const plural = new Intl.PluralRules('bg-BG');
+const count = new Intl.NumberFormat('bg-BG');
+
+/** "1 роза", "12 рози". */
+export function countLabel(n: number): string {
+  return t(plural.select(n) === 'one' ? 'catalogue.count.one' : 'catalogue.count.other', { count: count.format(n) });
 }
 
 let loading: Promise<CatalogueIndex> | undefined;

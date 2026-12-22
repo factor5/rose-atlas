@@ -95,3 +95,32 @@ When('докосна неактивния бутон {текст}', async ({ pag
 When('докосна неактивния бутон {текст} на розата {текст}', async ({ page }, name: string, roseName: string) => {
   await rose(page, roseName).getByRole('button', { name, exact: true }).click({ force: true });
 });
+
+// ---- Search and sort ----
+
+const searchField = (page: Page) => page.getByRole('searchbox', { name: 'Търси роза' });
+
+When('напиша {текст} в търсенето', async ({ page }, text: string) => {
+  await searchField(page).fill(text);
+});
+
+Then('сред розите е {текст}', async ({ page }, name: string) => {
+  await expect(rose(page, name)).toHaveCount(1);
+});
+
+Then('търсенето е празно', async ({ page }) => {
+  await expect(searchField(page)).toHaveValue('');
+});
+
+Then('в търсенето пише {текст}', async ({ page }, text: string) => {
+  await expect(searchField(page)).toHaveValue(text);
+});
+
+Then('последната роза е {текст}', async ({ page }, name: string) => {
+  await expect(roses(page).last().getByRole('heading')).toHaveText(name);
+});
+
+// A choice in the filter sheet, tapped by its label as a person does.
+When('избера {текст}', async ({ page }, label: string) => {
+  await page.getByRole('dialog', { name: 'Филтри' }).getByText(label, { exact: true }).click();
+});
