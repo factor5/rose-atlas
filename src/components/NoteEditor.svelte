@@ -6,6 +6,7 @@
   import { onMount } from 'svelte';
   import Icon from './Icon.svelte';
   import { t } from '../lib/i18n';
+  import { openPicker } from '../lib/picker';
   import { prompts } from '../lib/prompts.svelte';
   import type { RoseRef } from '../lib/user/list-actions';
   import { formatDate, localDate } from '../lib/user/lists';
@@ -70,15 +71,6 @@
     close();
     const undo = await userLists.deleteNote(note.id);
     if (undo) prompts.showToast(t('notes.deleted'), undo);
-  }
-
-  // A tap anywhere on the field opens the picker; on a computer a click opens only the part it lands on.
-  function openPicker(e: MouseEvent) {
-    try {
-      (e.currentTarget as HTMLInputElement).showPicker();
-    } catch {
-      // Not offered by this browser: the field still takes typing.
-    }
   }
 </script>
 

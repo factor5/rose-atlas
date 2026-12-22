@@ -3,7 +3,7 @@
 // asks first, since its planting date, place and source go with it; its notes stay (docs/specs/notes.md). Her
 // own rose leaving its last list is deleted with it, and with its notes: if it has any, that asks first from
 // any list. Deleting her own rose from its page asks first.
-import { t } from '../i18n';
+import { t, type TextKey } from '../i18n';
 import { prompts } from '../prompts.svelte';
 import { userLists } from './lists.svelte';
 import { session } from './session.svelte';
@@ -39,15 +39,20 @@ async function add(list: ListName, rose: RoseRef): Promise<void> {
 }
 
 async function remove(list: ListName, rose: RoseRef): Promise<void> {
-  const last = userLists.isLastList(list, rose.id);
-  const confirmed = last && userLists.hasNotes(rose.id) ? 'custom.confirmDeleteNotes'
-    : list === 'mine' ? (last ? 'lists.confirmRemoveMineLast' : 'lists.confirmRemoveMine') : null;
-  const answer = t(confirmed === 'custom.confirmDeleteNotes' ? 'custom.delete' : 'lists.remove');
-  if (confirmed && !(await prompts.confirm(t(confirmed, { name: rose.name }), answer))) return;
+  const question = removalQuestion(list, rose.id);
+  if (question && !(await prompts.confirm(t(question.text, { name: rose.name }), t(question.answer)))) return;
   const change = await userLists.remove(list, rose.id);
   if (!change) return;
   // A confirmed removal has nothing to undo.
-  prompts.showToast(t('lists.removed'), confirmed ? undefined : change.undo);
+  prompts.showToast(t('lists.removed'), question ? undefined : change.undo);
+}
+
+/** What to ask before taking a rose out of a list, if anything: the question and the button that does it. */
+function removalQuestion(list: ListName, roseId: string): { text: TextKey; answer: TextKey } | null {
+  const last = userLists.isLastList(list, roseId);
+  if (last && userLists.hasNotes(roseId)) return { text: 'custom.confirmDeleteNotes', answer: 'custom.delete' };
+  if (list !== 'mine') return null;
+  return { text: last ? 'lists.confirmRemoveMineLast' : 'lists.confirmRemoveMine', answer: 'lists.remove' };
 }
 
 export const addTo = inTurn(add);

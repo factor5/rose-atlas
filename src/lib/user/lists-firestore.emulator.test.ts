@@ -296,6 +296,17 @@ describe('notes', () => {
     expect(phone.editNote('no-such-note', pruned)).toBe(false);
   });
 
+  it('edited on two devices keep both, when each changed a different field', async () => {
+    const [phone, laptop] = await twoDevices();
+    const id = phone.addNote('peace', pruned);
+    await expect.poll(() => notesOf(laptop, 'peace')).toHaveLength(1);
+    phone.editNote(id, { ...pruned, type: 'problem' });
+    laptop.editNote(id, { ...pruned, text: 'Листни въшки.' });
+    const both = [expect.objectContaining({ type: 'problem', text: 'Листни въшки.' })];
+    await expect.poll(() => notesOf(phone, 'peace')).toEqual(both);
+    await expect.poll(() => notesOf(laptop, 'peace')).toEqual(both);
+  });
+
   it('are deleted, and undo brings them back', async () => {
     const [phone, laptop] = await twoDevices();
     const id = phone.addNote('peace', pruned);
