@@ -48,17 +48,20 @@ export const isNoteType = (value: unknown): value is NoteType => (NOTE_TYPES as 
  */
 export function cleanNote(fields: NoteFields): NoteFields | null {
   const text = fields.text.trim().slice(0, MAX_NOTE_TEXT);
-  const photos = fields.photos.slice(0, MAX_NOTE_PHOTOS).map(({ path, width, height }) => ({ path, width, height }));
+  const photos = fields.photos.slice(0, MAX_NOTE_PHOTOS).map(photoRecord);
   if (!text && !photos.length) return null;
   return { date: fields.date, type: fields.type, text, photos };
 }
+
+/** Just a photo's record, as stored: its path and size. */
+export const photoRecord = ({ path, width, height }: NotePhoto): NotePhoto => ({ path, width, height });
 
 /** The photos of a note document, leaving out anything that is not one. */
 export function photosOf(value: unknown): NotePhoto[] {
   if (!Array.isArray(value)) return [];
   return value.filter((p): p is NotePhoto =>
     typeof p === 'object' && p !== null && typeof p.path === 'string' && typeof p.width === 'number' && typeof p.height === 'number')
-    .map(({ path, width, height }) => ({ path, width, height }));
+    .map(photoRecord);
 }
 
 /** Notes by their day, the latest first (so future-dated ones are on top); on the same day the later written first. */
