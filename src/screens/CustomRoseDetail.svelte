@@ -14,7 +14,6 @@
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { deleteCustomRose } from '../lib/user/list-actions';
   import type { CustomRose } from '../lib/user/lists';
-  import { userLists } from '../lib/user/lists.svelte';
 
   let { rose, cat }: { rose: CustomRose; cat: CatalogueIndex } = $props();
 
@@ -40,7 +39,7 @@
 
 <ListButtons {rose} />
 <ListFields {rose} />
-{#if !userLists.has('mine', rose.id)}<MyPhotos {rose} />{/if}
+<MyPhotos {rose} />
 <RoseNotes {rose} />
 
 <section class="about" aria-labelledby="custom-about">

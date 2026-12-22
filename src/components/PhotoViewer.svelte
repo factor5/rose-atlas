@@ -19,8 +19,8 @@
     name: string;
     start: number;
     onclose: (index: number) => void;
-    /** Deletes the photo shown; the viewer closes first. */
-    ondelete?: (index: number) => void;
+    /** Deletes the photo shown, by its id; the viewer closes first. */
+    ondelete?: (id: string) => void;
   } = $props();
 
   let dialog: HTMLDialogElement | undefined = $state();
@@ -61,9 +61,9 @@
   }
 
   function remove() {
-    const index = current;
+    const id = photos[current]?.id;
     close();
-    ondelete?.(index);
+    if (id !== undefined) ondelete?.(id);
   }
 
   function onscroll() {

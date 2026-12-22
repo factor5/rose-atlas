@@ -7,7 +7,7 @@ import {
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
-import { newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields } from './notes';
+import { newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 import type { PendingPhoto } from './photo-queue';
 import { userPhotos } from './photos.svelte';
 
@@ -154,7 +154,7 @@ class UserLists {
 
   /** The files of a rose's photos, in its notes and its gallery. */
   #photoPathsOf(roseId: string): string[] {
-    return [...this.notesOf(roseId).flatMap((note) => note.photos), ...this.photosOf(roseId)].map((photo) => photo.path);
+    return [...this.notesOf(roseId).flatMap((note) => note.photos), ...this.galleryOf(roseId)].map((photo) => photo.path);
   }
 
   /** A rose's notes, the latest day first. */
@@ -168,7 +168,7 @@ class UserLists {
   }
 
   /** A rose's "Мои снимки", the last added first. */
-  photosOf(roseId: string): GalleryPhoto[] {
+  galleryOf(roseId: string): GalleryPhoto[] {
     return this.photos.filter((photo) => photo.roseId === roseId);
   }
 
@@ -178,27 +178,25 @@ class UserLists {
   }
 
   /**
-   * Adds photos to a rose's gallery: each file is kept on the device and uploaded when there is network, while
+   * Adds a photo to a rose's gallery: the file is kept on the device and uploaded when there is network, while
    * its record is written at once. Only while the rose is in Имам я; false otherwise.
    */
-  async addPhotos(roseId: string, files: readonly (NewPhotoFile & { width: number; height: number })[]): Promise<boolean> {
+  async addPhoto(roseId: string, { path, blob, width, height }: NewPhotoFile & NotePhoto): Promise<boolean> {
     const watch = await this.#ready;
     if (!watch || !this.has('mine', roseId)) return false;
-    for (const { path, blob, width, height } of files) {
-      userPhotos.add(path, blob);
-      watch.addPhoto(roseId, { path, width, height });
-    }
+    userPhotos.add(path, blob);
+    watch.addPhoto(roseId, { path, width, height });
     return true;
   }
 
   /**
    * Deletes a gallery photo; returns its undo, and `settle` to call once the undo has gone unused, which deletes
-   * its file. Null if there was no such photo.
+   * its file. Only while the rose is in Имам я; null otherwise, or if there was no such photo.
    */
   async deletePhoto(photoId: string): Promise<Deletion | null> {
     const watch = await this.#ready;
     const photo = this.photos.find((p) => p.id === photoId);
-    const undo = photo ? watch?.deletePhoto(photoId) : null;
+    const undo = photo && this.has('mine', photo.roseId) ? watch?.deletePhoto(photoId) : null;
     if (!photo || !undo) return null;
     return withSettle(undo, [photo.path]);
   }

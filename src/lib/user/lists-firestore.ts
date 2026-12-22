@@ -4,7 +4,7 @@
 // goes to the server when it can: Firestore's offline cache keeps it until the network returns, so writes are
 // never awaited. A move between Wish list and My roses is one batch, so the two never both hold a rose. A field
 // edit updates only the fields it names, so edits from two devices to different fields both stay. Her own rose
-// lives only in her lists: taking it out of its last list deletes it in the same batch, with its notes.
+// lives only in her lists: taking it out of its last list deletes it in the same batch, with its notes and gallery.
 // Notes (docs/specs/notes.md) are in users/{uid}/notes, one document per note, and belong to a rose, not to a
 // list entry: they stay when a catalogue rose leaves its lists. The "Мои снимки" gallery is in users/{uid}/photos,
 // one document per photo, and stays with the rose in the same way.
@@ -243,7 +243,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
   });
 
   /** Deletes of her own rose's notes and gallery photos, to go in the same batch as the rose. */
-  const notesOfCustom = (customRoseId: string): Write[] =>
+  const recordsOfCustom = (customRoseId: string): Write[] =>
     ([NOTES, PHOTOS] as const).flatMap((store) => [...raw[store]].filter(([, data]) => data.customRoseId === customRoseId)
       .map(([id]): Write => ({ store, id, local: null, remote: null })));
 
@@ -294,7 +294,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       if (customRoseId !== null && raw[CUSTOM_ROSES].has(customRoseId) && onlyIn((other) => raw[other].has(roseId), list)) {
         writes.push({ store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null });
         before.push(keep(CUSTOM_ROSES, customRoseId));
-        for (const write of notesOfCustom(customRoseId)) {
+        for (const write of recordsOfCustom(customRoseId)) {
           writes.push(write);
           before.push(keep(write.store, write.id));
         }
@@ -335,7 +335,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       apply([
         { store: CUSTOM_ROSES, id: customRoseId, local: null, remote: null },
         ...LIST_NAMES.filter((list) => raw[list].has(roseId)).map((list): Write => ({ store: list, id: roseId, local: null, remote: null })),
-        ...notesOfCustom(customRoseId),
+        ...recordsOfCustom(customRoseId),
       ]);
       return true;
     },
