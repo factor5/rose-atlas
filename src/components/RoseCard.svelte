@@ -6,7 +6,7 @@
   import { hashForRose } from '../lib/tabs';
   import { fragranceLabel, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
 
-  let { rose, cat, onopen }: { rose: Rose; cat: CatalogueIndex; onopen: () => void } = $props();
+  let { rose, cat, href = hashForRose(rose.id), onopen }: { rose: Rose; cat: CatalogueIndex; href?: string; onopen?: () => void } = $props();
 
   const photo = $derived(cat.photos(rose.id)[0]);
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
@@ -14,7 +14,7 @@
 </script>
 
 <li class="card">
-  <a href={hashForRose(rose.id)} onclick={onopen}>
+  <a {href} onclick={onopen}>
     <div class="photo">
       {#if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{/if}
     </div>
@@ -33,7 +33,7 @@
       </div>
     </div>
   </a>
-  <div class="actions"><ListButtons compact /></div>
+  <div class="actions"><ListButtons rose={rose} compact /></div>
 </li>
 
 <style>

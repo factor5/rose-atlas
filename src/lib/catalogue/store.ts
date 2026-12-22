@@ -5,6 +5,7 @@ import MiniSearch from 'minisearch';
 import { t, type TextKey } from '../i18n.ts';
 import type { Catalogue, Image, Rose } from './schema.ts';
 import { habits, repeatKinds } from './schema.ts';
+import type { ListName } from '../user/lists.ts';
 
 export type { Image as Photo, Rose } from './schema.ts';
 type Named = { id: string; name: string };
@@ -37,10 +38,12 @@ export interface Filters {
   breeders: string[];
   /** Roses from these years; roses without a year are left out unless the range is the catalogue's whole span. */
   years?: Range;
+  /** Roses in any of these personal lists ("в моите списъци"). */
+  lists: ListName[];
 }
 
 export const noFilters = (): Filters => ({
-  classes: [], colors: [], fragrance: [], repeat: [], habits: [], shade: false, awards: [], breeders: [],
+  classes: [], colors: [], fragrance: [], repeat: [], habits: [], shade: false, awards: [], breeders: [], lists: [],
 });
 
 const fragranceLevels = [0, 1, 2, 3, 4] as const;
@@ -51,6 +54,8 @@ export interface CatalogueQuery {
   text: string;
   sort: SortKey;
   filters: Filters;
+  /** The personal lists a rose is in, for the lists filter; left out when signed out (no rose is in a list). */
+  inLists?: (roseId: string) => readonly ListName[];
 }
 
 /** What the filter sheet offers: only values some rose has, and the span of the ranges. */
@@ -106,9 +111,9 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
   return {
     roses: byName,
     options,
-    query: ({ text, sort, filters }) => {
+    query: ({ text, sort, filters, inLists = () => [] }) => {
       const found = text.trim() ? new Set(search.search(text).map((hit) => hit.id as string)) : undefined;
-      const fits = matcher(filters, options);
+      const fits = matcher(filters, options, inLists);
       return sorted[sort].filter((r) => (!found || found.has(r.id)) && fits(r));
     },
     rose: (id) => roses.get(id),
@@ -146,7 +151,7 @@ function filterOptions(cat: Catalogue, byName: Rose[]): FilterOptions {
   };
 }
 
-function matcher(f: Filters, options: FilterOptions): (rose: Rose) => boolean {
+function matcher(f: Filters, options: FilterOptions, inLists: (roseId: string) => readonly ListName[]): (rose: Rose) => boolean {
   const any = <T>(chosen: T[], value: T | T[]) =>
     !chosen.length || (Array.isArray(value) ? value.some((v) => chosen.includes(v)) : chosen.includes(value));
   const height = isFullRange(f.height, options.height) ? undefined : f.height;
@@ -162,10 +167,11 @@ function matcher(f: Filters, options: FilterOptions): (rose: Rose) => boolean {
     (f.diseaseMin === undefined || (r.diseaseResistance ?? 0) >= f.diseaseMin) &&
     any(f.awards, r.awards.map((a) => a.awardId)) &&
     any(f.breeders, r.breederId ?? []) &&
-    (!years || (r.year !== undefined && r.year >= years[0] && r.year <= years[1]));
+    (!years || (r.year !== undefined && r.year >= years[0] && r.year <= years[1])) &&
+    any(f.lists, [...inLists(r.id)]);
 }
 
-type ListGroup = 'classes' | 'colors' | 'fragrance' | 'repeat' | 'habits' | 'awards' | 'breeders';
+type ListGroup = 'classes' | 'colors' | 'fragrance' | 'repeat' | 'habits' | 'awards' | 'breeders' | 'lists';
 type FlagGroup = 'height' | 'shade' | 'diseaseMin' | 'years';
 
 /** One choice in force, shown as a removable chip above the grid. */
@@ -192,6 +198,7 @@ export function activeFilters(f: Filters, cat: CatalogueIndex): ActiveFilter[] {
     ...list('awards', (id) => cat.award(id)?.name ?? id),
     ...list('breeders', (id) => cat.breeder(id)?.name ?? id),
     ...(isFullRange(f.years, years) ? [] : [{ group: 'years' as const, label: t('filters.yearsChip', { value: formatYears(f.years!) }) }]),
+    ...list('lists', (name) => t(`lists.${name}`)),
   ];
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Prompts from './components/Prompts.svelte';
   import TabBar from './components/TabBar.svelte';
   import Discover from './screens/Discover.svelte';
   import Catalogue from './screens/Catalogue.svelte';
@@ -10,8 +11,8 @@
   import { routeFromHash } from './lib/tabs';
   import { session } from './lib/user/session.svelte';
 
-  // Screens without addresses below the tab; Каталог (rose pages) and Профил (credits) get the rest of the route.
-  const screens = { discover: Discover, garden: Garden, guides: Guides };
+  // Screens without addresses below the tab; Каталог and Градина (rose pages) and Профил (credits) get the rest of the route.
+  const screens = { discover: Discover, guides: Guides };
 
   let route = $state(routeFromHash(location.hash));
   const Screen = $derived(screens[route.tab as keyof typeof screens]);
@@ -41,6 +42,8 @@
 <main>
   {#if route.tab === 'catalogue'}
     <Catalogue path={route.path} />
+  {:else if route.tab === 'garden'}
+    <Garden path={route.path} />
   {:else if route.tab === 'profile'}
     <Profile path={route.path} />
   {:else}
@@ -49,6 +52,7 @@
 </main>
 
 <TabBar current={route.tab} />
+<Prompts />
 {/if}
 
 <style>

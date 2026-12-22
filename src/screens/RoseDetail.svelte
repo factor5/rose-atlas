@@ -9,7 +9,8 @@
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import { catalogueSession } from '../lib/catalogue/session';
 
-  let { rose, cat }: { rose: Rose; cat: CatalogueIndex } = $props();
+  /** `from`: the tab the page is shown in, Каталог or Градина; its back link leads there. */
+  let { rose, cat, from = 'catalogue' }: { rose: Rose; cat: CatalogueIndex; from?: 'catalogue' | 'garden' } = $props();
 
   const photos = $derived(cat.photos(rose.id));
   const chips = $derived(quickFacts(rose, cat));
@@ -23,14 +24,14 @@
 
   // Back to the grid: go back in history when the grid opened this page, so it returns to the same place.
   function back(e: MouseEvent) {
-    if (catalogueSession.openedFromGrid) {
+    if (from === 'catalogue' && catalogueSession.openedFromGrid) {
       e.preventDefault();
       history.back();
     }
   }
 </script>
 
-<BackLink href={hashForTab('catalogue')} label={t('rose.back')} onclick={back} />
+<BackLink href={hashForTab(from)} label={t(from === 'garden' ? 'garden.back' : 'rose.back')} onclick={back} />
 
 <Gallery {photos} name={rose.name} />
 
@@ -43,7 +44,7 @@
   </ul>
 </div>
 
-<ListButtons />
+<ListButtons {rose} />
 
 {#snippet section(id: string, title: TextKey, open: boolean, body: import('svelte').Snippet)}
   <section aria-labelledby={id}>

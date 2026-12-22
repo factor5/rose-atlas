@@ -5,7 +5,7 @@ Two kinds, both run by `tools/check.sh` (and CI):
 | Kind | Where | Run one | What it covers |
 |---|---|---|---|
 | Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`) |
-| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore security rules (`firestore.rules`) and the user store against the emulator |
+| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore security rules (`firestore.rules`) and the user store (the allow-list check, the lists) against the emulator |
 | Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
 
 ## Behaviour scenarios
@@ -22,4 +22,5 @@ Two kinds, both run by `tools/check.sh` (and CI):
 - No fixed waits: wait for a condition with `expect(...)` or `expect.poll`.
 - Firebase is the local emulator only (`firebase.json`, demo project `demo-rose-atlas`), never the real project. Playwright starts it next to the app, and builds the app with `--mode emulator` (`.env.emulator`) so it talks to the emulator. It needs Java 25 or later.
 - Every scenario gets its own made-up Google account (`googleAccount` in `fixtures.ts`), since scenarios run side by side on one emulator. „Влез с Google“ signs in with it through the emulator, without the Google popup (which would need the network). The step „имам профил в Google с достъп до приложението“ writes its allow-list document.
+- A second device (`secondDevice` in `fixtures.ts`) is another browser with the same account, for changes that should reach other devices: „съм влязла със същия профил и на друго устройство“ signs it in.
 - The welcome screen is passed (as after „По-късно“) in every scenario except those tagged `@първо-отваряне`.

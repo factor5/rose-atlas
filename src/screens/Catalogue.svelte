@@ -10,6 +10,8 @@
     activeFilters, countLabel, loadCatalogue, noFilters, removeFilter, type ActiveFilter, type CatalogueIndex,
   } from '../lib/catalogue/store';
   import { catalogueSession } from '../lib/catalogue/session';
+  import { userLists } from '../lib/user/lists.svelte';
+  import { session } from '../lib/user/session.svelte';
 
   let { path }: { path: string[] } = $props();
 
@@ -24,8 +26,11 @@
   // The search, filters and sort live in the session, so they are still there after opening a rose.
   const query = $state(catalogueSession.query);
   catalogueSession.query = query;
-  const results = $derived(cat?.query(query) ?? []);
-  const active = $derived(cat ? activeFilters(query.filters, cat) : []);
+  // "в моите списъци" counts only while signed in; signed out, a chosen list is set aside, not cleared.
+  const signedIn = $derived(session.status === 'signed-in');
+  const filters = $derived(signedIn ? query.filters : { ...query.filters, lists: [] });
+  const results = $derived(cat?.query({ ...query, filters, inLists: (id) => userLists.listsOf(id) }) ?? []);
+  const active = $derived(cat ? activeFilters(filters, cat) : []);
 
   // The chips above the grid: each opens the sheet at its group, and says how many are chosen in it.
   const quick: { group: SheetGroup; label: 'filters.color' | 'filters.class' | 'filters.fragrance' }[] = [
@@ -131,7 +136,7 @@
     <p class="center"><button type="button" class="clear" onclick={showAll}>{t('catalogue.showAll')}</button></p>
   {/if}
   {#if sheetOpen}
-    <FilterSheet bind:sort={query.sort} bind:filters={query.filters} {cat} count={results.length} focus={sheetFocus}
+    <FilterSheet bind:sort={query.sort} bind:filters={query.filters} {cat} count={results.length} focus={sheetFocus} {signedIn}
       onclose={() => (sheetOpen = false)} />
   {/if}
   {#if scrolled}

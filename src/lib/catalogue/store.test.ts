@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { ListName } from '../user/lists';
 import { buildCatalogue } from './build.ts';
 import { readInputs } from '../../../tools/data/files.ts';
 import {
@@ -226,6 +227,36 @@ describe('query: filters', () => {
   it('keeps roses without a year while the year range is its full width', () => {
     const { years } = cat.options;
     expect(filtered({ years })).toHaveLength(50);
+  });
+
+  describe('in my lists', () => {
+    const mine: Record<string, ListName[]> = { peace: ['mine', 'favourites'], 'mary-rose': ['wish'], iceberg: ['favourites'] };
+    const inLists = (roseId: string) => mine[roseId] ?? [];
+    const listed = (lists: ListName[], text = '') =>
+      cat.query({ text, sort: 'name', filters: { ...noFilters(), lists }, inLists }).map((r) => r.id);
+
+    it('keeps the roses in a chosen list', () => {
+      expect(listed(['favourites'])).toEqual(['iceberg', 'peace']);
+      expect(listed(['wish'])).toEqual(['mary-rose']);
+    });
+
+    it('keeps a rose in any chosen list', () => {
+      expect(listed(['wish', 'mine'])).toEqual(['mary-rose', 'peace']);
+    });
+
+    it('keeps every rose with no list chosen', () => {
+      expect(listed([])).toHaveLength(50);
+    });
+
+    it('finds nothing in the lists of someone signed out', () => {
+      expect(cat.query({ text: '', sort: 'name', filters: { ...noFilters(), lists: ['favourites'] } })).toEqual([]);
+    });
+
+    it('names the chosen lists as the buttons do', () => {
+      expect(activeFilters({ ...noFilters(), lists: ['wish', 'favourites'] }, cat).map((a) => a.label)).toEqual(['Искам я', 'Любими']);
+      const f: Filters = { ...noFilters(), lists: ['wish', 'favourites'] };
+      expect(removeFilter(f, activeFilters(f, cat)[0]).lists).toEqual(['favourites']);
+    });
   });
 
   it('filters the search results', () => {
