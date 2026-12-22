@@ -4,8 +4,8 @@ Two kinds, both run by `tools/check.sh` (and CI):
 
 | Kind | Where | Run one | What it covers |
 |---|---|---|---|
-| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`) |
-| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore and Storage security rules (`firestore.rules`, `storage.rules`) and the user store (the allow-list check, the lists and their fields, her own roses, notes, the gallery) against the emulator |
+| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the backup file and its check; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`) |
+| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore and Storage security rules (`firestore.rules`, `storage.rules`) and the user store (the allow-list check, the lists and their fields, her own roses, notes, the gallery, making and restoring a backup) against the emulator |
 | Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
 
 ## Behaviour scenarios

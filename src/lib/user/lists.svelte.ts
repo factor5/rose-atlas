@@ -1,6 +1,7 @@
 // The lists part of the user store, as the screens use it (docs/specs/accounts-and-lists.md): which lists a
 // rose is in, each list's roses and their fields, her own roses, adding, removing and editing, and her notes on
-// roses and her "Мои снимки" gallery (docs/specs/notes.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
+// roses, her "Мои снимки" gallery and her backup (docs/specs/notes.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
+import type { Backup } from './backup';
 import type { Connection } from './firebase';
 import {
   emptyLists, onlyIn, listsOf, localDate, newestFirst, wishOrMine,
@@ -235,6 +236,41 @@ class UserLists {
     const undo = note ? watch?.deleteNote(noteId) : null;
     if (!note || !undo) return null;
     return withSettle(undo, note.photos.map((photo) => photo.path));
+  }
+
+  /** Her backup file, made from the data on the device (so also offline); null while signed out. */
+  async exportBackup(): Promise<{ name: string; text: string } | null> {
+    const watch = await this.#ready;
+    if (!watch) return null;
+    const { backupFile, backupFileName } = await import('./backup');
+    const now = new Date();
+    return { name: backupFileName(localDate(now)), text: backupFile(watch.exportData(), now) };
+  }
+
+  /** The backup in a file she picked, if it is one this app can restore for her; null otherwise. */
+  async readBackup(fileText: string): Promise<Backup | null> {
+    const uid = this.#uid;
+    if (!uid || !(await this.#ready)) return null;
+    const { parseBackup } = await import('./backup');
+    return parseBackup(fileText, uid);
+  }
+
+  /**
+   * Replaces all her lists, own roses, notes and gallery with a checked backup's. It needs the network:
+   * 'offline' without it, or when the server did not take it all. Photo files are never deleted, so an older
+   * backup can bring its photos back.
+   */
+  async restoreBackup(backup: Backup): Promise<'restored' | 'offline' | null> {
+    const watch = await this.#ready;
+    if (!watch) return null;
+    if (!navigator.onLine) return 'offline';
+    try {
+      await watch.replaceAll(backup);
+      return 'restored';
+    } catch (error) {
+      console.error('Розов атлас: the backup was not restored', error);
+      return 'offline';
+    }
   }
 }
 

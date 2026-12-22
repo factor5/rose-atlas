@@ -4,6 +4,8 @@
   import { t } from '../lib/i18n';
   import { prompts } from '../lib/prompts.svelte';
   import { CREDITS_HASH } from '../lib/tabs';
+  import { formatDate, localDate } from '../lib/user/lists';
+  import { userLists } from '../lib/user/lists.svelte';
   import { userPhotos } from '../lib/user/photos.svelte';
   import { session } from '../lib/user/session.svelte';
   import { THEME_CHOICES, loadThemeChoice, saveThemeChoice, type ThemeChoice } from '../lib/theme';
@@ -16,6 +18,37 @@
   async function signOut() {
     if (userPhotos.waitingCount && !(await prompts.confirm(t('account.signOutWaiting'), t('account.signOutYes')))) return;
     await session.signOut();
+  }
+
+  let backupInput: HTMLInputElement | undefined = $state();
+  let restoring = $state(false);
+
+  /** "Изтегли копие": the file is made from the data on the device, so this works offline too. */
+  async function downloadBackup() {
+    const file = await userLists.exportBackup();
+    if (!file) return;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([file.text], { type: 'application/json' }));
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href));
+  }
+
+  /** "Възстанови от копие": checks the picked file, asks, then replaces all her data with the backup's. */
+  async function restoreBackup() {
+    const file = backupInput?.files?.[0];
+    if (backupInput) backupInput.value = '';
+    if (!file) return;
+    const backup = await userLists.readBackup(await file.text().catch(() => ''));
+    if (!backup) return prompts.showToast(t('backup.notBackup'));
+    if (!navigator.onLine) return prompts.showToast(t('account.offline'));
+    // "22 декември 2026 г." ends a sentence in the question, whose own full stop would make two.
+    const date = formatDate(localDate(new Date(backup.exportedAt))).replace(/\.$/, '');
+    if (!(await prompts.confirm(t('backup.confirm', { date }), t('backup.replace')))) return;
+    restoring = true;
+    const result = await userLists.restoreBackup(backup);
+    restoring = false;
+    if (result) prompts.showToast(t(result === 'restored' ? 'backup.restored' : 'account.offline'));
   }
 
   function pick(next: ThemeChoice) {
@@ -43,7 +76,16 @@
       <p class="hint">{session.account.email}</p>
     </div>
   </div>
-  <button type="button" class="sign-out" onclick={signOut} disabled={session.busy}>{t('account.signOut')}</button>
+  <button type="button" class="outline" onclick={signOut} disabled={session.busy}>{t('account.signOut')}</button>
+</section>
+
+<section aria-labelledby="backup-heading">
+  <h2 id="backup-heading">{t('backup.title')}</h2>
+  <div class="buttons">
+    <button type="button" class="outline" onclick={downloadBackup}>{t('backup.export')}</button>
+    <button type="button" class="outline" onclick={() => backupInput?.click()} disabled={restoring}>{t('backup.import')}</button>
+  </div>
+  <input type="file" accept=".json,application/json" hidden bind:this={backupInput} onchange={restoreBackup} aria-label={t('backup.import')} />
 </section>
 {:else if session.status !== 'unavailable'}
 <section aria-labelledby="account-heading">
@@ -160,7 +202,7 @@
     font-weight: 600;
   }
 
-  .sign-out {
+  .outline {
     align-self: flex-start;
     min-height: var(--touch);
     padding: 0 24px;
@@ -170,6 +212,12 @@
     color: var(--text);
     font-weight: 500;
     cursor: pointer;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .hint {
