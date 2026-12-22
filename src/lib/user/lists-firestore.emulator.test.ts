@@ -8,7 +8,8 @@ import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from './emulator';
 import { watchLists, type ListsWatch } from './lists-firestore';
-import { listsOf, newestFirst } from './lists';
+import { backupFile, parseBackup, type BackupData } from './backup';
+import { LIST_NAMES, listsOf, newestFirst } from './lists';
 import type { NotePhoto } from './notes';
 
 const EMAIL = 'rose@example.com';
@@ -412,5 +413,59 @@ describe('the gallery', () => {
     await expect.poll(() => galleryOf(laptop, roseId)).toHaveLength(1);
     expect(phone.deleteCustom(roseId)).toBe(true);
     await expect.poll(() => galleryOf(laptop, roseId)).toEqual([]);
+  });
+});
+
+describe('the backup', () => {
+  const photo = (uid: string, id: string) => ({ path: `users/${uid}/photos/${id}.webp`, width: 1600, height: 1200 });
+
+  /** Her data in a fixed order, comparable between devices and backups. */
+  const sorted = (docs: readonly object[]) => docs.map((d) => JSON.stringify(Object.entries(d).sort())).sort();
+  const inOrder = (data: BackupData) => ({
+    lists: Object.fromEntries(LIST_NAMES.map((list) => [list, sorted(data.lists[list])])),
+    customRoses: sorted(data.customRoses), notes: sorted(data.notes), photos: sorted(data.photos),
+  });
+  const everything = (watch: ListsWatch) => inOrder(watch.exportData());
+
+  it('is made from her data and passes its own check', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    phone.add('favourites', 'peace');
+    phone.add('wish', 'iceberg', { priority: 3, shop: 'Розариум', price: 18.5 });
+    const roseId = phone.createCustom({ name: 'Бабината роза', colors: ['pink'] }, 'mine', { plantedAt: '2026-04-01' });
+    const noteId = phone.addNote('peace', { date: '2026-06-15', type: 'pruned', text: 'Резитба', photos: [photo(uid, 'a')] });
+    const photoId = phone.addPhoto(roseId, photo(uid, 'b'));
+    const data = phone.exportData();
+    expect(data.lists.favourites).toEqual([{ roseId: 'peace', addedAt: expect.any(String) }]);
+    expect(data.lists.wish).toEqual([{ roseId: 'iceberg', priority: 3, shop: 'Розариум', price: 18.5, addedAt: expect.any(String) }]);
+    expect(data.lists.mine).toEqual([{ customRoseId: roseId.slice('custom-'.length), plantedAt: '2026-04-01', addedAt: expect.any(String) }]);
+    expect(data.customRoses).toEqual([expect.objectContaining({ id: roseId.slice('custom-'.length), name: 'Бабината роза' })]);
+    expect(data.notes).toEqual([expect.objectContaining({ id: noteId, roseId: 'peace', text: 'Резитба', photos: [photo(uid, 'a')] })]);
+    expect(data.photos).toEqual([expect.objectContaining({ id: photoId, ...photo(uid, 'b') })]);
+    expect(parseBackup(backupFile(data, new Date()), uid)).toMatchObject(data);
+  });
+
+  it('restored, replaces all her data, on the server too', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    phone.add('favourites', 'peace');
+    const roseId = phone.createCustom({ name: 'Бабината роза', colors: [] }, 'mine');
+    phone.addNote(roseId, { date: '2026-06-15', type: 'planted', text: 'Засадена', photos: [] });
+    phone.addPhoto(roseId, photo(uid, 'a'));
+    const backup = parseBackup(backupFile(phone.exportData(), new Date()), uid)!;
+    const before = inOrder(backup);
+    expect(before.notes).toHaveLength(1);
+
+    phone.remove('favourites', 'peace');
+    phone.add('wish', 'iceberg');
+    phone.deleteCustom(roseId);
+    phone.addNote('iceberg', { date: '2026-06-16', type: 'other', text: 'След копието', photos: [] });
+    await expect.poll(() => laptop.notes().map((n) => n.text)).toEqual(['След копието']);
+
+    await phone.replaceAll(backup);
+    expect(everything(phone)).toEqual(before);
+    await expect.poll(() => everything(laptop)).toEqual(before);
+    expect(laptop.customRoses().get(roseId)?.name).toBe('Бабината роза');
   });
 });

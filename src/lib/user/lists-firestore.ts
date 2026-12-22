@@ -7,7 +7,8 @@
 // lives only in her lists: taking it out of its last list deletes it in the same batch, with its notes and gallery.
 // Notes (docs/specs/notes.md) are in users/{uid}/notes, one document per note, and belong to a rose, not to a
 // list entry: they stay when a catalogue rose leaves its lists. The "Мои снимки" gallery is in users/{uid}/photos,
-// one document per photo, and stays with the rose in the same way.
+// one document per photo, and stays with the rose in the same way. Her backup (backup.ts) is made from the
+// documents on the device, and restoring one replaces them all, on the server too.
 import {
   Timestamp,
   collection,
@@ -23,6 +24,7 @@ import {
   FIELD_TYPES, LIST_NAMES, customEntryId, customRoseIdOf, emptyLists, onlyIn, otherList, perList,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
+import type { BackupData, BackupDoc } from './backup';
 import { isNoteType, photoRecord, photosOf, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 
 /** What an add or removal did, with its undo for the toast. */
@@ -75,6 +77,13 @@ export interface ListsWatch {
   addPhoto(roseId: string, photo: NotePhoto): string;
   /** Deletes a gallery photo's record; returns its undo, or null if there is no such photo. */
   deletePhoto(photoId: string): (() => void) | null;
+  /** Everything of hers on the device, for her backup; works offline. */
+  exportData(): BackupData;
+  /**
+   * Replaces all her lists, own roses, notes and gallery with a backup's, which must already be checked
+   * (`parseBackup`); resolves once the server has it all.
+   */
+  replaceAll(data: BackupData): Promise<void>;
   stop(): void;
 }
 
@@ -97,6 +106,25 @@ interface Write {
   local: DocumentData | null;
   remote: DocumentData | null;
   update?: boolean;
+}
+
+/** The fields that hold a time: Firestore timestamps on the server, ISO strings in a backup. */
+const TIME_FIELDS = ['addedAt', 'createdAt', 'updatedAt'];
+/** The most writes in one batch, as Firestore allows. */
+const BATCH_SIZE = 500;
+
+/** A document as it goes into a backup: its times as ISO strings. */
+const toBackup = (data: DocumentData): BackupDoc =>
+  Object.fromEntries(Object.entries(data).map(([field, value]) => [field, value instanceof Timestamp ? value.toDate().toISOString() : value]));
+
+/** A document from a backup as it goes to Firestore: its times as timestamps, and without its id. */
+function fromBackup(record: BackupDoc): DocumentData {
+  const data: DocumentData = { ...record };
+  delete data.id;
+  for (const field of TIME_FIELDS) {
+    if (typeof data[field] === 'string') data[field] = Timestamp.fromDate(new Date(data[field]));
+  }
+  return data;
 }
 
 const millis = (value: unknown) => (value instanceof Timestamp ? value.seconds * 1000 + value.nanoseconds / 1e6 : 0);
@@ -372,6 +400,51 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       return id;
     },
     deletePhoto: (photoId) => deleteWithUndo(PHOTOS, photoId),
+    exportData() {
+      // An entry's id is its rose's, which the entry holds; the other documents keep theirs as `id`.
+      const withIds = (store: Store) => [...raw[store]].map(([id, data]) => ({ id, ...toBackup(data) }));
+      return {
+        lists: Object.fromEntries(LIST_NAMES.map((list) => [list, [...raw[list].values()].map(toBackup)])) as BackupData['lists'],
+        customRoses: withIds(CUSTOM_ROSES),
+        notes: withIds(NOTES),
+        photos: withIds(PHOTOS),
+      };
+    },
+    async replaceAll(data) {
+      const next: Record<Store, Map<string, DocumentData>> = {
+        ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(), [PHOTOS]: new Map(),
+      };
+      for (const list of LIST_NAMES) {
+        for (const entry of data.lists[list]) {
+          const roseId = typeof entry.roseId === 'string' ? entry.roseId : customEntryId(String(entry.customRoseId));
+          next[list].set(roseId, fromBackup(entry));
+        }
+      }
+      for (const store of [CUSTOM_ROSES, NOTES, PHOTOS] as const) {
+        for (const record of data[store]) next[store].set(String(record.id), fromBackup(record));
+      }
+      // What is not in the backup goes; what is, is written whole over what was there.
+      const writes = STORES.flatMap((store) => [
+        ...[...raw[store].keys()].filter((id) => !next[store].has(id)).map((id) => ({ store, id, value: null })),
+        ...[...next[store]].map(([id, value]) => ({ store, id, value })),
+      ]);
+      for (const { store, id, value } of writes) {
+        if (value) raw[store].set(id, value);
+        else raw[store].delete(id);
+      }
+      publish();
+      const commits: Promise<void>[] = [];
+      for (let start = 0; start < writes.length; start += BATCH_SIZE) {
+        const batch = writeBatch(db);
+        for (const { store, id, value } of writes.slice(start, start + BATCH_SIZE)) {
+          const ref = doc(collectionOf(store), id);
+          if (value) batch.set(ref, value);
+          else batch.delete(ref);
+        }
+        commits.push(batch.commit());
+      }
+      await Promise.all(commits);
+    },
     edit(list, roseId, edit) {
       const before = raw[list].get(roseId);
       if (!before) return false;
