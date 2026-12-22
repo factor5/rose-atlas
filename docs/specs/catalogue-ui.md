@@ -1,6 +1,6 @@
 # Spec: Catalogue UI
 
-Status: agreed, 2026-12-22. Roadmap item: **Roadmap for Claude Code → 3. Catalogue UI**.
+Status: agreed, 2026-12-22; filter details added 2026-12-22. Roadmap item: **Roadmap for Claude Code → 3. Catalogue UI**.
 
 ## Why
 
@@ -44,6 +44,11 @@ Milestone 2 built `catalogue.json` with 50 roses, their photos and credits, but 
 - "Филтри" opens a bottom sheet with grouped chips: клас, цвят (colour swatches), аромат, височина (range), цъфтеж (once, repeat, continuous), форма на растеж (bush, climber, rambler, ground cover, patio), сянка (tolerates shade), устойчивост на болести, награди, селекционер, година (range), and the disabled "в моите списъци".
 - Within one group a rose matches any chosen value; across groups it must match all. The button at the bottom shows the live count ("Покажи 12 рози") and closes the sheet.
 - Active filters stay visible above the grid as removable chips, with "Изчисти всички".
+- Agreed with the author on 2026-12-22, before PR 3:
+  - **Height and year** are two-handle sliders (height in cm, year). A rose matches the height when its own height range overlaps the chosen one. Roses without a year are left out only while the year range is narrowed from its full width.
+  - **Disease resistance** is one "at least" choice: поне 3, поне 4, 5 от 5. Choosing one leaves out roses with a lower score and roses without a score.
+  - **Awards and breeders**: a chip per award and a chip per breeder; breeders with the most roses first, then by name.
+  - **The Цвят, Клас and Аромат chips** above the grid open the same sheet, scrolled to that group; when the group has choices, the chip shows how many ("Цвят: 2").
 - Sort (in the sheet): по име (default, Bulgarian collation of the Latin names), по година (oldest first), по аромат (strongest first). Roses without a year go last.
 
 ### Credits (`#/profile/credits`)
