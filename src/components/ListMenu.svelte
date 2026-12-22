@@ -9,10 +9,9 @@
 
   let { rose, onclose }: { rose: RoseRef; onclose: () => void } = $props();
 
-  const wish = $derived(userLists.has('wish', rose.id));
-  const mine = $derived(userLists.has('mine', rose.id));
+  const inList = $derived(userLists.wishOrMine(rose.id));
 
-  function then(close: () => void, action: () => Promise<void>) {
+  function closeAndRun(close: () => void, action: () => Promise<void>) {
     close();
     void action();
   }
@@ -20,19 +19,19 @@
 
 <Sheet title={rose.name} {onclose}>
   {#snippet children(close)}
-    {#if !wish}
-      <button type="button" class="sheet-action" onclick={() => then(close, () => addTo('wish', rose))}>
+    {#if inList !== 'wish'}
+      <button type="button" class="sheet-action" onclick={() => closeAndRun(close, () => addTo('wish', rose))}>
         <Icon name="star" size={20} />{t('lists.wish')}
       </button>
     {/if}
-    {#if !mine}
-      <button type="button" class="sheet-action" onclick={() => then(close, () => addTo('mine', rose))}>
+    {#if inList !== 'mine'}
+      <button type="button" class="sheet-action" onclick={() => closeAndRun(close, () => addTo('mine', rose))}>
         <Icon name="check" size={20} />{t('lists.mine')}
       </button>
     {/if}
-    {#if wish || mine}
-      <button type="button" class="sheet-action" onclick={() => then(close, () => removeFrom(wish ? 'wish' : 'mine', rose))}>
-        <Icon name="close" size={20} />{t('lists.removeFrom', { list: t(wish ? 'lists.wish' : 'lists.mine') })}
+    {#if inList}
+      <button type="button" class="sheet-action" onclick={() => closeAndRun(close, () => removeFrom(inList!, rose))}>
+        <Icon name="close" size={20} />{t('lists.removeFrom', { list: t(`lists.${inList}`) })}
       </button>
     {/if}
   {/snippet}

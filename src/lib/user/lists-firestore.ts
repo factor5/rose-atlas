@@ -13,7 +13,7 @@ import {
   type DocumentData,
   type Firestore,
 } from 'firebase/firestore';
-import { LIST_NAMES, emptyLists, otherList, type Entry, type ListName, type ListsState } from './lists';
+import { LIST_NAMES, emptyLists, otherList, perList, type Entry, type ListName, type ListsState } from './lists';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -47,7 +47,7 @@ interface Write {
 const millis = (value: unknown) => (value instanceof Timestamp ? value.seconds * 1000 + value.nanoseconds / 1e6 : 0);
 
 export function watchLists(db: Firestore, uid: string, onChange?: (state: ListsState) => void): ListsWatch {
-  const raw: Record<ListName, Map<string, DocumentData>> = { mine: new Map(), wish: new Map(), favourites: new Map() };
+  const raw = perList(() => new Map<string, DocumentData>());
   let state = emptyLists();
   const entries = (list: ListName) => collection(db, 'users', uid, 'lists', list, 'entries');
 

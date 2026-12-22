@@ -48,7 +48,7 @@ export const test = base.extend<{
   ],
   welcomeDone: [
     async ({ context, $tags }, use) => {
-      if (!$tags.includes('@първо-отваряне')) await context.addInitScript(() => localStorage.setItem('welcome', 'done'));
+      if (!$tags.includes('@първо-отваряне')) await passWelcome(context);
       await use();
     },
     { auto: true },
@@ -58,7 +58,7 @@ export const test = base.extend<{
     async ({ context }, use) => {
       const email = `rose-${randomUUID().slice(0, 8)}@example.com`;
       const account = { email, name: 'Роза Петрова' };
-      await context.addInitScript((value) => Object.assign(globalThis, { emulatorGoogleAccount: value }), account);
+      await useAccount(context, account);
       await use({
         ...account,
         async allow() {
@@ -83,11 +83,8 @@ export const test = base.extend<{
         const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL } = $testInfo.project.use;
         context = await browser.newContext({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL });
         await standInPhotos(context);
-        const account = { email: googleAccount.email, name: googleAccount.name };
-        await context.addInitScript((value) => {
-          Object.assign(globalThis, { emulatorGoogleAccount: value });
-          localStorage.setItem('welcome', 'done');
-        }, account);
+        await passWelcome(context);
+        await useAccount(context, { email: googleAccount.email, name: googleAccount.name });
         page = await context.newPage();
         await page.clock.setFixedTime(FIXED_TIME);
         return page;
@@ -96,6 +93,16 @@ export const test = base.extend<{
     await context?.close();
   },
 });
+
+/** As if "По-късно" had been chosen on the welcome screen. */
+async function passWelcome(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => localStorage.setItem('welcome', 'done'));
+}
+
+/** „Влез с Google“ signs in with this made-up account (src/lib/user/firebase.ts). */
+async function useAccount(context: BrowserContext, account: { email: string; name: string }): Promise<void> {
+  await context.addInitScript((value) => Object.assign(globalThis, { emulatorGoogleAccount: value }), account);
+}
 
 async function standInPhotos(context: BrowserContext): Promise<void> {
   await context.route(/^https:\/\/(upload|thumb)\.wikimedia\.org\//, (route) =>

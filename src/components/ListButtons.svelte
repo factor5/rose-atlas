@@ -2,7 +2,7 @@
   // The Любими, Искам я and Имам я buttons (docs/specs/accounts-and-lists.md). Compact on a card: the heart
   // and a "+" that opens the list menu, marked with a star or a tick while the rose is in Искам я or Имам я.
   // On the rose page: three buttons showing which lists the rose is in. Signed out, a tap asks her to sign in
-  // and is then done. Until Firebase is set up they stay greyed out.
+  // and is then done. Without a Firebase project (sign-in hidden) there are no lists, so no buttons.
   import Icon from './Icon.svelte';
   import ListMenu from './ListMenu.svelte';
   import { t } from '../lib/i18n';
@@ -11,39 +11,27 @@
   import { session } from '../lib/user/session.svelte';
 
   let { rose, compact = false }: { rose: RoseRef; compact?: boolean } = $props();
-  const hint = $props.id();
 
   const favourite = $derived(userLists.has('favourites', rose.id));
   const wish = $derived(userLists.has('wish', rose.id));
   const mine = $derived(userLists.has('mine', rose.id));
+  const inList = $derived(userLists.wishOrMine(rose.id));
+  // The "+" of a card: what it says and shows, by the one of Искам я and Имам я the rose is in.
+  const plus = { wish: { label: 'lists.inWish', icon: 'star' }, mine: { label: 'lists.inMine', icon: 'check' } } as const;
   let menuOpen = $state(false);
 </script>
 
 {#if session.status === 'unavailable'}
-  {#if compact}
-    <div class="compact off">
-      <button type="button" aria-disabled="true" aria-label={t('lists.favourites')} aria-describedby={hint}><Icon name="heart" size={20} /></button>
-      <button type="button" aria-disabled="true" aria-label={t('lists.add')} aria-describedby={hint}><Icon name="plus" size={20} /></button>
-      <span id={hint} hidden>{t('lists.soon')}</span>
-    </div>
-  {:else}
-    <div class="bar off">
-      <button type="button" aria-disabled="true" aria-describedby={hint}><Icon name="heart" size={20} /><span>{t('lists.favourites')}</span></button>
-      <button type="button" aria-disabled="true" aria-describedby={hint}><Icon name="star" size={20} /><span>{t('lists.wish')}</span></button>
-      <button type="button" aria-disabled="true" aria-describedby={hint}><Icon name="check" size={20} /><span>{t('lists.mine')}</span></button>
-    </div>
-    <p class="soon" id={hint}>{t('lists.soon')}</p>
-  {/if}
+  <!-- No Firebase project: no lists. -->
 {:else if compact}
   <div class="compact">
     <button type="button" aria-label={t('lists.favourites')} aria-pressed={favourite} class={{ on: favourite }}
       onclick={() => whenSignedIn(() => void toggle('favourites', rose))}>
       <Icon name="heart" size={20} filled={favourite} />
     </button>
-    <button type="button" aria-haspopup="dialog" class={{ on: wish || mine }}
-      aria-label={wish ? t('lists.inWish') : mine ? t('lists.inMine') : t('lists.add')}
+    <button type="button" aria-haspopup="dialog" class={{ on: inList }} aria-label={t(inList ? plus[inList].label : 'lists.add')}
       onclick={() => whenSignedIn(() => (menuOpen = true))}>
-      <Icon name={wish ? 'star' : mine ? 'check' : 'plus'} size={20} filled={wish} />
+      <Icon name={inList ? plus[inList].icon : 'plus'} size={20} filled={inList === 'wish'} />
     </button>
   </div>
   {#if menuOpen}<ListMenu {rose} onclose={() => (menuOpen = false)} />{/if}
@@ -73,12 +61,6 @@
     color: var(--text);
     font: inherit;
     cursor: pointer;
-  }
-
-  .off button {
-    color: var(--muted);
-    cursor: not-allowed;
-    opacity: 0.6;
   }
 
   .compact {
@@ -112,12 +94,5 @@
     border-color: var(--primary);
     background: var(--primary);
     color: var(--on-primary);
-  }
-
-  .soon {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-    text-align: center;
   }
 </style>
