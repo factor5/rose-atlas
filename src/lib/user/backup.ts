@@ -1,5 +1,5 @@
 // Her backup (docs/specs/notes.md, "Профил: Резервно копие"): one JSON file with her lists and their fields,
-// the roses she added by hand, her notes and her gallery records, with the same fields as in Firestore and the
+// the roses she added by hand, her notes, her gallery records and her settings (docs/specs/guides-and-calendar.md), with the same fields as in Firestore and the
 // times as ISO strings. Photos are not in it, only their Storage paths. The file is checked here, as strictly
 // as firestore.rules check the documents, so an import that passes never has a write refused half way.
 // Loaded on demand (it brings zod), so the first load never waits for it.
@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { LIST_NAMES, MAX_LENGTH, MAX_PRICE, CUSTOM_LIMITS, type ListName } from './lists';
 import { MAX_NOTE_PHOTOS, MAX_NOTE_TEXT, NOTE_TYPES } from './notes';
 import { MAX_PHOTO_SIDE } from './photo-resize';
+import { PLACE_LIMITS } from './settings';
+import { SHIFTS } from '../guides/calendar';
 
 export const BACKUP_APP = 'rozov-atlas';
 export const BACKUP_VERSION = 1;
@@ -21,6 +23,8 @@ export interface BackupData {
   customRoses: BackupDoc[];
   notes: BackupDoc[];
   photos: BackupDoc[];
+  /** Her place and calendar shift (docs/specs/guides-and-calendar.md); a backup from before has none. */
+  settings?: BackupDoc;
 }
 
 export interface Backup extends BackupData {
@@ -101,6 +105,18 @@ function schemaFor(uid: string) {
       updatedAt: time,
     })),
     photos: z.array(withRose({ id: docId, path, width: size, height: size, addedAt: time })),
+    settings: z.strictObject({
+      place: z.strictObject({
+        name: z.string().min(1).max(PLACE_LIMITS.name),
+        region: z.string().min(1).max(PLACE_LIMITS.region).optional(),
+        country: z.string().min(1).max(PLACE_LIMITS.country),
+        latitude: z.number().min(-90).max(90),
+        longitude: z.number().min(-180).max(180),
+        timezone: z.string().min(1).max(PLACE_LIMITS.timezone),
+      }),
+      calendarShift: z.union(SHIFTS.map((n) => z.literal(n))),
+      updatedAt: time,
+    }).optional(),
   }).refine((backup) => {
     // Her own rose's entries, notes and photos never outlive it in the app, so a file where they do is broken.
     const ownRoses = new Set(backup.customRoses.map((rose) => rose.id));

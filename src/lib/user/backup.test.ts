@@ -16,6 +16,10 @@ const data: BackupData = {
     photos: [{ path: `users/${UID}/photos/p1.webp`, width: 1600, height: 1200 }], createdAt: T, updatedAt: T,
   }],
   photos: [{ id: 'g1', customRoseId: 'abc', path: `users/${UID}/photos/p2.webp`, width: 900, height: 1600, addedAt: T }],
+  settings: {
+    place: { name: 'София', region: 'София-град', country: 'България', latitude: 42.69751, longitude: 23.32415, timezone: 'Europe/Sofia' },
+    calendarShift: 1, updatedAt: T,
+  },
 };
 
 const file = (change: (backup: Record<string, unknown>) => void = () => {}) => {
@@ -65,5 +69,22 @@ describe('backup file', () => {
 
   it('refuses photos under another account’s folder', () => {
     expect(parseBackup(file(), 'someone-else')).toBeNull();
+  });
+
+  it('holds her place and calendar shift; a file from before, without them, still reads', () => {
+    expect(parseBackup(file(), UID)?.settings).toEqual(data.settings);
+    const older = parseBackup(file((b) => delete b.settings), UID);
+    expect(older).not.toBeNull();
+    expect(older?.settings).toBeUndefined();
+  });
+
+  it('refuses settings the rules would refuse', () => {
+    const settings = (change: (s: { place: Record<string, unknown>; calendarShift: unknown }) => void) =>
+      file((b) => change(b.settings as { place: Record<string, unknown>; calendarShift: unknown }));
+    expect(parseBackup(settings((s) => (s.calendarShift = 3)), UID)).toBeNull();
+    expect(parseBackup(settings((s) => (s.calendarShift = 0.5)), UID)).toBeNull();
+    expect(parseBackup(settings((s) => (s.place.latitude = 91)), UID)).toBeNull();
+    expect(parseBackup(settings((s) => (s.place.name = '')), UID)).toBeNull();
+    expect(parseBackup(settings((s) => (s.place.elevation = 40)), UID)).toBeNull();
   });
 });

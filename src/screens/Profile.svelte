@@ -1,5 +1,6 @@
 <script lang="ts">
   import Credits from './Credits.svelte';
+  import PlaceSheet from '../components/PlaceSheet.svelte';
   import SignInButton from '../components/SignInButton.svelte';
   import { t } from '../lib/i18n';
   import { prompts } from '../lib/prompts.svelte';
@@ -8,11 +9,19 @@
   import { userLists } from '../lib/user/lists.svelte';
   import { userPhotos } from '../lib/user/photos.svelte';
   import { session } from '../lib/user/session.svelte';
+  import { placeLabel, shiftKey } from '../lib/user/settings';
   import { THEME_CHOICES, loadThemeChoice, saveThemeChoice, type ThemeChoice } from '../lib/theme';
 
   let { path }: { path: string[] } = $props();
 
   let choice: ThemeChoice = $state(loadThemeChoice());
+  let placeOpen = $state(false);
+  let placeSection: HTMLElement | undefined = $state();
+
+  // `#/profile/place`, from the calendar's line about its place, brings „Място“ into view.
+  $effect(() => {
+    if (path[0] === 'place') placeSection?.scrollIntoView({ block: 'center' });
+  });
 
   /** "Изход": photos not uploaded yet would be lost, so that asks first. */
   async function signOut() {
@@ -95,6 +104,25 @@
 </section>
 {/if}
 
+<section aria-labelledby="place-heading" bind:this={placeSection}>
+  <h2 id="place-heading">{t('place.title')}</h2>
+  {#if session.status === 'signed-in'}
+    <button type="button" class="row place" onclick={() => (placeOpen = true)}>
+      <span class="place-text"><span>{placeLabel(userLists.settings.place)}</span><span class="hint">{t(shiftKey(userLists.settings.calendarShift))}</span></span>
+      <span aria-hidden="true">›</span>
+    </button>
+  {:else}
+    <div class="row place">
+      <span class="place-text"><span>{placeLabel(userLists.settings.place)}</span><span class="hint">{t(shiftKey(userLists.settings.calendarShift))}</span></span>
+    </div>
+    {#if session.status !== 'unavailable'}
+      <p class="hint">{t('place.signedOut')}</p>
+      <div><SignInButton second label={t('place.signIn')} /></div>
+    {/if}
+  {/if}
+</section>
+{#if placeOpen}<PlaceSheet onclose={() => (placeOpen = false)} />{/if}
+
 <section aria-labelledby="theme-heading">
   <h2 id="theme-heading">{t('profile.theme')}</h2>
   <div class="segmented" role="radiogroup" aria-labelledby="theme-heading">
@@ -165,10 +193,28 @@
     font-weight: 500;
   }
 
-  .row span {
+  .row > span[aria-hidden] {
     margin-left: auto;
     color: var(--muted);
     font-size: 22px;
+  }
+
+  .place {
+    width: 100%;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  div.place {
+    cursor: default;
+  }
+
+  .place-text {
+    display: grid;
+    gap: 2px;
   }
 
   .account {

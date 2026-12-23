@@ -1,6 +1,7 @@
 // The lists part of the user store, as the screens use it (docs/specs/accounts-and-lists.md): which lists a
 // rose is in, each list's roses and their fields, her own roses, adding, removing and editing, and her notes on
-// roses, her "Мои снимки" gallery and her backup (docs/specs/notes.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
+// roses, her "Мои снимки" gallery and her backup (docs/specs/notes.md), and her place and calendar shift
+// (docs/specs/guides-and-calendar.md). The session connects it on sign-in and empties it on sign-out. Screens never talk to Firestore; this keeps the Firebase code out of the first load.
 import type { Backup } from './backup';
 import type { Connection } from './firebase';
 import {
@@ -11,6 +12,7 @@ import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
 import { newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 import type { PendingPhoto } from './photo-queue';
 import { userPhotos } from './photos.svelte';
+import { DEFAULT_SETTINGS, type Settings } from './settings';
 
 /** A photo she has just added in the editor: where it goes in Storage, and its file. */
 export type NewPhotoFile = PendingPhoto;
@@ -30,6 +32,8 @@ class UserLists {
   notes: readonly Note[] = $state.raw([]);
   /** All her gallery photos, the last added first; empty while signed out. */
   photos: readonly GalleryPhoto[] = $state.raw([]);
+  /** Her place and calendar shift; Ruse with no shift while signed out or until she chooses another. */
+  settings: Settings = $state.raw(DEFAULT_SETTINGS);
   /** Whether the lists are known yet (from the device's cache when offline). */
   ready = $state(false);
 
@@ -42,8 +46,9 @@ class UserLists {
     if (this.#watch && this.#uid === uid) return;
     this.disconnect();
     this.#uid = uid;
-    const watch = connection.watchLists(uid, ({ state, customRoses, notes, photos }) => {
+    const watch = connection.watchLists(uid, ({ state, customRoses, notes, photos, settings }) => {
       if (this.#watch !== watch) return;
+      this.settings = settings ?? DEFAULT_SETTINGS;
       this.state = state;
       this.customRoses = customRoses;
       this.notes = newestNotesFirst(notes);
@@ -72,6 +77,7 @@ class UserLists {
     this.customRoses = new Map();
     this.notes = [];
     this.photos = [];
+    this.settings = DEFAULT_SETTINGS;
     this.ready = false;
   }
 
@@ -236,6 +242,22 @@ class UserLists {
     const undo = note ? watch?.deleteNote(noteId) : null;
     if (!note || !undo) return null;
     return withSettle(undo, note.photos.map((photo) => photo.path));
+  }
+
+  /** Saves her place and calendar shift (works offline, syncs later); false while signed out. */
+  async saveSettings(settings: Settings): Promise<boolean> {
+    const watch = await this.#ready;
+    if (!watch) return false;
+    watch.saveSettings(settings);
+    return true;
+  }
+
+  /** "Върни Русе": back to Ruse with no shift; false while signed out. */
+  async resetPlace(): Promise<boolean> {
+    const watch = await this.#ready;
+    if (!watch) return false;
+    watch.clearSettings();
+    return true;
   }
 
   /** Her backup file, made from the data on the device (so also offline); null while signed out. */
