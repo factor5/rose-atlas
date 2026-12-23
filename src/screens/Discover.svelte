@@ -1,11 +1,12 @@
 <script lang="ts">
-  // Открий (docs/specs/guides-and-calendar.md, "Открий"), top to bottom: the rose of the day, the seasonal tip
-  // for today's half of the month in her place, the roses newest in the catalogue, and the guides. None of it
-  // needs her account; signed out it follows Ruse. The watering tip comes in a later part.
+  // Открий (docs/specs/guides-and-calendar.md, "Открий"), top to bottom: the rose of the day, the watering tip
+  // from today's weather at her place, the seasonal tip for today's half of the month there, the roses newest in
+  // the catalogue, and the guides. None of it needs her account; signed out it follows Ruse.
   import EmptyState from '../components/EmptyState.svelte';
   import Photo from '../components/Photo.svelte';
   import RoseCard from '../components/RoseCard.svelte';
   import RoseDrawing from '../components/RoseDrawing.svelte';
+  import WateringCard from '../components/WateringCard.svelte';
   import { t } from '../lib/i18n';
   import { hashForGuide, hashForRose } from '../lib/tabs';
   import { largePhotoUrl, loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
@@ -50,6 +51,8 @@
       </a>
     </section>
   {/if}
+
+  <WateringCard place={settings.place} {today} />
 
   {#if tip}
     <section class="tip" aria-labelledby="discover-tip">
