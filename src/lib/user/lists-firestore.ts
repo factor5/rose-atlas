@@ -190,7 +190,42 @@ export interface ListsSnapshot {
 }
 
 export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: ListsSnapshot) => void): ListsWatch {
+  // What the screens see: each store's last snapshot with her changes the server has not confirmed yet on
+  // top. A snapshot can come after a newer change was made (two quick taps; writing to the cache takes time),
+  // so a change is kept here until the server has it, as Firestore itself does, rather than undone on screen.
   const raw = emptyStores();
+  const server = emptyStores();
+  const pending = new Map<string, { store: Store; id: string; local: DocumentData | null; write: number }>();
+  let writeCount = 0;
+  const pendingKey = (store: Store, id: string) => `${store}/${id}`;
+  function rebuild(store: Store) {
+    const map = new Map(server[store]);
+    for (const { store: s, id, local } of pending.values()) {
+      if (s !== store) continue;
+      if (local) map.set(id, local);
+      else map.delete(id);
+    }
+    raw[store] = map;
+  }
+  /** Shows `changes` at once; the returned function drops them once the server has them, or refused them. */
+  function hold(changes: readonly { store: Store; id: string; local: DocumentData | null }[]): () => void {
+    const write = ++writeCount;
+    for (const { store, id, local } of changes) pending.set(pendingKey(store, id), { store, id, local, write });
+    new Set(changes.map((c) => c.store)).forEach(rebuild);
+    publish();
+    return () => {
+      const stores = new Set<Store>();
+      for (const { store, id } of changes) {
+        const key = pendingKey(store, id);
+        if (pending.get(key)?.write !== write) continue;
+        pending.delete(key);
+        stores.add(store);
+      }
+      if (!stores.size) return;
+      stores.forEach(rebuild);
+      publish();
+    };
+  }
   let state = emptyLists();
   let custom: CustomRoses = new Map();
   let notes: readonly Note[] = [];
@@ -234,7 +269,8 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
     onSnapshot(
       collectionOf(store),
       (snap) => {
-        raw[store] = new Map(snap.docs.map((d) => [d.id, d.data({ serverTimestamps: 'estimate' })]));
+        server[store] = new Map(snap.docs.map((d) => [d.id, d.data({ serverTimestamps: 'estimate' })]));
+        rebuild(store);
         known.add(store);
         if (known.size === STORES.length) settle.resolve();
         publish();
@@ -245,17 +281,17 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
 
   function apply(writes: Write[]) {
     const batch = writeBatch(db);
-    for (const { store, id, local, remote, update } of writes) {
-      if (local) raw[store].set(id, local);
-      else raw[store].delete(id);
+    for (const { store, id, remote, update } of writes) {
       const ref = doc(collectionOf(store), id);
       if (remote && update) batch.update(ref, remote);
       else if (remote) batch.set(ref, remote);
       else batch.delete(ref);
     }
-    publish();
+    const release = hold(writes);
     // Resolves only once the server has it; offline it waits, and the cache already shows the change.
-    batch.commit().catch((error) => console.error('Розов атлас: a list change was refused', error));
+    batch.commit()
+      .catch((error) => console.error('Розов атлас: a list change was refused', error))
+      .finally(release);
   }
 
   /** Applies `writes` and returns their change, whose undo puts back `before`. */
@@ -456,11 +492,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
         ...[...raw[store].keys()].filter((id) => !next[store].has(id)).map((id) => ({ store, id, value: null })),
         ...[...next[store]].map(([id, value]) => ({ store, id, value })),
       ]);
-      for (const { store, id, value } of writes) {
-        if (value) raw[store].set(id, value);
-        else raw[store].delete(id);
-      }
-      publish();
+      const release = hold(writes.map(({ store, id, value }) => ({ store, id, local: value })));
       const commits: Promise<void>[] = [];
       for (let start = 0; start < writes.length; start += BATCH_SIZE) {
         const batch = writeBatch(db);
@@ -471,7 +503,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
         }
         commits.push(batch.commit());
       }
-      await Promise.all(commits);
+      await Promise.all(commits).finally(release);
     },
     edit(list, roseId, edit) {
       const before = raw[list].get(roseId);
