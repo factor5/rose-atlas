@@ -6,7 +6,8 @@ import { commonsSnapshot, slug as slugSchema } from '../catalogue/schema.ts';
 import { creditProblems } from '../catalogue/licences.ts';
 import { imageId, issues } from '../catalogue/build.ts';
 import { parseMarkdown, splitFrontMatter, type Block, type Span } from './markdown.ts';
-import { curatedGuide, guidesFile, type Guide, type GuideImage, type GuidesFile } from './schema.ts';
+import { z } from 'zod';
+import { curatedCalendarTask, curatedGuide, guidesFile, type CalendarTask, type Guide, type GuideImage, type GuidesFile } from './schema.ts';
 
 export interface GuideInputs {
   /** Guide slug (the file name without .md) to the file's text. */
@@ -16,6 +17,8 @@ export interface GuideInputs {
   roseIds: string[];
   /** The Commons snapshot (data/sources/commons.json). */
   commons: unknown;
+  /** data/curated/calendar.yaml, parsed. */
+  calendar: unknown;
 }
 
 export type GuidesResult = { ok: true; guides: GuidesFile } | { ok: false; errors: string[] };
@@ -100,9 +103,40 @@ export function buildGuides(input: GuideInputs): GuidesResult {
   for (const c of input.classes) {
     for (const id of c.guideIds) if (!slugs.has(id)) errors.push(`classes.yaml: class "${c.id}" names guide "${id}", which does not exist`);
   }
+  const calendar = buildCalendar(input.calendar, slugs, classIds, errors);
   if (errors.length) return { ok: false, errors };
 
-  const result = guidesFile.safeParse({ version: 1, guides: guides.sort((a, b) => a.order - b.order) });
+  const result = guidesFile.safeParse({ version: 1, guides: guides.sort((a, b) => a.order - b.order), calendar });
   if (!result.success) return { ok: false, errors: issues('guides.json', result.error) };
   return { ok: true, guides: result.data };
+}
+
+/**
+ * The calendar's tasks, in file order, with their references checked; every month needs a seasonal tip for
+ * each half: a task without a half, or one in each half (docs/specs/guides-and-calendar.md, "Seasonal tip").
+ */
+function buildCalendar(raw: unknown, guideSlugs: Set<string>, classIds: Set<string>, errors: string[]): CalendarTask[] {
+  const where = 'calendar.yaml';
+  const parsed = z.array(curatedCalendarTask).min(1, 'the calendar has no tasks').safeParse(raw ?? []);
+  if (!parsed.success) {
+    // Tasks are counted from 1, as in the other messages.
+    errors.push(...parsed.error.issues.map(({ path, message }) => {
+      const [n, ...rest] = path;
+      const task = typeof n === 'number' ? `task ${n + 1}${rest.length ? ` → ${rest.join('.')}` : ''}: ` : '';
+      return `${where}: ${task}${message}`;
+    }));
+    return [];
+  }
+  const tasks = parsed.data;
+  tasks.forEach((t, i) => {
+    if (!guideSlugs.has(t.guideId)) errors.push(`${where}: task ${i + 1} names guide "${t.guideId}", which does not exist`);
+    for (const c of t.appliesToClasses) if (!classIds.has(c)) errors.push(`${where}: task ${i + 1} names class "${c}", which is not in classes.yaml`);
+  });
+  for (let month = 1; month <= 12; month++) {
+    const halves = new Set(tasks.filter((t) => t.month === month).map((t) => t.half ?? 'both'));
+    for (const half of ['early', 'late'] as const) {
+      if (!halves.has('both') && !halves.has(half)) errors.push(`${where}: month ${month} has no task for its ${half} half (the seasonal tip): add one without a half, or one in each half`);
+    }
+  }
+  return tasks.map(({ month, half, task, guideId, appliesToClasses }) => ({ month, ...(half ? { half } : {}), task: task.bg, guideId, appliesToClasses }));
 }

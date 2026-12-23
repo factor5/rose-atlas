@@ -40,8 +40,12 @@ order: 4
 1. Изкопай яма.
 `;
 
+/** A calendar task for every month, for all roses and the whole month. */
+const everyMonth = () => Array.from({ length: 12 }, (_, i) => ({ month: i + 1, task: { bg: 'Огледай розите.', en: 'Look at the roses.' }, guideId: 'planting' }));
+
 function inputs(): GuideInputs {
   return {
+    calendar: everyMonth(),
     guides: { pruning, planting },
     classes: [{ id: 'hybrid-tea', guideIds: ['pruning', 'planting'] }],
     roseIds: ['peace'],
@@ -137,5 +141,53 @@ describe('buildGuides', () => {
     const i = inputs();
     i.guides.planting = planting.replace('order: 4', 'order: 4\nrosses: [peace]');
     expect(errorsOf(i)).toEqual(['guides/planting.md: Unrecognized key: "rosses"']);
+  });
+
+  it('builds the calendar in file order, with its Bulgarian text only', () => {
+    const i = inputs();
+    (i.calendar as object[]).push(
+      { month: 3, half: 'late', task: { bg: 'Режи.', en: 'Prune.' }, guideId: 'pruning', appliesToClasses: ['hybrid-tea'] },
+    );
+    const r = buildGuides(i);
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    expect(r.guides.calendar).toHaveLength(13);
+    expect(r.guides.calendar[0]).toEqual({ month: 1, task: 'Огледай розите.', guideId: 'planting', appliesToClasses: [] });
+    expect(r.guides.calendar[12]).toEqual({ month: 3, half: 'late', task: 'Режи.', guideId: 'pruning', appliesToClasses: ['hybrid-tea'] });
+  });
+
+  it('fails on a calendar task with an unknown guide or class, or missing Bulgarian text', () => {
+    const i = inputs();
+    const tasks = i.calendar as Record<string, unknown>[];
+    tasks[1].guideId = 'no-guide';
+    tasks[2].appliesToClasses = ['no-class'];
+    tasks[3].task = { bg: ' ', en: 'x' };
+    expect(errorsOf(i)).toEqual([
+      'calendar.yaml: task 4 → task.bg: the Bulgarian text is missing',
+    ]);
+    tasks[3].task = { bg: 'Огледай.', en: 'x' };
+    expect(errorsOf(i)).toEqual([
+      'calendar.yaml: task 2 names guide "no-guide", which does not exist',
+      'calendar.yaml: task 3 names class "no-class", which is not in classes.yaml',
+    ]);
+  });
+
+  it('fails on a month without a seasonal tip for each half', () => {
+    const i = inputs();
+    const tasks = i.calendar as Record<string, unknown>[];
+    tasks[4].half = 'early';
+    tasks.splice(5, 1);
+    expect(errorsOf(i)).toEqual([
+      'calendar.yaml: month 5 has no task for its late half (the seasonal tip): add one without a half, or one in each half',
+      'calendar.yaml: month 6 has no task for its early half (the seasonal tip): add one without a half, or one in each half',
+      'calendar.yaml: month 6 has no task for its late half (the seasonal tip): add one without a half, or one in each half',
+    ]);
+    tasks.push({ month: 5, half: 'late', task: { bg: 'Полей.', en: 'Water.' }, guideId: 'planting' }, { month: 6, task: { bg: 'Полей.', en: 'Water.' }, guideId: 'planting' });
+    expect(errorsOf(i)).toEqual([]);
+  });
+
+  it('fails on a missing calendar', () => {
+    const i = inputs();
+    i.calendar = undefined;
+    expect(errorsOf(i)).toEqual(['calendar.yaml: the calendar has no tasks']);
   });
 });

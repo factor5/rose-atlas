@@ -47,13 +47,37 @@ export const guide = z.object({
   body: z.array(block).min(1),
 }).strict();
 
+export const HALVES = ['early', 'late'] as const;
+export type Half = (typeof HALVES)[number];
+
+/** A task in data/curated/calendar.yaml: a month, maybe its half, the task and its guide, maybe only some classes. */
+export const curatedCalendarTask = z.object({
+  month: z.number().int().min(1).max(12),
+  half: z.enum(HALVES).optional(),
+  task: z.object({ bg, en: z.string().trim().min(1) }).strict(),
+  guideId: slug,
+  appliesToClasses: z.array(slug).default([]),
+}).strict();
+
+/** A calendar task as the app gets it: the Bulgarian text only. */
+export const calendarTask = z.object({
+  month: z.number().int().min(1).max(12),
+  half: z.enum(HALVES).optional(),
+  task: z.string().min(1),
+  guideId: slug,
+  appliesToClasses: z.array(slug),
+}).strict();
+
 export const guidesFile = z.object({
   version: z.literal(1),
   /** In their order. */
   guides: z.array(guide),
+  /** The rose calendar for Ruse, in file order. */
+  calendar: z.array(calendarTask),
 }).strict();
 
 export type CuratedGuide = z.infer<typeof curatedGuide>;
 export type GuideImage = z.infer<typeof guideImage>;
 export type Guide = z.infer<typeof guide>;
 export type GuidesFile = z.infer<typeof guidesFile>;
+export type CalendarTask = z.infer<typeof calendarTask>;
