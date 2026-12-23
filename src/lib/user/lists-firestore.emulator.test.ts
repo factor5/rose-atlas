@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { deleteApp, initializeApp } from 'firebase/app';
-import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { connectFirestoreEmulator, getFirestore, waitForPendingWrites } from 'firebase/firestore';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EMULATOR_HOST, EMULATOR_PORTS, EMULATOR_PROJECT_ID } from './emulator';
 import { watchLists, type ListsWatch } from './lists-firestore';
@@ -143,6 +143,30 @@ describe('lists', () => {
     await watch.ready;
     watch.add('wish', 'peace');
     expect(seen.at(-1)).toEqual(['wish']);
+  });
+
+  it('never show an earlier change again when its snapshot comes after a later one', async () => {
+    // Two quick taps: the first change's snapshots arrive after the second change is made, and must not undo
+    // it on screen, or the next tap acts on the wrong list (the "Махни" scenario in notes.feature).
+    const uid = `user-${++users}`;
+    const seen: string[][] = [];
+    await device(uid);
+    const app = initializeApp({ projectId: EMULATOR_PROJECT_ID }, `lists-${apps.length}`);
+    apps.push(app);
+    const db = getFirestore(app);
+    connectFirestoreEmulator(db, EMULATOR_HOST, EMULATOR_PORTS.firestore, { mockUserToken: { sub: uid, email: EMAIL, email_verified: true } });
+    const watch = watchLists(db, uid, ({ state }) => seen.push(listsOf(state, 'peace')));
+    watches.push(watch);
+    await watch.ready;
+    watch.add('mine', 'peace');
+    await waitForPendingWrites(db);
+    watch.add('wish', 'peace');
+    watch.add('mine', 'peace');
+    const from = seen.length - 1;
+    // Once the server has both changes, every snapshot either change raised has reached the watch.
+    await waitForPendingWrites(db);
+    const after = seen.slice(from);
+    expect(after).toEqual(after.map(() => ['mine']));
   });
 });
 
