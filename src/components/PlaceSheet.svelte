@@ -53,8 +53,13 @@
     place = next;
     results = [];
     query = '';
+    if (!navigator.onLine) {
+      shift = 0;
+      problem = 'offline';
+      return;
+    }
     suggesting = true;
-    const suggestion = navigator.onLine ? await suggestedShift(next).catch(() => null) : null;
+    const suggestion = await suggestedShift(next).catch(() => null);
     suggesting = false;
     shift = suggestion ?? 0;
     problem = suggestion === null ? 'noClimate' : null;

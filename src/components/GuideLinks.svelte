@@ -7,7 +7,7 @@
   import { t } from '../lib/i18n';
   import { hashForGuide } from '../lib/tabs';
   import type { CatalogueIndex } from '../lib/catalogue/store';
-  import { placeDate, tasksForClass, tasksForMonth } from '../lib/guides/calendar';
+  import { halfKey, placeDate, tasksForClass, tasksForMonth } from '../lib/guides/calendar';
   import { loadGuides, type GuidesIndex } from '../lib/guides/store';
   import { userLists } from '../lib/user/lists.svelte';
 
@@ -37,7 +37,7 @@
       {#each tasks as { task, half }, i (i)}
         <li>
           {task.task}
-          {#if half}<span class="half">{t(half === 'early' ? 'calendar.early' : 'calendar.late')}</span>{/if}
+          {#if half}<span class="half">{t(halfKey(half))}</span>{/if}
           <a href={hashForGuide(task.guideId)}>{index?.guide(task.guideId)?.title}</a>
         </li>
       {/each}
