@@ -3,7 +3,7 @@
 Written by `npm run build:data`; do not edit by hand.
 
 - **App code:** MIT (`LICENSE`).
-- **Catalogue text** (descriptions, care notes and the other texts in `data/curated/`), written for this app: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Catalogue and guide text** (descriptions, care notes, the guides and the other texts in `data/curated/`), written for this app: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Facts and ids from Wikidata:** CC0.
 - **Images:** each keeps its own licence, below. They are shown from Wikimedia Commons, not copied into this repository.
 
@@ -287,3 +287,13 @@ Written by `npm run build:data`; do not edit by hand.
 | Zéphirine Drouhin | [Rose Zephirine Drouhin バラ ゼフィリーヌ ドルーアン (14231776580).jpg](https://commons.wikimedia.org/wiki/File:Rose_Zephirine_Drouhin_%E3%83%90%E3%83%A9_%E3%82%BC%E3%83%95%E3%82%A3%E3%83%AA%E3%83%BC%E3%83%8C_%E3%83%89%E3%83%AB%E3%83%BC%E3%82%A2%E3%83%B3_(14231776580).jpg) | T.Kiya from Japan | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | Zéphirine Drouhin | [Rosa Zephirine Douhin - Francia 1868 (11982429674).jpg](https://commons.wikimedia.org/wiki/File:Rosa_Zephirine_Douhin_-_Francia_1868_(11982429674).jpg) | someone10x | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | Zéphirine Drouhin | [Rosa 'Zephirine Drouhin'.jpg](https://commons.wikimedia.org/wiki/File:Rosa_%27Zephirine_Drouhin%27.jpg) | A. Barra | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+
+## Guide images
+
+| Guide | Image | Author | Licence |
+|---|---|---|---|
+| Засаждане стъпка по стъпка | [English Roses plants growing in New Jersey in April.jpg](https://commons.wikimedia.org/wiki/File:English_Roses_plants_growing_in_New_Jersey_in_April.jpg) | Tomwsulcer | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| Резитба според вида роза | [Bypass pruners.jpg](https://commons.wikimedia.org/wiki/File:Bypass_pruners.jpg) | Gmihail at Serbian Wikipedia | [CC BY-SA 3.0 rs](https://creativecommons.org/licenses/by-sa/3.0/rs/deed.en) |
+| Болести и неприятели | [Roos sterroetdauw (Diplocarpon rosae) bij Zéphirine Drouin.jpg](https://commons.wikimedia.org/wiki/File:Roos_sterroetdauw_(Diplocarpon_rosae)_bij_Z%C3%A9phirine_Drouin.jpg) | Rasbak | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| Болести и неприятели | [Podosphaera pannosa G44 (3).jpg](https://commons.wikimedia.org/wiki/File:Podosphaera_pannosa_G44_(3).jpg) | Jerzy Opioła | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Болести и неприятели | [Macrosiphum rosae auf Rosenknospe.jpg](https://commons.wikimedia.org/wiki/File:Macrosiphum_rosae_auf_Rosenknospe.jpg) | Karl432 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |

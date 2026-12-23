@@ -5,7 +5,7 @@ const file = 'File:Rosa Peace.jpg';
 
 function inputs(): BuildInputs {
   return {
-    classes: [{ id: 'hybrid-tea', code: 'HT', group: 'modern', name: { bg: 'Чайно-хибридна', en: 'Hybrid Tea' } }],
+    classes: [{ id: 'hybrid-tea', code: 'HT', group: 'modern', name: { bg: 'Чайно-хибридна', en: 'Hybrid Tea' }, guideIds: ['pruning'] }],
     breeders: [{ id: 'meilland', name: 'Meilland', country: 'FR' }],
     awards: [{ id: 'wfrs-hall-of-fame', name: { bg: 'Световна зала на славата на розите', en: 'Rose Hall of Fame' }, issuer: 'WFRS' }],
     colors: [{ id: 'yellow', name: 'жълт', hex: '#F2C94C' }, { id: 'pink', name: 'розов', hex: '#E58FB0' }],
@@ -82,7 +82,7 @@ describe('buildCatalogue', () => {
         wikidata: 'https://www.wikidata.org/wiki/Q1',
       },
     });
-    expect(r.catalogue.classes).toEqual([{ id: 'hybrid-tea', code: 'HT', group: 'modern', name: 'Чайно-хибридна' }]);
+    expect(r.catalogue.classes).toEqual([{ id: 'hybrid-tea', code: 'HT', group: 'modern', name: 'Чайно-хибридна', guideIds: ['pruning'] }]);
     expect(r.catalogue.images[0]).toMatchObject({ id: 'Rosa Peace.jpg', roseId: 'peace', author: 'Ana', license: 'CC BY-SA 4.0' });
     expect(r.drafts).toEqual(['peace']);
     expect(JSON.stringify(r.catalogue)).not.toContain('Description.');
@@ -163,5 +163,16 @@ describe('licencesMarkdown', () => {
     if (!r.ok) throw new Error(r.errors.join('\n'));
     expect(licencesMarkdown(r.catalogue)).toContain(
       '| Peace | [Rosa Peace.jpg](https://commons.wikimedia.org/wiki/File:Rosa_Peace.jpg) | Ana | CC BY-SA 4.0 |');
+  });
+
+  it('lists the guides\' images under their own heading', () => {
+    const r = buildCatalogue(inputs());
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    const image = { id: 'Shears.jpg', caption: 'Ножица.', url: 'https://upload.wikimedia.org/s.jpg', thumbUrl: 'https://upload.wikimedia.org/t/s.jpg',
+      width: 10, height: 10, author: 'Bo', license: 'CC0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shears.jpg' };
+    const md = licencesMarkdown(r.catalogue, [{ slug: 'pruning', title: 'Резитба', summary: '', order: 7, appliesToClasses: [], months: [], roses: [],
+      images: [image], body: [{ kind: 'image', image: 0 }] }]);
+    expect(md).toContain('## Guide images\n\n| Guide | Image | Author | Licence |');
+    expect(md).toContain('| Резитба | [Shears.jpg](https://commons.wikimedia.org/wiki/File:Shears.jpg) | Bo | CC0 |');
   });
 });

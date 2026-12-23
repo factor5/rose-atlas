@@ -3,13 +3,13 @@
 // The plan's "Data model" section is the reference; docs/specs/catalogue-data.md has the rules.
 import { z } from 'zod';
 
-const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'a lowercase slug such as hybrid-tea');
+export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'a lowercase slug such as hybrid-tea');
 const qid = z.string().regex(/^Q\d+$/, 'a Wikidata id such as Q123');
 const year = z.number().int().min(1000).max(2100);
 const range = (min: number, max: number) =>
   z.tuple([z.number().min(min).max(max), z.number().min(min).max(max)])
     .refine(([a, b]) => a <= b, 'the first number is the smaller one');
-const commonsFile = z.string().regex(/^File:.+\.(jpe?g|png|webp|tiff?)$/i, 'a Commons file title such as File:Rosa Peace.jpg');
+export const commonsFile = z.string().regex(/^File:.+\.(jpe?g|png|webp|tiff?)$/i, 'a Commons file title such as File:Rosa Peace.jpg');
 
 /** Text kept in Bulgarian for the app and in English, from the sources, for checking. Bulgarian is required. */
 export const bgEn = z.object({
@@ -31,6 +31,8 @@ export const curatedClass = z.object({
   code: z.string().min(1),
   group: z.enum(groups),
   name: bgEn,
+  /** The guides a rose of this class links to from its page, in this order. */
+  guideIds: z.array(slug).default([]),
 }).strict();
 
 export const curatedBreeder = z.object({
@@ -170,7 +172,7 @@ export const rose = z.object({
 export const catalogue = z.object({
   version: z.literal(1),
   roses: z.array(rose),
-  classes: z.array(z.object({ id: slug, code: z.string(), group: z.enum(groups), name: z.string() })),
+  classes: z.array(z.object({ id: slug, code: z.string(), group: z.enum(groups), name: z.string(), guideIds: z.array(slug) })),
   breeders: z.array(z.object({ id: slug, name: z.string(), country: z.string().optional(), website: z.url().optional() })),
   awards: z.array(z.object({ id: slug, name: z.string(), issuer: z.string() })),
   colors: z.array(z.object({ id: slug, name: z.string(), hex: z.string() })),

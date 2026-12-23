@@ -1,5 +1,5 @@
 // npm run fetch:data — refreshes data/sources/ from Wikidata and Wikimedia Commons for the roses in
-// data/curated/roses/. Run by hand, with network; commit the result. One request a second.
+// data/curated/roses/ and the photos of the guides in data/curated/guides/. Run by hand, with network; commit the result. One request a second.
 // Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 (Node's fetch ignores HTTPS_PROXY otherwise).
 //
 //   npm run fetch:data                      refresh both snapshots
@@ -9,7 +9,9 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { imageFromPage, type ImageInfoPage } from '../../src/lib/catalogue/commons.ts';
 import { isAllowedLicence } from '../../src/lib/catalogue/licences.ts';
 import type { CommonsSnapshot, WikidataSnapshot } from '../../src/lib/catalogue/schema.ts';
-import { commonsFile, readInputs, sourcesDir, stableJson, wikidataFile } from './files.ts';
+import { parse } from 'yaml';
+import { splitFrontMatter } from '../../src/lib/guides/markdown.ts';
+import { commonsFile, readGuides, readInputs, sourcesDir, stableJson, wikidataFile } from './files.ts';
 
 const UA = 'RoseAtlasDataBuild/0.1 (https://github.com/factor5/rose-atlas; catalogue build, run by hand)';
 const WIKIDATA = 'https://www.wikidata.org/w/api.php';
@@ -96,7 +98,11 @@ async function refresh() {
   const { roses } = readInputs();
   const all = Object.values(roses) as { wikidata?: string; images?: string[] }[];
   const ids = [...new Set(all.flatMap((r) => (r.wikidata ? [r.wikidata] : [])))].sort();
-  const files = [...new Set(all.flatMap((r) => r.images ?? []))].sort();
+  const guideFiles = Object.values(readGuides()).flatMap((text) => {
+    const meta = parse(splitFrontMatter(text)?.meta ?? '') as { images?: { file: string }[] } | null;
+    return (meta?.images ?? []).map((i) => i.file);
+  });
+  const files = [...new Set([...all.flatMap((r) => r.images ?? []), ...guideFiles])].sort();
   mkdirSync(sourcesDir, { recursive: true });
   writeFileSync(wikidataFile, stableJson(await fetchWikidata(ids)));
   console.log(`fetch:data: ${ids.length} Wikidata item(s) → data/sources/wikidata.json`);

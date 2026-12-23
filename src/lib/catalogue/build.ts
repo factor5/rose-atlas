@@ -7,7 +7,8 @@ import {
   curatedRose, wikidataSnapshot,
   type Catalogue, type CuratedRose, type Image, type Rose,
 } from './schema.ts';
-import { isAllowedLicence } from './licences.ts';
+import { creditProblems } from './licences.ts';
+import type { Guide } from '../guides/schema.ts';
 
 export interface BuildInputs {
   /** Rose id (the file name without .yaml) to its parsed YAML. */
@@ -83,9 +84,7 @@ export function buildCatalogue(input: BuildInputs): BuildResult {
     for (const file of r.images) {
       const img = commons[file];
       if (!img) { bad(`${file} is not in sources/commons.json (run npm run fetch:data)`); continue; }
-      if (!img.author.trim()) bad(`${file} has no author`);
-      if (!img.license.trim()) bad(`${file} has no licence`);
-      else if (!isAllowedLicence(img.license)) bad(`${file} has licence "${img.license}"; only CC0, CC BY, CC BY-SA or public domain are allowed`);
+      creditProblems(file, img).forEach(bad);
       const iid = imageId(file);
       const owner = imageOwner.get(iid);
       if (owner) { bad(`${file} is already used by ${owner}`); continue; }
@@ -143,7 +142,7 @@ export function buildCatalogue(input: BuildInputs): BuildResult {
   const result = catalogueSchema.safeParse({
     version: 1,
     roses,
-    classes: byId(classes).map((c) => ({ id: c.id, code: c.code, group: c.group, name: c.name.bg })),
+    classes: byId(classes).map((c) => ({ id: c.id, code: c.code, group: c.group, name: c.name.bg, guideIds: c.guideIds })),
     breeders: byId(breeders),
     awards: byId(awards).map((a) => ({ id: a.id, name: a.name.bg, issuer: a.issuer })),
     colors: byId(colors),
@@ -153,25 +152,28 @@ export function buildCatalogue(input: BuildInputs): BuildResult {
   return { ok: true, catalogue: result.data, drafts };
 }
 
-/** DATA-LICENSES.md: the text licence and every image's credit. */
-export function licencesMarkdown(cat: Catalogue): string {
+/** DATA-LICENSES.md: the text licence and every image's credit, the roses' and the guides'. */
+export function licencesMarkdown(cat: Catalogue, guides: Guide[] = []): string {
   const names = new Map(cat.roses.map((r) => [r.id, r.name]));
   const esc = (s: string) => s.replace(/\|/g, '\\|');
-  const rows = cat.images.map((i) =>
-    `| ${esc(names.get(i.roseId) ?? i.roseId)} | [${esc(i.id)}](${i.sourceUrl}) | ${esc(i.author)} | ${i.licenseUrl ? `[${esc(i.license)}](${i.licenseUrl})` : esc(i.license)} |`);
+  const row = (owner: string, i: Pick<Image, 'id' | 'sourceUrl' | 'author' | 'license' | 'licenseUrl'>) =>
+    `| ${esc(owner)} | [${esc(i.id)}](${i.sourceUrl}) | ${esc(i.author)} | ${i.licenseUrl ? `[${esc(i.license)}](${i.licenseUrl})` : esc(i.license)} |`;
+  const rows = cat.images.map((i) => row(names.get(i.roseId) ?? i.roseId, i));
+  const guideRows = guides.flatMap((g) => g.images.map((i) => row(g.title, i)));
   return [
     '# Data licences',
     '',
     'Written by `npm run build:data`; do not edit by hand.',
     '',
     '- **App code:** MIT (`LICENSE`).',
-    '- **Catalogue text** (descriptions, care notes and the other texts in `data/curated/`), written for this app: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).',
+    '- **Catalogue and guide text** (descriptions, care notes, the guides and the other texts in `data/curated/`), written for this app: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).',
     '- **Facts and ids from Wikidata:** CC0.',
     '- **Images:** each keeps its own licence, below. They are shown from Wikimedia Commons, not copied into this repository.',
     '',
     '| Rose | Image | Author | Licence |',
     '|---|---|---|---|',
     ...rows,
+    ...(guideRows.length ? ['', '## Guide images', '', '| Guide | Image | Author | Licence |', '|---|---|---|---|', ...guideRows] : []),
     '',
   ].join('\n');
 }
