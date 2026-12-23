@@ -97,7 +97,9 @@ Today's half is "early" for days 1 to 15 and "late" from day 16 (the date in her
 ### Calendar shift
 
 - The year has 24 half-months. A task with a half sits in one of them; a task without a half sits in both halves of its month. A shift of n moves every half-month n places later (negative: earlier), around the year (late December +1 is early January). A task without a half that lands across two months after an odd shift shows in each, with the half named.
-- The suggestion: Δ = the place's average March–May temperature minus Ruse's (Ruse's value computed the same way and kept in the code); shift = round(−Δ / 2), limited to −2…+2. So about 2 °C colder in spring is half a month later.
+- The suggestion: Δ = the place's average March–May temperature minus Ruse's (Ruse's value computed the same way and kept in the code); shift = round(−Δ / 3), halves rounded away from zero, limited to −2…+2. So about 3 °C colder in spring is half a month later: from 1.5 °C colder the suggestion is half a month later, from 4.5 °C a month (and the same earlier for warmer places).
+- Why 3 °C (the author's choice, 2026-12-23, replacing 2 °C after the guides' fact-check on the `research/guides-fact-check` branch): Ruse's monthly mean rises from 7.6 °C in March to 13.3 °C in April and 18.7 °C in May ([Wikipedia, Ruse climate table](https://en.wikipedia.org/wiki/Ruse,_Bulgaria)), about 5.5 °C a month, so half a month is about 2.7 °C; European phenology series give about 2.5 to 4.6 days of delay per °C ([Menzel et al. 2006](https://ui.adsabs.harvard.edu/abs/2006GCBio..12.1969M/abstract)). The `calendar` guide says the same.
+- A shift she has already saved stays as saved when the rule changes: it is her choice. Only a new place search uses the new rule.
 - The data build's check that every month has a tip for each half still holds after any shift, since the shift moves the whole year.
 - The watering tip's months (April to October) do not shift.
 
