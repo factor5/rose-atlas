@@ -18,7 +18,9 @@ const guides = indexGuides(builtGuides.guides);
 
 describe('indexGuides', () => {
   it('lists the guides in the plan\'s order', () => {
-    expect(guides.guides.map((g) => g.slug)).toEqual(['planting', 'pruning', 'pests-diseases']);
+    expect(guides.guides.map((g) => g.slug)).toEqual([
+      'choosing', 'planning', 'buying', 'planting', 'watering', 'feeding', 'pruning', 'pests-diseases', 'winter', 'cuttings', 'cut-roses',
+    ]);
   });
 
   it('finds a guide by its slug, and nothing for an unknown one', () => {
@@ -27,7 +29,8 @@ describe('indexGuides', () => {
   });
 
   it('gives the guides a class names, in its order, and none for a rose without a class', () => {
-    expect(guides.forClass(cat, 'hybrid-tea').map((g) => g.slug)).toEqual(['planting', 'pruning', 'pests-diseases']);
+    expect(guides.forClass(cat, 'hybrid-tea').map((g) => g.slug))
+      .toEqual(['planting', 'watering', 'feeding', 'pruning', 'pests-diseases', 'winter']);
     expect(guides.forClass(cat, undefined)).toEqual([]);
     expect(guides.forClass(cat, 'no-such-class')).toEqual([]);
   });

@@ -5,114 +5,114 @@
   code: Sp
   group: species
   name: { bg: Дива (видова) роза, en: Species }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: gallica
   code: Gal
   group: old-garden
   name: { bg: Галика, en: Gallica }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: damask
   code: D
   group: old-garden
   name: { bg: Дамаска роза, en: Damask }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: alba
   code: A
   group: old-garden
   name: { bg: Алба, en: Alba }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: centifolia
   code: C
   group: old-garden
   name: { bg: Центифолия, en: Centifolia }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: moss
   code: M
   group: old-garden
   name: { bg: Мъхеста роза, en: Moss }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: china
   code: Ch
   group: old-garden
   name: { bg: Китайска роза, en: China }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: tea
   code: T
   group: old-garden
   name: { bg: Чайна роза, en: Tea }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: bourbon
   code: B
   group: old-garden
   name: { bg: Бурбонска роза, en: Bourbon }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: noisette
   code: N
   group: old-garden
   name: { bg: Нуазетова роза, en: Noisette }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: hybrid-perpetual
   code: HP
   group: old-garden
   name: { bg: Хибридна ремонтантна, en: Hybrid Perpetual }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: polyantha
   code: Pol
   group: modern
   name: { bg: Полиантова роза, en: Polyantha }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: hybrid-musk
   code: HMsk
   group: modern
   name: { bg: Мускусен хибрид, en: Hybrid Musk }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: hybrid-tea
   code: HT
   group: modern
   name: { bg: Чайно-хибридна, en: Hybrid Tea }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: floribunda
   code: F
   group: modern
   name: { bg: Флорибунда, en: Floribunda }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: grandiflora
   code: Gr
   group: modern
   name: { bg: Грандифлора, en: Grandiflora }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: shrub
   code: S
   group: modern
   name: { bg: Храстовидна (шръб), en: Shrub }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: english
   code: S (Aus)
   group: modern
   name: { bg: Английска роза (Дейвид Остин), en: English Rose (David Austin) }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: hybrid-rugosa
   code: HRg
   group: modern
   name: { bg: Ругоза хибрид, en: Hybrid Rugosa }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: climber
   code: LCl
   group: modern
   name: { bg: Едроцветна катерлива, en: Large-flowered Climber }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: rambler
   code: HWich
   group: modern
   name: { bg: Рамблер (катерлива с гъвкави стъбла), en: Rambler }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: miniature
   code: Min
   group: modern
   name: { bg: Миниатюрна, en: Miniature }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
 - id: groundcover
   code: S (GC)
   group: modern
   name: { bg: Почвопокривна, en: Ground cover }
-  guideIds: [planting, pruning, pests-diseases]
+  guideIds: [planting, watering, feeding, pruning, pests-diseases, winter]
