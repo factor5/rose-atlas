@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { createBdd } from 'playwright-bdd';
+import { createBdd, type DataTable } from 'playwright-bdd';
 import { test } from './fixtures';
 
 const { When, Then } = createBdd(test);
@@ -8,8 +8,9 @@ const guides = (page: Page) => page.getByRole('list', { name: 'Статии', ex
 const article = (page: Page) => page.getByRole('article');
 const names = (text: string) => text.split(', ');
 
-Then('статиите са {текст}', async ({ page }, titles: string) => {
-  await expect(guides(page).getByRole('heading')).toHaveText(names(titles));
+// One title a row: some titles have commas in them.
+Then('статиите са:', async ({ page }, titles: DataTable) => {
+  await expect(guides(page).getByRole('heading')).toHaveText(titles.raw().map(([title]) => title));
 });
 
 Then('всяка статия има снимка', async ({ page }) => {
