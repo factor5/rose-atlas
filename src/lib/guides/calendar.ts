@@ -69,11 +69,11 @@ export const tasksForClass = (tasks: readonly MonthTask[], classId: string): Mon
   tasks.filter(({ task }) => !task.appliesToClasses.length || task.appliesToClasses.includes(classId));
 
 /**
- * The shift suggested for a place: Δ = its average March–May temperature minus Ruse's, shift = round(−Δ / 2)
+ * The shift suggested for a place: Δ = its average March–May temperature minus Ruse's, shift = round(−Δ / 3)
  * (halves away from zero, so it works the same for warmer and colder places), from −2 to +2.
  */
 export function suggestShift(placeSpring: number, ruseSpring: number): Shift {
-  const x = -(placeSpring - ruseSpring) / 2;
+  const x = -(placeSpring - ruseSpring) / 3;
   const rounded = Math.sign(x) * Math.round(Math.abs(x));
   return (Math.max(-2, Math.min(2, rounded)) || 0) as Shift;
 }
