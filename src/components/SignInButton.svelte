@@ -4,7 +4,7 @@
   import { t } from '../lib/i18n';
   import { session } from '../lib/user/session.svelte';
 
-  let { onSignedIn, label, second = false }: { onSignedIn?: () => void; label?: string; second?: boolean } = $props();
+  let { onSignedIn, label, showProblem = true }: { onSignedIn?: () => void; label?: string; showProblem?: boolean } = $props();
 
   async function signIn() {
     if (await session.signIn()) onSignedIn?.();
@@ -14,7 +14,7 @@
 <button type="button" class="google" onclick={signIn} disabled={session.busy} aria-label={label}>
   {session.busy ? t('account.signingIn') : t('account.signIn')}
 </button>
-{#if session.problem && !second}
+{#if session.problem && showProblem}
   <p class="problem" role="alert">{t(`account.${session.problem}`)}</p>
 {/if}
 

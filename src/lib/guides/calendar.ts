@@ -24,6 +24,9 @@ export interface MonthTask {
   half?: Half;
 }
 
+/** The words for a task's half of the month. */
+export const halfKey = (half: Half): 'calendar.early' | 'calendar.late' => (half === 'early' ? 'calendar.early' : 'calendar.late');
+
 /** A day's place in a month: early for days 1 to 15, late from day 16. */
 export const halfOfDay = (day: number): Half => (day <= 15 ? 'early' : 'late');
 

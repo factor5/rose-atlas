@@ -7,7 +7,7 @@
   import { t } from '../lib/i18n';
   import { hashForGuide, hashForTab, PLACE_HASH } from '../lib/tabs';
   import { loadCatalogue, type CatalogueIndex } from '../lib/catalogue/store';
-  import { monthName, placeDate, tasksForMonth } from '../lib/guides/calendar';
+  import { halfKey, monthName, placeDate, tasksForMonth } from '../lib/guides/calendar';
   import type { Guide, GuidesIndex } from '../lib/guides/store';
   import { calendarPlaceLine } from '../lib/user/settings';
   import { userLists } from '../lib/user/lists.svelte';
@@ -18,7 +18,8 @@
   loadCatalogue().then((c) => (cat = c), () => {});
 
   const settings = $derived(userLists.settings);
-  let month = $state(placeDate(new Date(), userLists.settings.place.timezone).month);
+  // This month in her place, also when her settings arrive after the calendar opens; the buttons move it.
+  let month = $derived(placeDate(new Date(), settings.place.timezone).month);
   const tasks = $derived(tasksForMonth(index.calendar, month, settings.calendarShift));
   let expanded = $state(false);
 
@@ -66,7 +67,7 @@
       <li>
         <p class="task">{task.task}</p>
         <p class="meta">
-          {#if half}<span class="half">{t(half === 'early' ? 'calendar.early' : 'calendar.late')}</span>{/if}
+          {#if half}<span class="half">{t(halfKey(half))}</span>{/if}
           {#if task.appliesToClasses.length && cat}<span class="chip">{onlyFor(task.appliesToClasses)}</span>{/if}
           <a href={hashForGuide(task.guideId)}>{index.guide(task.guideId)?.title}</a>
         </p>

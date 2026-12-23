@@ -104,20 +104,24 @@
 </section>
 {/if}
 
+{#snippet placeText()}
+  <span class="place-text"><span>{placeLabel(userLists.settings.place)}</span><span class="hint">{t(shiftKey(userLists.settings.calendarShift))}</span></span>
+{/snippet}
+
 <section aria-labelledby="place-heading" bind:this={placeSection}>
   <h2 id="place-heading">{t('place.title')}</h2>
   {#if session.status === 'signed-in'}
     <button type="button" class="row place" onclick={() => (placeOpen = true)}>
-      <span class="place-text"><span>{placeLabel(userLists.settings.place)}</span><span class="hint">{t(shiftKey(userLists.settings.calendarShift))}</span></span>
+      {@render placeText()}
       <span aria-hidden="true">›</span>
     </button>
   {:else}
     <div class="row place">
-      <span class="place-text"><span>{placeLabel(userLists.settings.place)}</span><span class="hint">{t(shiftKey(userLists.settings.calendarShift))}</span></span>
+      {@render placeText()}
     </div>
     {#if session.status !== 'unavailable'}
       <p class="hint">{t('place.signedOut')}</p>
-      <div><SignInButton second label={t('place.signIn')} /></div>
+      <div><SignInButton showProblem={false} label={t('place.signIn')} /></div>
     {/if}
   {/if}
 </section>
