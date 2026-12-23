@@ -185,7 +185,7 @@ A static single-page app on GitHub Pages reads the catalogue from bundled JSON a
 - `users/{uid}/lists/{listId}/entries/{roseId}`: list entries with extra fields.
 - `users/{uid}/notes/{noteId}`: notes with `roseId`, date, type, text, photo paths.
 - `users/{uid}/customRoses/{id}`: roses she added by hand.
-- `users/{uid}/settings`: theme and reminders (location is fixed to Ruse).
+- `users/{uid}/settings/main`: her place and calendar shift (Ruse by default; see [guides-and-calendar](specs/guides-and-calendar.md)); the theme stays on the device.
 - Security rules: a user may read and write only under their own `uid`; an allow-list holding only her Google account. Storage rules follow the same path.
 
 ### Performance targets
@@ -219,7 +219,7 @@ All text shown in the app is Bulgarian. Fields marked {bg, en} keep the English 
 | ListEntry | `roseId` or `customRoseId`, `list` (favourites, wish, mine), `addedAt`, wish fields: `priority`, `shop`, `price`; mine fields: `plantedAt`, `location`, `source`, `photoPaths[]` |
 | Note | `id`, `roseId`, `date`, `type` (planted, pruned, fed, sprayed, bloom, problem, other), `text`, `photoPaths[]`, `createdAt`, `updatedAt` |
 | CustomRose | `id`, `name`, `classId`, `colors[]`, `description`, `photoPaths[]` |
-| Settings | `theme (system, light, dark), reminders; language fixed to Bulgarian, location fixed to Ruse` |
+| Settings | `place`, `calendarShift` (see [guides-and-calendar](specs/guides-and-calendar.md)); language fixed to Bulgarian; the theme is kept on the device |
 
 A rose may sit in Favourites and in one of Wish list or My roses at the same time; Wish list and My roses exclude each other.
 
@@ -270,7 +270,7 @@ Decisions:
 - Tab names: Открий (Discover), Каталог (Catalogue), Градина (My garden), Съвети (Guides), Профил (Profile).
 - Theme: follows the phone's light or dark setting by default; Профил has a switch Автоматично, Светла, Тъмна, remembered on the device.
 - Accounts: she uses her own account only; no shared editing.
-- Language: Bulgarian only, all content translated. Location: Ruse, Bulgaria, for weather and calendar timing.
+- Language: Bulgarian only, all content translated. Location: Ruse, Bulgaria, by default for weather and calendar timing; she can choose another place in Профил (decided 2026-12-23, [guides-and-calendar](specs/guides-and-calendar.md)).
 
 ## Overview
 
