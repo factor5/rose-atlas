@@ -43,6 +43,12 @@ export function stableJson(value: unknown): string {
   return JSON.stringify(sort(value), null, 2) + '\n';
 }
 
+/** data/curated/calendar.yaml, parsed; undefined when it is missing (the build says so). */
+export function readCalendar(): unknown {
+  const file = path.join(curatedDir, 'calendar.yaml');
+  return existsSync(file) ? yamlFile(file) : undefined;
+}
+
 /** Each guide's file text, by its slug (the file name without .md), from data/curated/guides/. */
 export function readGuides(): Record<string, string> {
   const dir = path.join(curatedDir, 'guides');

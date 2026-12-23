@@ -1,0 +1,251 @@
+# The rose calendar, written for Ruse (docs/specs/guides-and-calendar.md, "Calendar").
+# One task a line, in the order they show in their month. half: early (days 1–15) or late (from day 16);
+# without it a task is for the whole month. appliesToClasses: only for roses of these classes; without it, for all.
+# The seasonal tip on Открий is the month's first task for today's half, so each month starts with a task for
+# all roses, and has one for each half (a task without a half counts for both). Every guideId must be a guide.
+
+- month: 1
+  task:
+    bg: "Провери зимната завивка след силен вятър или размразяване и я оправи."
+    en: "Check the winter cover after strong wind or a thaw, and put it right."
+  guideId: winter
+- month: 1
+  task:
+    bg: "Отръскай тежкия сняг от катерливите и високите рози, за да не се кършат."
+    en: "Shake heavy snow off climbers and tall roses so they do not break."
+  guideId: winter
+- month: 1
+  task:
+    bg: "Разгледай каталозите и си направи списък кои рози искаш напролет."
+    en: "Browse the catalogues and list the roses you want for spring."
+  guideId: choosing
+
+- month: 2
+  task:
+    bg: "Почисти и наточи ножиците и трионите за резитбата."
+    en: "Clean and sharpen the shears and saws for pruning."
+  guideId: pruning
+- month: 2
+  task:
+    bg: "Поръчай розите с голи корени, за да пристигнат за пролетното засаждане."
+    en: "Order bare-root roses so they arrive for spring planting."
+  guideId: buying
+- month: 2
+  half: late
+  task:
+    bg: "В топли дни без мраз можеш да засаждаш рози с голи корени."
+    en: "On mild days without frost you can plant bare-root roses."
+  guideId: planting
+
+- month: 3
+  half: early
+  task:
+    bg: "Подготви почвата за новите рози: прекопай и смеси с компост."
+    en: "Prepare the soil for new roses: dig it over and mix in compost."
+  guideId: planning
+- month: 3
+  half: late
+  task:
+    bg: "Режи повтарящо цъфтящите рози, когато цъфне форзицията."
+    en: "Prune repeat-flowering roses when the forsythia blooms."
+  guideId: pruning
+- month: 3
+  half: late
+  task:
+    bg: "Започни да отвиваш розите постепенно, щом няма силни студове."
+    en: "Start uncovering the roses little by little once hard frosts are over."
+  guideId: winter
+- month: 3
+  half: late
+  task:
+    bg: "Засаждай рози с голи корени, щом почвата се размрази и не е кал."
+    en: "Plant bare-root roses once the soil has thawed and is not muddy."
+  guideId: planting
+
+- month: 4
+  half: early
+  task:
+    bg: "Махни последната завивка и разстели загърлената пръст около храста."
+    en: "Take off the last cover and spread the mounded soil around the bush."
+  guideId: winter
+- month: 4
+  task:
+    bg: "Нахрани розите с компост и първата доза тор за рози."
+    en: "Feed the roses with compost and the first dose of rose fertiliser."
+  guideId: feeding
+- month: 4
+  half: late
+  task:
+    bg: "Оглеждай младите връхчета за листни въшки."
+    en: "Check the young tips for aphids."
+  guideId: pests-diseases
+- month: 4
+  task:
+    bg: "Вържи новите дълги клони хоризонтално към опората."
+    en: "Tie new long canes horizontally to their support."
+  guideId: pruning
+  appliesToClasses: [climber, rambler]
+
+- month: 5
+  task:
+    bg: "Оглеждай листата за черни петна и брашнеста мана и махай болните."
+    en: "Check the leaves for black spot and powdery mildew, and remove the sick ones."
+  guideId: pests-diseases
+- month: 5
+  half: early
+  task:
+    bg: "Разстели мулч около розите, преди да дойдат жегите."
+    en: "Spread mulch around the roses before the heat comes."
+  guideId: watering
+- month: 5
+  half: late
+  task:
+    bg: "Режи първите рози за ваза рано сутрин."
+    en: "Cut the first roses for the vase early in the morning."
+  guideId: cut-roses
+
+- month: 6
+  task:
+    bg: "Махай прецъфтелите цветове, за да цъфти розата пак."
+    en: "Deadhead faded blooms so the rose flowers again."
+  guideId: pruning
+- month: 6
+  task:
+    bg: "Поливай обилно и рядко, рано сутрин, при корена."
+    en: "Water deeply and seldom, early in the morning, at the root."
+  guideId: watering
+- month: 6
+  half: early
+  task:
+    bg: "Нахрани розите след първия цъфтеж."
+    en: "Feed the roses after the first flush of flowers."
+  guideId: feeding
+- month: 6
+  half: late
+  task:
+    bg: "Режи зелени резници от клонки, които току-що са цъфтели."
+    en: "Take softwood cuttings from shoots that have just flowered."
+  guideId: cuttings
+- month: 6
+  half: late
+  task:
+    bg: "Режи цъфтелите клони веднага след цъфтежа."
+    en: "Prune the flowered canes right after flowering."
+  guideId: pruning
+  appliesToClasses: [rambler, gallica, damask, alba, centifolia, moss]
+
+- month: 7
+  task:
+    bg: "В жегите поливай редовно и дълбоко, по-добре сутрин."
+    en: "In the heat, water regularly and deeply, best in the morning."
+  guideId: watering
+- month: 7
+  half: early
+  task:
+    bg: "Дай последната доза тор; след средата на юли без азот."
+    en: "Give the last dose of fertiliser; no nitrogen after mid-July."
+  guideId: feeding
+- month: 7
+  task:
+    bg: "Махай прецъфтелите цветове и болните листа."
+    en: "Remove faded blooms and sick leaves."
+  guideId: pruning
+
+- month: 8
+  task:
+    bg: "Продължавай да поливаш в сухото време и подновявай мулча."
+    en: "Keep watering in dry weather and top up the mulch."
+  guideId: watering
+- month: 8
+  task:
+    bg: "Оглеждай за акари и брашнеста мана в горещото време."
+    en: "Watch for spider mites and powdery mildew in the hot weather."
+  guideId: pests-diseases
+- month: 8
+  half: late
+  task:
+    bg: "Планирай новите лехи и си избери рози за есенното засаждане."
+    en: "Plan new beds and pick roses for autumn planting."
+  guideId: planning
+
+- month: 9
+  task:
+    bg: "Спри да махаш прецъфтелите цветове, за да узреят клоните."
+    en: "Stop deadheading so the canes ripen."
+  guideId: winter
+- month: 9
+  task:
+    bg: "Намали поливането."
+    en: "Water less."
+  guideId: watering
+- month: 9
+  half: late
+  task:
+    bg: "Режи полуузрели резници от клоните на годината."
+    en: "Take semi-ripe cuttings from this year's canes."
+  guideId: cuttings
+
+- month: 10
+  task:
+    bg: "Събери и изнеси падналите болни листа."
+    en: "Gather up fallen sick leaves and take them away."
+  guideId: pests-diseases
+- month: 10
+  half: late
+  task:
+    bg: "Засаждай новите рози: есента е най-доброто време в Русе."
+    en: "Plant new roses: autumn is the best time in Ruse."
+  guideId: planting
+- month: 10
+  half: late
+  task:
+    bg: "Ако есента е суха, полей розите обилно веднъж."
+    en: "If the autumn is dry, water the roses deeply once."
+  guideId: watering
+- month: 10
+  task:
+    bg: "Разстели компост около розите за зимата."
+    en: "Spread compost around the roses for the winter."
+  guideId: feeding
+
+- month: 11
+  half: early
+  task:
+    bg: "Довърши есенното засаждане, докато почвата е топла."
+    en: "Finish autumn planting while the soil is warm."
+  guideId: planting
+- month: 11
+  half: late
+  task:
+    bg: "Загърли основата на розите с пръст или компост след първите слани."
+    en: "Mound soil or compost over the base of the roses after the first frosts."
+  guideId: winter
+- month: 11
+  task:
+    bg: "Съкрати с една трета много дългите клони, които вятърът ще кърши."
+    en: "Shorten very long canes that the wind would break by a third."
+  guideId: pruning
+- month: 11
+  half: late
+  task:
+    bg: "Завий нежните сортове и стеблата с агротекстил."
+    en: "Wrap tender varieties and standards in horticultural fleece."
+  guideId: winter
+
+- month: 12
+  half: early
+  task:
+    bg: "Довърши загърлянето и завиването, преди почвата да замръзне."
+    en: "Finish mounding and covering before the soil freezes."
+  guideId: winter
+- month: 12
+  half: late
+  task:
+    bg: "Провери завивката след бури и силен студ."
+    en: "Check the cover after storms and hard frost."
+  guideId: winter
+- month: 12
+  task:
+    bg: "Запиши в дневника кои рози как презимуваха и какво искаш догодина."
+    en: "Note in the journal how each rose did this year and what you want next year."
+  guideId: choosing

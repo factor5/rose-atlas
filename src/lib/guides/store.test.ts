@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildCatalogue } from '../catalogue/build.ts';
 import { indexCatalogue } from '../catalogue/store.ts';
-import { readGuides, readInputs } from '../../../tools/data/files.ts';
+import { readCalendar, readGuides, readInputs } from '../../../tools/data/files.ts';
 import { buildGuides } from './build.ts';
 import { indexGuides } from './store.ts';
 
@@ -11,7 +11,7 @@ const built = buildCatalogue(inputs);
 if (!built.ok) throw new Error(built.errors.join('\n'));
 const cat = indexCatalogue(built.catalogue);
 const builtGuides = buildGuides({
-  guides: readGuides(), classes: built.catalogue.classes, roseIds: built.catalogue.roses.map((r) => r.id), commons: inputs.commons,
+  guides: readGuides(), classes: built.catalogue.classes, roseIds: built.catalogue.roses.map((r) => r.id), commons: inputs.commons, calendar: readCalendar(),
 });
 if (!builtGuides.ok) throw new Error(builtGuides.errors.join('\n'));
 const guides = indexGuides(builtGuides.guides);
@@ -19,7 +19,7 @@ const guides = indexGuides(builtGuides.guides);
 describe('indexGuides', () => {
   it('lists the guides in the plan\'s order', () => {
     expect(guides.guides.map((g) => g.slug)).toEqual([
-      'choosing', 'planning', 'buying', 'planting', 'watering', 'feeding', 'pruning', 'pests-diseases', 'winter', 'cuttings', 'cut-roses',
+      'choosing', 'planning', 'buying', 'planting', 'watering', 'feeding', 'pruning', 'pests-diseases', 'winter', 'cuttings', 'cut-roses', 'calendar',
     ]);
   });
 
