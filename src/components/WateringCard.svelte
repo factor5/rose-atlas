@@ -3,10 +3,10 @@
   // place, and the advice from the fixed rule in lib/weather.ts. From April to October only; hidden when there is no
   // forecast younger than a day. Offline it shows the kept forecast with the time it was asked for.
   import { untrack } from 'svelte';
-  import { t, type TextKey } from '../lib/i18n';
+  import { t } from '../lib/i18n';
   import type { PlaceDate } from '../lib/guides/calendar';
   import type { Place } from '../lib/user/settings';
-  import { forecastFor, showsWatering, wateringTip, type Forecast } from '../lib/weather';
+  import { ADVICE_TEXT, forecastFor, showsWatering, wateringTip, type Forecast } from '../lib/weather';
 
   let { place, today }: { place: Place; today: PlaceDate } = $props();
 
@@ -29,8 +29,8 @@
   });
 
   const tip = $derived(forecast ? wateringTip(forecast.days, today) : undefined);
-  const degrees = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 0 });
-  const mm = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 1 });
+  // Tenths, as the rule reads them: 29,6 °C must not show as 30 °C beside "Не е нужно да поливаш днес."
+  const tenths = new Intl.NumberFormat('bg-BG', { maximumFractionDigits: 1 });
   const time = $derived(new Intl.DateTimeFormat('bg-BG', { hour: '2-digit', minute: '2-digit', timeZone: place.timezone }));
 </script>
 
@@ -38,9 +38,9 @@
   <section class="watering" aria-labelledby="discover-watering">
     <h2 id="discover-watering">{t('discover.watering')}</h2>
     <p class="place">{place.name}</p>
-    <p class="advice">{t(`discover.watering.${tip.advice}` as TextKey)}</p>
-    <p>{t('discover.watering.max', { t: degrees.format(tip.maxTemp) })}</p>
-    <p>{t('discover.watering.rain', { past: mm.format(tip.rainPast), next: mm.format(tip.rainNext) })}</p>
+    <p class="advice">{t(ADVICE_TEXT[tip.advice])}</p>
+    <p>{t('discover.watering.max', { t: tenths.format(tip.maxTemp) })}</p>
+    <p>{t('discover.watering.rain', { past: tenths.format(tip.rainPast), next: tenths.format(tip.rainNext) })}</p>
     <p class="small">
       {#if forecast.kept}<span>{t('discover.watering.kept', { time: time.format(forecast.fetchedAt) })}</span>{/if}
       <a href="https://open-meteo.com/" target="_blank" rel="noopener">{t('discover.watering.credit')}</a>

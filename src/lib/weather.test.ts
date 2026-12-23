@@ -16,7 +16,7 @@ describe('forecastUrl', () => {
     expect(url.origin + url.pathname).toBe('https://api.open-meteo.com/v1/forecast');
     expect(Object.fromEntries(url.searchParams)).toEqual({
       latitude: '43.85', longitude: '25.97', timezone: 'Europe/Sofia',
-      daily: 'temperature_2m_max,rain_sum', past_days: '4', forecast_days: '2',
+      daily: 'temperature_2m_max,rain_sum,showers_sum', past_days: '4', forecast_days: '2',
     });
   });
 });
@@ -29,6 +29,12 @@ describe('daysOf', () => {
       { date: '2026-06-15', maxTemp: 28.4, rain: 0 },
       { date: '2026-06-16', maxTemp: null, rain: 3.2 },
     ]);
+  });
+
+  it('adds showers to rain, since Open-Meteo counts summer storms apart', () => {
+    expect(daysOf({
+      daily: { time: ['2026-06-14', '2026-06-15', '2026-06-16'], temperature_2m_max: [30, 31, 29], rain_sum: [0.5, null, null], showers_sum: [12, 3, null] },
+    }).map((d) => d.rain)).toEqual([12.5, 3, null]);
   });
 
   it('gives no days for an answer without them', () => {

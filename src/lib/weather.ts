@@ -3,6 +3,7 @@
 // kept on the device, asked for at most once an hour and shown offline while younger than a day. Plain logic, no
 // screens. The service worker never caches the request.
 import type { PlaceDate } from './guides/calendar';
+import type { TextKey } from './i18n';
 import type { Place } from './user/settings';
 
 export const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -27,6 +28,10 @@ export interface DayWeather {
 
 /** The advice: "Изчакай, ще вали.", "Полей днес." or "Не е нужно да поливаш днес." */
 export type Advice = 'wait' | 'water' | 'no-need';
+/** Each advice's text. */
+export const ADVICE_TEXT = {
+  wait: 'discover.watering.wait', water: 'discover.watering.water', 'no-need': 'discover.watering.no-need',
+} as const satisfies Record<Advice, TextKey>;
 
 /** What the card shows. */
 export interface Watering {
@@ -46,30 +51,46 @@ export interface Forecast {
   kept: boolean;
 }
 
-/** The forecast request for a place: daily maximum and rain, four days back to tomorrow, in its time zone. */
-export const forecastUrl = (place: Pick<Place, 'latitude' | 'longitude' | 'timezone'>): string =>
+/** Where a forecast is for: the place's coordinates and time zone. */
+export type Spot = Pick<Place, 'latitude' | 'longitude' | 'timezone'>;
+export const spotOf = ({ latitude, longitude, timezone }: Spot): Spot => ({ latitude, longitude, timezone });
+const sameSpot = (a: Spot, b: Spot) => a.latitude === b.latitude && a.longitude === b.longitude && a.timezone === b.timezone;
+
+/**
+ * The forecast request for a place: daily maximum and rain, four days back to tomorrow, in its time zone. Open-Meteo
+ * counts showers (summer storms) apart from steady rain, so both are asked for and added up.
+ */
+export const forecastUrl = (spot: Spot): string =>
   `${FORECAST_URL}?${new URLSearchParams({
-    latitude: String(place.latitude), longitude: String(place.longitude), timezone: place.timezone,
-    daily: 'temperature_2m_max,rain_sum', past_days: '4', forecast_days: '2',
+    latitude: String(spot.latitude), longitude: String(spot.longitude), timezone: spot.timezone,
+    daily: 'temperature_2m_max,rain_sum,showers_sum', past_days: '4', forecast_days: '2',
   })}`;
 
 const numberOrNull = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+const column = (daily: Record<string, unknown> | undefined, name: string): unknown[] => (Array.isArray(daily?.[name]) ? daily[name] : []);
 
-/** The days in a forecast answer; none when it has none. */
+/** One day, if its date is a YYYY-MM-DD; the same check for a fresh answer and a kept one. */
+function dayOf(date: unknown, maxTemp: unknown, rain: unknown): DayWeather[] {
+  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? [{ date, maxTemp: numberOrNull(maxTemp), rain: numberOrNull(rain) }] : [];
+}
+
+/** The days in a forecast answer, rain and showers added up; none when it has none. */
 export function daysOf(answer: unknown): DayWeather[] {
   const daily = (answer as { daily?: Record<string, unknown> } | null)?.daily;
-  const times = Array.isArray(daily?.time) ? daily.time : [];
-  const temps = Array.isArray(daily?.temperature_2m_max) ? daily.temperature_2m_max : [];
-  const rain = Array.isArray(daily?.rain_sum) ? daily.rain_sum : [];
-  return times.flatMap((date, i) =>
-    typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? [{ date, maxTemp: numberOrNull(temps[i]), rain: numberOrNull(rain[i]) }] : []);
+  const temps = column(daily, 'temperature_2m_max');
+  const rain = column(daily, 'rain_sum');
+  const showers = column(daily, 'showers_sum');
+  return column(daily, 'time').flatMap((date, i) => {
+    const [r, sh] = [numberOrNull(rain[i]), numberOrNull(showers[i])];
+    return dayOf(date, temps[i], r === null && sh === null ? null : (r ?? 0) + (sh ?? 0));
+  });
 }
 
 /** The tip shows from April to October, in her place's months (the calendar's shift does not move them). */
 export const showsWatering = (month: number): boolean => month >= 4 && month <= 10;
 
 /** The date `offset` days from `date`, as YYYY-MM-DD. */
-function isoDay({ year, month, day }: PlaceDate, offset: number): string {
+export function isoDay({ year, month, day }: PlaceDate, offset: number): string {
   return new Date(Date.UTC(year, month - 1, day + offset)).toISOString().slice(0, 10);
 }
 
@@ -102,7 +123,7 @@ export interface WeatherDevice {
 }
 
 interface Kept {
-  place: { latitude: number; longitude: number; timezone: string };
+  place: Spot;
   fetchedAt: number;
   days: DayWeather[];
 }
@@ -115,26 +136,17 @@ const browser: WeatherDevice = {
   fetch: (url) => fetch(url),
 };
 
-const samePlace = (kept: Kept, place: Place) =>
-  kept.place.latitude === place.latitude && kept.place.longitude === place.longitude && kept.place.timezone === place.timezone;
-
 /** The kept forecast for `place`, or undefined when there is none, it is for another place, or it is unreadable. */
 function keptFor(place: Place, storage: WeatherDevice['storage']): Kept | undefined {
   try {
     const kept = JSON.parse(storage.getItem(KEPT_KEY) ?? 'null') as Kept | null;
     if (!kept?.place || typeof kept.fetchedAt !== 'number' || !Array.isArray(kept.days)) return undefined;
-    return samePlace(kept, place) ? { ...kept, days: daysOf({ daily: columns(kept.days) }) } : undefined;
+    if (!sameSpot(kept.place, place)) return undefined;
+    return { ...kept, days: kept.days.flatMap((d: Partial<DayWeather> | null) => dayOf(d?.date, d?.maxTemp, d?.rain)) };
   } catch {
     return undefined;
   }
 }
-
-/** The kept days back in the answer's columns, so they are read by the same checks as a fresh answer. */
-const columns = (days: unknown[]) => ({
-  time: days.map((d) => (d as DayWeather)?.date),
-  temperature_2m_max: days.map((d) => (d as DayWeather)?.maxTemp),
-  rain_sum: days.map((d) => (d as DayWeather)?.rain),
-});
 
 /**
  * The forecast for her place, as Открий shows it. The kept answer is used if it is younger than an hour; otherwise
@@ -149,7 +161,7 @@ export async function forecastFor(place: Place, device: WeatherDevice = browser)
     const res = await device.fetch(forecastUrl(place));
     const days = res.ok ? daysOf(await res.json()) : [];
     if (days.length) {
-      const fresh: Kept = { place: { latitude: place.latitude, longitude: place.longitude, timezone: place.timezone }, fetchedAt: now, days };
+      const fresh: Kept = { place: spotOf(place), fetchedAt: now, days };
       try {
         device.storage.setItem(KEPT_KEY, JSON.stringify(fresh));
       } catch {
