@@ -38,6 +38,8 @@ export function hashForGuide(slug: string): string {
 }
 
 export const CREDITS_HASH = '#/profile/credits';
+/** „Място“ in Профил. */
+export const PLACE_HASH = '#/profile/place';
 
 export function tabLabel(tab: Tab): TextKey {
   return `tab.${tab}`;

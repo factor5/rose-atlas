@@ -1,13 +1,17 @@
 <script lang="ts">
-  // Съвети (docs/specs/guides-and-calendar.md): the guides in the plan's order, each with its photo, title and
-  // one-line summary; `#/guides/<slug>` opens one.
+  // Съвети (docs/specs/guides-and-calendar.md): on top a card for the calendar, with this month's first task in
+  // her place; then the guides in the plan's order, each with its photo, title and one-line summary.
+  // `#/guides/<slug>` opens one, and `#/guides/calendar` the calendar.
   import EmptyState from '../components/EmptyState.svelte';
   import Photo from '../components/Photo.svelte';
   import RoseDrawing from '../components/RoseDrawing.svelte';
+  import Calendar from './Calendar.svelte';
   import GuideArticle from './GuideArticle.svelte';
   import { t } from '../lib/i18n';
   import { hashForGuide, hashForTab } from '../lib/tabs';
   import { loadGuides, type GuidesIndex } from '../lib/guides/store';
+  import { CALENDAR_SLUG, monthName, placeDate, tasksForMonth } from '../lib/guides/calendar';
+  import { userLists } from '../lib/user/lists.svelte';
 
   let { path }: { path: string[] } = $props();
 
@@ -15,6 +19,10 @@
   let index: GuidesIndex | undefined = $state();
   let failed = $state(false);
   const guide = $derived(slug ? index?.guide(slug) : undefined);
+
+  const settings = $derived(userLists.settings);
+  const month = $derived(placeDate(new Date(), settings.place.timezone).month);
+  const firstTask = $derived(index ? tasksForMonth(index.calendar, month, settings.calendarShift)[0] : undefined);
 
   loadGuides().then((g) => (index = g), () => (failed = true));
 </script>
@@ -26,7 +34,9 @@
   <h1>{t('guides.title')}</h1>
   <p class="center">{t('guides.loading')}</p>
 {:else if slug}
-  {#if guide}
+  {#if guide?.slug === CALENDAR_SLUG}
+    <Calendar {index} {guide} />
+  {:else if guide}
     {#key guide.slug}<GuideArticle {guide} />{/key}
   {:else}
     <h1>{t('guides.title')}</h1>
@@ -35,6 +45,11 @@
   {/if}
 {:else}
   <h1>{t('guides.title')}</h1>
+  <a class="calendar" href={hashForGuide(CALENDAR_SLUG)}>
+    <h2>{t('calendar.card', { place: settings.place.name })}</h2>
+    <p class="when">{monthName(month)}</p>
+    {#if firstTask}<p>{firstTask.task.task}</p>{/if}
+  </a>
   <ul class="guides" aria-label={t('guides.list')}>
     {#each index.guides as g (g.slug)}
       <li>
@@ -59,6 +74,24 @@
     margin: 16px 0 0;
     padding: 0;
     list-style: none;
+  }
+
+  .calendar {
+    display: block;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-card);
+    background: var(--tip-bg);
+    color: var(--tip-text);
+    text-decoration: none;
+  }
+
+  .calendar p {
+    color: inherit;
+  }
+
+  .calendar .when {
+    font-weight: 600;
   }
 
   .guides a {

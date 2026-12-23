@@ -4,8 +4,8 @@ Two kinds, both run by `tools/check.sh` (and CI):
 
 | Kind | Where | Run one | What it covers |
 |---|---|---|---|
-| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the backup file and its check; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`); the guides' Markdown, their build checks and the guides store on the real data (`src/lib/guides/`) |
-| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore and Storage security rules (`firestore.rules`, `storage.rules`) and the user store (the allow-list check, the lists and their fields, her own roses, notes, the gallery, making and restoring a backup) against the emulator |
+| Unit (Vitest) | `src/**/*.test.ts`, next to the code | `npx vitest run src/lib/tabs.test.ts` | logic: tabs and links, theme choice, texts; the backup file and its check; the catalogue schema, licence rules and data build, and the catalogue store (lookups, search, filters, sort) on the real data (`src/lib/catalogue/`); the guides' Markdown, their and the calendar's build checks, the calendar's shift and seasonal tip, and the guides store on the real data (`src/lib/guides/`); the rose of the day and newest roses (`discover.ts`); reading Open-Meteo's answers (`places.ts`); her settings (`src/lib/user/settings.ts`) |
+| Firebase emulator (Vitest) | `tests/rules/*.test.ts`, `src/**/*.emulator.test.ts` | `npm run test:emulator` | the Firestore and Storage security rules (`firestore.rules`, `storage.rules`) and the user store (the allow-list check, the lists and their fields, her own roses, notes, the gallery, her place, making and restoring a backup) against the emulator |
 | Behaviour (Playwright BDD) | `tests/features/*.feature`, in Bulgarian | `npm run test:e2e -- -g "Тема"` | what a person does on screen |
 
 ## Behaviour scenarios
@@ -17,6 +17,7 @@ Two kinds, both run by `tools/check.sh` (and CI):
 - Every scenario runs twice: on a phone (`Pixel 7`) and on a desktop window. Each starts with a fresh browser (no stored theme, no service worker).
 - The clock is fixed at 15 June 2026, 10:00, Sofia (`fixtures.ts`), and the locale is `bg-BG`.
 - Catalogue and guide photos from Wikimedia Commons are answered with a local stand-in image (`fixtures.ts`, through the browser context, so the service worker's requests are caught too); tests never reach Commons.
+- Open-Meteo (place search and climate) is never reached: every request to it fails as if offline (`fixtures.ts`), unless a scenario's step answers it with a made-up place and spring temperature (`places.steps.ts`).
 - The scenarios use the real `public/data/catalogue.json` and `guides.json`, so run `npm run build:data` first (`tools/check.sh` does).
 - Playwright builds the app and serves it with `vite preview` at `http://localhost:4173/rose-atlas/`, so the service worker and offline behaviour are the real ones.
 - No fixed waits: wait for a condition with `expect(...)` or `expect.poll`.

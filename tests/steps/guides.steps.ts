@@ -56,10 +56,11 @@ When('отворя раздела {текст} на розата', async ({ page
   await page.getByRole('main').getByRole('heading', { name: section, exact: true }).click();
 });
 
+// The section's first list: on a rose's page, "Този месец" follows the guides with links of its own.
 Then('в {текст} са връзките {текст}', async ({ page }, section: string, links: string) => {
-  await expect(page.getByRole('region', { name: section, exact: true }).getByRole('link')).toHaveText(names(links));
+  await expect(page.getByRole('region', { name: section, exact: true }).getByRole('list').first().getByRole('link')).toHaveText(names(links));
 });
 
 When('докосна връзката {текст} в {текст}', async ({ page }, name: string, section: string) => {
-  await page.getByRole('region', { name: section, exact: true }).getByRole('link', { name, exact: true }).click();
+  await page.getByRole('region', { name: section, exact: true }).getByRole('link', { name, exact: true }).first().click();
 });

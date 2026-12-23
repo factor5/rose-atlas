@@ -31,6 +31,9 @@
   --toast-bg: #2b2326;
   --toast-text: #fbf7f4;
   --toast-action: #e8c06a;
+  /* The seasonal tip on Открий is a green card (docs/plan.md, "Key screens"). */
+  --tip-bg: #e6efe2;
+  --tip-text: #23301f;
 
   color-scheme: light;
 }
@@ -49,6 +52,8 @@
   --toast-bg: #f2e9ec;
   --toast-text: #1a1517;
   --toast-action: #b23a5b;
+  --tip-bg: #26332a;
+  --tip-text: #e3eedf;
   color-scheme: dark;
 }
 
@@ -67,6 +72,8 @@
     --toast-bg: #f2e9ec;
     --toast-text: #1a1517;
     --toast-action: #b23a5b;
+    --tip-bg: #26332a;
+    --tip-text: #e3eedf;
     color-scheme: dark;
   }
 }
