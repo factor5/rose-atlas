@@ -181,8 +181,8 @@
 - month: 9
   half: late
   task:
-    bg: "Режи полуузрели резници от клоните на годината."
-    en: "Take semi-ripe cuttings from this year's canes."
+    bg: "Режи полуузрели резници и ги вкорени в саксия под бутилка."
+    en: "Take semi-ripe cuttings and root them in a pot under a bottle."
   guideId: cuttings
 
 - month: 10
@@ -193,8 +193,8 @@
 - month: 10
   half: late
   task:
-    bg: "Засаждай новите рози: есента е най-доброто време в Русе."
-    en: "Plant new roses: autumn is the best time in Ruse."
+    bg: "Засаждай новите рози, поне месец преди първите слани."
+    en: "Plant new roses, at least a month before the first frosts."
   guideId: planting
 - month: 10
   half: late
@@ -214,6 +214,12 @@
     bg: "Довърши есенното засаждане, докато почвата е топла."
     en: "Finish autumn planting while the soil is warm."
   guideId: planting
+- month: 11
+  half: early
+  task:
+    bg: "Режи узрели резници, след като листата окапят, и ги забоди в земята."
+    en: "Take ripe cuttings after leaf fall and stick them in the ground."
+  guideId: cuttings
 - month: 11
   half: late
   task:
