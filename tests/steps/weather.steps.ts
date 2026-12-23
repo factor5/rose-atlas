@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { createBdd, type DataTable } from 'playwright-bdd';
 import { test } from './fixtures';
-import { KEPT_KEY } from '../../src/lib/weather';
+import { isoDay, KEPT_KEY } from '../../src/lib/weather';
 
 const { Given, Then } = createBdd(test);
 
@@ -11,11 +11,8 @@ const RUSE = { latitude: 43.85, longitude: 25.97, timezone: 'Europe/Sofia' };
 // The forecast's days as the scenarios name them, counted from the scenario's date (15 June 2026 unless a step
 // moves it).
 const OFFSETS: Record<string, number> = { 'преди 4 дни': -4, 'преди 3 дни': -3, 'преди 2 дни': -2, вчера: -1, днес: 0, утре: 1 };
-const today = new WeakMap<Page, { month: number; day: number }>();
-const dayOf = (page: Page, name: string) => {
-  const { month, day } = today.get(page) ?? { month: 6, day: 15 };
-  return new Date(Date.UTC(2026, month - 1, day + OFFSETS[name])).toISOString().slice(0, 10);
-};
+const today = new WeakMap<Page, { year: number; month: number; day: number }>();
+const dayOf = (page: Page, name: string) => isoDay(today.get(page) ?? { year: 2026, month: 6, day: 15 }, OFFSETS[name]);
 const FORECAST = /^https:\/\/api\.open-meteo\.com\/v1\/forecast\?/;
 
 /** The table's days (ден | до °C | дъжд мм) as Open-Meteo answers them. */
@@ -63,7 +60,7 @@ Given('на телефона е запазена прогноза за Русе 
 });
 
 Given('днес е {int} януари 2026 г.', async ({ page }, day: number) => {
-  today.set(page, { month: 1, day });
+  today.set(page, { year: 2026, month: 1, day });
   await page.clock.setFixedTime(new Date(Date.UTC(2026, 0, day, 8)));
 });
 
