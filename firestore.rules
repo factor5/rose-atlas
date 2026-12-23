@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Розов атлас: personal data (docs/specs/accounts-and-lists.md, docs/specs/notes.md, docs/plan.md "Firestore structure and security").
+// Розов атлас: personal data (docs/specs/accounts-and-lists.md, docs/specs/notes.md, docs/specs/guides-and-calendar.md, docs/plan.md "Firestore structure and security").
 // Only accounts with a hand-made allowed/{email} document, created in the Firebase console and never in the
 // repo, may use the app, and each only under users/{their own uid}. Deploy by hand:
 //   npx firebase deploy --only firestore:rules
@@ -122,6 +122,33 @@ service cloud.firestore {
       match /photos/{id} {
         allow read, delete: if owner();
         allow create, update: if owner() && validGalleryPhoto(id);
+      }
+
+      // Her settings (docs/specs/guides-and-calendar.md): one document, users/{uid}/settings/main, with her place
+      // (name, optional region, country, coordinates, time zone) and the calendar shift in half-months.
+      function validPlace(p) {
+        return p is map && p.keys().hasOnly(['name', 'region', 'country', 'latitude', 'longitude', 'timezone'])
+          && p.keys().hasAll(['name', 'country', 'latitude', 'longitude', 'timezone'])
+          && p.name is string && p.name.size() >= 1 && p.name.size() <= 100
+          && (!('region' in p) || (p.region is string && p.region.size() >= 1 && p.region.size() <= 100))
+          && p.country is string && p.country.size() >= 1 && p.country.size() <= 100
+          && p.latitude is number && p.latitude >= -90 && p.latitude <= 90
+          && p.longitude is number && p.longitude >= -180 && p.longitude <= 180
+          && p.timezone is string && p.timezone.size() >= 1 && p.timezone.size() <= 64;
+      }
+
+      function validSettings(id) {
+        let d = request.resource.data;
+        return id == 'main'
+          && d.keys().hasOnly(['place', 'calendarShift', 'updatedAt']) && d.keys().hasAll(['place', 'calendarShift', 'updatedAt'])
+          && validPlace(d.place)
+          && d.calendarShift is int && d.calendarShift >= -2 && d.calendarShift <= 2
+          && d.updatedAt is timestamp;
+      }
+
+      match /settings/{id} {
+        allow read, delete: if owner();
+        allow create, update: if owner() && validSettings(id);
       }
     }
   }

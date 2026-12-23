@@ -8,7 +8,8 @@
 // Notes (docs/specs/notes.md) are in users/{uid}/notes, one document per note, and belong to a rose, not to a
 // list entry: they stay when a catalogue rose leaves its lists. The "Мои снимки" gallery is in users/{uid}/photos,
 // one document per photo, and stays with the rose in the same way. Her backup (backup.ts) is made from the
-// documents on the device, and restoring one replaces them all, on the server too.
+// documents on the device, and restoring one replaces them all, on the server too. Her settings (her place and
+// calendar shift, docs/specs/guides-and-calendar.md) are one document, users/{uid}/settings/main.
 import {
   Timestamp,
   collection,
@@ -26,6 +27,7 @@ import {
 } from './lists';
 import type { BackupData, BackupDoc } from './backup';
 import { isNoteType, photoRecord, photosOf, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
+import { settingsOf, type Settings } from './settings';
 
 /** What an add or removal did, with its undo for the toast. */
 export interface ListChange {
@@ -49,6 +51,12 @@ export interface ListsWatch {
   notes(): readonly Note[];
   /** All her gallery photos, in no particular order. */
   photos(): readonly GalleryPhoto[];
+  /** Her settings; null without a settings document (Ruse, no shift). */
+  settings(): Settings | null;
+  /** Saves her place and calendar shift. */
+  saveSettings(settings: Settings): void;
+  /** Deletes her settings, so Ruse with no shift applies again ("Върни Русе"). */
+  clearSettings(): void;
   /**
    * Adds a rose to a list with its first `fields`, moving it out of the other of Wish list and My roses (whose
    * fields go with it); null if it is there already.
@@ -90,10 +98,16 @@ export interface ListsWatch {
 const CUSTOM_ROSES = 'customRoses';
 const NOTES = 'notes';
 const PHOTOS = 'photos';
-type Store = ListName | typeof CUSTOM_ROSES | typeof NOTES | typeof PHOTOS;
-const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES, NOTES, PHOTOS];
+const SETTINGS = 'settings';
+/** The one settings document's id. */
+const SETTINGS_ID = 'main';
+type Store = ListName | typeof CUSTOM_ROSES | typeof NOTES | typeof PHOTOS | typeof SETTINGS;
+const STORES: readonly Store[] = [...LIST_NAMES, CUSTOM_ROSES, NOTES, PHOTOS, SETTINGS];
 /** The stores that are collections of their own under users/{uid}, not lists. */
-const OWN_COLLECTIONS: readonly Store[] = [CUSTOM_ROSES, NOTES, PHOTOS];
+const OWN_COLLECTIONS: readonly Store[] = [CUSTOM_ROSES, NOTES, PHOTOS, SETTINGS];
+const emptyStores = (): Record<Store, Map<string, DocumentData>> => ({
+  ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(), [PHOTOS]: new Map(), [SETTINGS]: new Map(),
+});
 
 /**
  * One document to set (to `local` on the device, `remote` on the server) or delete (null); with `update`, only
@@ -171,16 +185,17 @@ export interface ListsSnapshot {
   customRoses: CustomRoses;
   notes: readonly Note[];
   photos: readonly GalleryPhoto[];
+  /** Null without a settings document. */
+  settings: Settings | null;
 }
 
 export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: ListsSnapshot) => void): ListsWatch {
-  const raw: Record<Store, Map<string, DocumentData>> = {
-    ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(), [PHOTOS]: new Map(),
-  };
+  const raw = emptyStores();
   let state = emptyLists();
   let custom: CustomRoses = new Map();
   let notes: readonly Note[] = [];
   let photos: readonly GalleryPhoto[] = [];
+  let settings: Settings | null = null;
   const collectionOf = (store: Store) =>
     OWN_COLLECTIONS.includes(store) ? collection(db, 'users', uid, store) : collection(db, 'users', uid, 'lists', store, 'entries');
 
@@ -207,7 +222,9 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
     }));
     notes = [...raw[NOTES]].flatMap(([id, data]) => noteOf(id, data) ?? []);
     photos = [...raw[PHOTOS]].flatMap(([id, data]) => galleryPhotoOf(id, data) ?? []);
-    onChange?.({ state, customRoses: custom, notes, photos });
+    const settingsData = raw[SETTINGS].get(SETTINGS_ID);
+    settings = settingsData ? settingsOf(settingsData) : null;
+    onChange?.({ state, customRoses: custom, notes, photos, settings });
   }
 
   let settle: { resolve: () => void; reject: (e: unknown) => void };
@@ -301,6 +318,16 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
     customRoses: () => custom,
     notes: () => notes,
     photos: () => photos,
+    settings: () => settings,
+    saveSettings({ place, calendarShift }) {
+      // A place without a region leaves the field out: Firestore takes no undefined.
+      const { region, ...rest } = place;
+      const data = { place: region ? { ...rest, region } : rest, calendarShift };
+      apply([{ store: SETTINGS, id: SETTINGS_ID, local: { ...data, updatedAt: Timestamp.now() }, remote: { ...data, updatedAt: serverTimestamp() } }]);
+    },
+    clearSettings() {
+      if (raw[SETTINGS].has(SETTINGS_ID)) apply([{ store: SETTINGS, id: SETTINGS_ID, local: null, remote: null }]);
+    },
     add(list, roseId, fields = {}) {
       if (raw[list].has(roseId)) return null;
       const writes: Write[] = [newEntry(list, roseId, fields)];
@@ -408,12 +435,11 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
         customRoses: withIds(CUSTOM_ROSES),
         notes: withIds(NOTES),
         photos: withIds(PHOTOS),
+        ...(raw[SETTINGS].has(SETTINGS_ID) ? { settings: toBackup(raw[SETTINGS].get(SETTINGS_ID)!) } : {}),
       };
     },
     async replaceAll(data) {
-      const next: Record<Store, Map<string, DocumentData>> = {
-        ...perList(() => new Map<string, DocumentData>()), [CUSTOM_ROSES]: new Map(), [NOTES]: new Map(), [PHOTOS]: new Map(),
-      };
+      const next = emptyStores();
       for (const list of LIST_NAMES) {
         for (const entry of data.lists[list]) {
           const roseId = typeof entry.roseId === 'string' ? entry.roseId : customEntryId(String(entry.customRoseId));
@@ -423,6 +449,8 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       for (const store of [CUSTOM_ROSES, NOTES, PHOTOS] as const) {
         for (const record of data[store]) next[store].set(String(record.id), fromBackup(record));
       }
+      // A backup from before settings were kept has none: she is back to Ruse, as the file says.
+      if (data.settings) next[SETTINGS].set(SETTINGS_ID, fromBackup(data.settings));
       // What is not in the backup goes; what is, is written whole over what was there.
       const writes = STORES.flatMap((store) => [
         ...[...raw[store].keys()].filter((id) => !next[store].has(id)).map((id) => ({ store, id, value: null })),

@@ -240,3 +240,39 @@ describe('gallery photos', () => {
     }
   });
 });
+
+describe('settings', () => {
+  const at = (id = 'main') => user('rose-uid', ALLOWED).doc(`users/rose-uid/settings/${id}`);
+  const sofia = { name: 'София', region: 'София-град', country: 'България', latitude: 42.69751, longitude: 23.32415, timezone: 'Europe/Sofia' };
+  // The settings document as the app writes it; a field set to null is left out.
+  const settings = (fields: Record<string, unknown> = {}, place: Record<string, unknown> = {}) => Object.fromEntries(Object.entries({
+    place: Object.fromEntries(Object.entries({ ...sofia, ...place }).filter(([, value]) => value !== null)),
+    calendarShift: 1, updatedAt: new Date(), ...fields,
+  }).filter(([, value]) => value !== null));
+
+  it('are written, read and deleted in her own settings/main', async () => {
+    await assertSucceeds(at().set(settings()));
+    await assertSucceeds(at().set(settings({ calendarShift: -2 }, { region: null })));
+    await assertSucceeds(at().get());
+    await assertSucceeds(at().delete());
+  });
+
+  it('are only under her own uid, and only as main', async () => {
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/settings/main').set(settings()));
+    await assertFails(user('other-uid', ALLOWED).doc('users/rose-uid/settings/main').get());
+    await assertFails(user('stranger-uid', STRANGER).doc('users/stranger-uid/settings/main').set(settings()));
+    await assertFails(at('other').set(settings()));
+  });
+
+  it('refuse bad values', async () => {
+    for (const bad of [{ calendarShift: 3 }, { calendarShift: -3 }, { calendarShift: 0.5 }, { calendarShift: null }, { updatedAt: null }, { other: 1 }, { place: 'Русе' }]) {
+      await assertFails(at().set(settings(bad)));
+    }
+    for (const bad of [
+      { name: '' }, { name: 'x'.repeat(101) }, { name: null }, { country: null }, { region: '' }, { latitude: 91 }, { longitude: -181 },
+      { latitude: '43' }, { timezone: 'x'.repeat(65) }, { timezone: null }, { elevation: 40 },
+    ]) {
+      await assertFails(at().set(settings({}, bad)));
+    }
+  });
+});
