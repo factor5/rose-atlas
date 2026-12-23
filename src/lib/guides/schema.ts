@@ -1,7 +1,7 @@
 // The guides' shapes: a guide file's front matter (data/curated/guides/<slug>.md) and what the build writes
 // for the app (public/data/guides.json). docs/specs/guides-and-calendar.md has the rules.
 import { z } from 'zod';
-import { commonsFile, slug } from '../catalogue/schema.ts';
+import { commonsFile, image, slug } from '../catalogue/schema.ts';
 
 const bg = z.string().trim().min(1, 'the Bulgarian text is missing');
 
@@ -22,7 +22,6 @@ const span = z.object({
   text: z.string().min(1),
   bold: z.literal(true).optional(),
   guide: slug.optional(),
-  href: z.url().optional(),
 }).strict();
 
 export const block = z.discriminatedUnion('kind', [
@@ -32,18 +31,8 @@ export const block = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('image'), image: z.number().int().min(0) }).strict(),
 ]);
 
-export const guideImage = z.object({
-  id: z.string().min(1),
-  caption: z.string().min(1),
-  url: z.url(),
-  thumbUrl: z.url(),
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  author: z.string().min(1),
-  license: z.string().min(1),
-  licenseUrl: z.url().optional(),
-  sourceUrl: z.url(),
-}).strict();
+/** A guide's photo: a catalogue image's fields and credit, with its caption in place of the rose. */
+export const guideImage = image.omit({ roseId: true }).extend({ caption: z.string().min(1) }).strict();
 
 export const guide = z.object({
   slug,

@@ -35,8 +35,8 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        // The app shell, the catalogue (data/catalogue.json, from npm run build:data) and only the Latin and
-        // Cyrillic font files: the app is Bulgarian only.
+        // The app shell, the catalogue and the guides (data/catalogue.json and data/guides.json, from
+        // npm run build:data) and only the Latin and Cyrillic font files: the app is Bulgarian only.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}', 'data/*.json', '**/*-{latin,cyrillic}-*.woff2'],
         globIgnores: ['**/*-{latin-ext,cyrillic-ext,greek,greek-ext,vietnamese}-*'],
         navigateFallback: `${base}index.html`,

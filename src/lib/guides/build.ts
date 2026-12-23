@@ -2,10 +2,9 @@
 // and collects every reason they cannot ship (docs/specs/guides-and-calendar.md). Pure: the files are read and
 // written by tools/data/build-data.ts, after the catalogue, whose classes and roses the guides refer to.
 import { parse } from 'yaml';
-import type { z } from 'zod';
-import { commonsSnapshot } from '../catalogue/schema.ts';
+import { commonsSnapshot, slug as slugSchema } from '../catalogue/schema.ts';
 import { creditProblems } from '../catalogue/licences.ts';
-import { imageId } from '../catalogue/build.ts';
+import { imageId, issues } from '../catalogue/build.ts';
 import { parseMarkdown, splitFrontMatter, type Block, type Span } from './markdown.ts';
 import { curatedGuide, guidesFile, type Guide, type GuideImage, type GuidesFile } from './schema.ts';
 
@@ -20,9 +19,6 @@ export interface GuideInputs {
 }
 
 export type GuidesResult = { ok: true; guides: GuidesFile } | { ok: false; errors: string[] };
-
-const issues = (where: string, error: z.ZodError) =>
-  error.issues.map((i) => `${where}${i.path.length ? ` → ${i.path.join('.')}` : ''}: ${i.message}`);
 
 /** Every span of a block. */
 const spansOf = (b: Block): Span[] =>
@@ -42,7 +38,7 @@ export function buildGuides(input: GuideInputs): GuidesResult {
   for (const slug of Object.keys(input.guides).sort()) {
     const where = `guides/${slug}.md`;
     const bad = (msg: string) => errors.push(`${where}: ${msg}`);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) { bad('the file name must be a lowercase slug'); continue; }
+    if (!slugSchema.safeParse(slug).success) { bad('the file name must be a lowercase slug'); continue; }
     const parts = splitFrontMatter(input.guides[slug]);
     if (!parts) { bad('the file must start with front matter between two --- lines'); continue; }
     let meta: unknown;
@@ -71,7 +67,7 @@ export function buildGuides(input: GuideInputs): GuidesResult {
     const { blocks, errors: textErrors } = parseMarkdown(parts.body);
     errors.push(...textErrors.map(atLine));
     if (!blocks.length) { if (!textErrors.length) bad('the guide has no text'); continue; }
-    // Check references line by line, so a problem names its line.
+    // Check references line by line, so a problem names the line it is on (a paragraph or list item can span several).
     const placed = new Set<number>();
     parts.body.split(/\r?\n/).forEach((text, i) => {
       const line = parseMarkdown(text).blocks;

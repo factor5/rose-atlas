@@ -1,14 +1,13 @@
 // The small part of Markdown a guide is written in (docs/specs/guides-and-calendar.md), read at build time
 // into blocks the app shows without HTML: ## and ### headings, paragraphs, numbered and bulleted lists, **bold**,
-// links to other guides ([Резитба](guide:pruning)) or web pages, and images on their own line (![](image:1)).
+// links to other guides ([Резитба](guide:pruning)), and images on their own line (![](image:1)).
 // Anything else is refused with its line, so the data build fails rather than show broken text.
 
-/** A run of text: plain, bold, a link to another guide (its slug) or to a web page. */
+/** A run of text: plain, bold, or a link to another guide (its slug). */
 export interface Span {
   text: string;
   bold?: true;
   guide?: string;
-  href?: string;
 }
 
 export type Block =
@@ -34,9 +33,8 @@ function inline(text: string, line: number, errors: string[]): Span[] {
       if (m.index > at) spans.push({ text: part.slice(at, m.index), ...bold });
       const [, label, target] = m;
       if (target.startsWith('guide:')) spans.push({ text: label, ...bold, guide: target.slice('guide:'.length) });
-      else if (target.startsWith('https://')) spans.push({ text: label, ...bold, href: target });
       else {
-        errors.push(`line ${line}: a link must point to guide:<slug> or an https:// address, not "${target}"`);
+        errors.push(`line ${line}: a link must point to another guide, as guide:<slug>, not "${target}"`);
         spans.push({ text: label, ...bold });
       }
       at = m.index + m[0].length;

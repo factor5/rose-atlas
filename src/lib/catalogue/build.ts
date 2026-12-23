@@ -25,7 +25,8 @@ export type BuildResult =
   | { ok: true; catalogue: Catalogue; drafts: string[] }
   | { ok: false; errors: string[] };
 
-function issues(where: string, error: z.ZodError): string[] {
+/** A zod error's issues as lines of the build's problem list, each naming where it is. */
+export function issues(where: string, error: z.ZodError): string[] {
   return error.issues.map((i) => `${where}${i.path.length ? ` → ${i.path.join('.')}` : ''}: ${i.message}`);
 }
 

@@ -61,7 +61,7 @@
     list-style: none;
   }
 
-  a {
+  .guides a {
     display: flex;
     gap: 14px;
     align-items: center;
@@ -109,10 +109,7 @@
 
   .center a {
     display: inline-flex;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-    background: none;
+    align-items: center;
     min-height: var(--touch);
     color: var(--primary);
     font-weight: 500;
