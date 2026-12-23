@@ -23,7 +23,7 @@
 
 {#snippet text(span: Span)}{#if span.bold}<strong>{span.text}</strong>{:else}{span.text}{/if}{/snippet}
 
-{#snippet spans(list: Span[])}{#each list as span, i (i)}{#if span.guide}<a href={hashForGuide(span.guide)}>{@render text(span)}</a>{:else if span.href}<a href={span.href} target="_blank" rel="noopener">{@render text(span)}</a>{:else}{@render text(span)}{/if}{/each}{/snippet}
+{#snippet spans(list: Span[])}{#each list as span, i (i)}{#if span.guide}<a href={hashForGuide(span.guide)}>{@render text(span)}</a>{:else}{@render text(span)}{/if}{/each}{/snippet}
 
 {#snippet figure(image: GuideImage, n: number)}
   <figure aria-labelledby="guide-photo-{n}">

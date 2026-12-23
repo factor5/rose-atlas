@@ -4,14 +4,14 @@
   // list buttons, the list's fields, her photos and notes on it, and "Редактирай" and "Изтрий".
   import BackLink from '../components/BackLink.svelte';
   import CustomRoseSheet from '../components/CustomRoseSheet.svelte';
+  import GuideLinks from '../components/GuideLinks.svelte';
   import ListButtons from '../components/ListButtons.svelte';
   import ListFields from '../components/ListFields.svelte';
   import MyPhotos from '../components/MyPhotos.svelte';
   import RoseDrawing from '../components/RoseDrawing.svelte';
   import RoseNotes from '../components/RoseNotes.svelte';
   import { t } from '../lib/i18n';
-  import { hashForGuide, hashForTab } from '../lib/tabs';
-  import { loadGuides, type GuidesIndex } from '../lib/guides/store';
+  import { hashForTab } from '../lib/tabs';
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { deleteCustomRose } from '../lib/user/list-actions';
   import type { CustomRose } from '../lib/user/lists';
@@ -20,11 +20,6 @@
 
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
   let editing = $state(false);
-
-  // The guides for its class, if it has one (docs/specs/guides-and-calendar.md).
-  let guideIndex: GuidesIndex | undefined = $state();
-  loadGuides().then((g) => (guideIndex = g), () => {});
-  const guides = $derived(guideIndex?.forClass(cat, rose.classId) ?? []);
 
   async function remove() {
     if (await deleteCustomRose(rose)) location.replace(hashForTab('garden'));
@@ -68,16 +63,15 @@
   </div>
 </section>
 
-{#if guides.length}
-  <section class="guides" aria-labelledby="custom-guides">
-    <h2 id="custom-guides">{t('section.guides')}</h2>
-    <ul>
-      {#each guides as guide (guide.slug)}
-        <li><a href={hashForGuide(guide.slug)}>{guide.title}</a></li>
-      {/each}
-    </ul>
-  </section>
-{/if}
+<!-- The guides for its class, if it has one. -->
+<GuideLinks {cat} classId={rose.classId}>
+  {#snippet children(list)}
+    <section class="guides" aria-labelledby="custom-guides">
+      <h2 id="custom-guides">{t('section.guides')}</h2>
+      {@render list()}
+    </section>
+  {/snippet}
+</GuideLinks>
 
 {#if editing}<CustomRoseSheet {cat} {rose} onclose={() => (editing = false)} />{/if}
 
@@ -133,17 +127,8 @@
     border-top: 1px solid var(--line);
   }
 
-  .guides ul {
-    display: grid;
-    gap: 8px;
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-  }
-
-  .guides a {
-    color: var(--primary);
+  .guides h2 {
+    margin-bottom: 8px;
   }
 
   h2 {

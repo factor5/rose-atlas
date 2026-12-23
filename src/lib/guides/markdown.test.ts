@@ -22,8 +22,8 @@ describe('parseMarkdown', () => {
     ]);
   });
 
-  it('reads links to other guides and to web pages, also in bold', () => {
-    const { blocks, errors } = parseMarkdown('Виж [Резитба](guide:pruning) и **[Уикипедия](https://bg.wikipedia.org/wiki/Роза)**.');
+  it('reads links to other guides, also in bold', () => {
+    const { blocks, errors } = parseMarkdown('Виж [Резитба](guide:pruning) и **[Засаждане](guide:planting)**.');
     expect(errors).toEqual([]);
     expect(blocks).toEqual([{
       kind: 'paragraph',
@@ -31,7 +31,7 @@ describe('parseMarkdown', () => {
         { text: 'Виж ' },
         { text: 'Резитба', guide: 'pruning' },
         { text: ' и ' },
-        { text: 'Уикипедия', bold: true, href: 'https://bg.wikipedia.org/wiki/Роза' },
+        { text: 'Засаждане', bold: true, guide: 'planting' },
         { text: '.' },
       ],
     }]);
@@ -49,14 +49,14 @@ describe('parseMarkdown', () => {
       '#### Твърде дълбоко',
       '![](https://example.org/a.jpg)',
       'Снимка ![](image:1) в реда.',
-      'Връзка [тук](mailto:a@b.bg).',
+      'Връзка [тук](https://bg.wikipedia.org/wiki/Роза).',
     ].join('\n\n'));
     expect(errors).toEqual([
       'line 1: use ## or ### for headings; the title is in the front matter',
       'line 3: use ## or ### for headings; the title is in the front matter',
       'line 5: write an image as ![](image:N), N its place in images',
       'line 7: an image must stand on its own line',
-      'line 9: a link must point to guide:<slug> or an https:// address, not "mailto:a@b.bg"',
+      'line 9: a link must point to another guide, as guide:<slug>, not "https://bg.wikipedia.org/wiki/Роза"',
     ]);
   });
 
