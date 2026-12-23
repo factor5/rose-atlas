@@ -193,8 +193,8 @@
 - month: 10
   half: late
   task:
-    bg: "Засаждай новите рози, поне месец преди първите слани."
-    en: "Plant new roses, at least a month before the first frosts."
+    bg: "Засаждай новите рози, докато почвата е още топла."
+    en: "Plant new roses while the soil is still warm."
   guideId: planting
 - month: 10
   half: late
