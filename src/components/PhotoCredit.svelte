@@ -3,7 +3,7 @@
   import { t } from '../lib/i18n';
   import type { Photo } from '../lib/catalogue/store';
 
-  let { photo }: { photo: Photo } = $props();
+  let { photo }: { photo: Pick<Photo, 'author' | 'license' | 'licenseUrl' | 'sourceUrl'> } = $props();
 </script>
 
 <span class="author">{photo.author}</span> ·

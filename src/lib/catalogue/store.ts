@@ -88,6 +88,8 @@ export interface CatalogueIndex {
   /** A rose's photos in the curated order; the first one is its card photo. */
   photos(roseId: string): Image[];
   className(id: string): string;
+  /** The guides a class names for its roses' pages (classes.yaml guideIds), in that order. */
+  classGuideIds(id: string): string[];
   breeder(id: string): Catalogue['breeders'][number] | undefined;
   award(id: string): Named | undefined;
   color(id: string): Catalogue['colors'][number] | undefined;
@@ -127,6 +129,7 @@ export function indexCatalogue(cat: Catalogue): CatalogueIndex {
     rose: (id) => roses.get(id),
     photos: (roseId) => (roses.get(roseId)?.imageIds ?? []).flatMap((id) => images.get(id) ?? []),
     className: (id) => classes.get(id)?.name ?? id,
+    classGuideIds: (id) => classes.get(id)?.guideIds ?? [],
     breeder: (id) => breeders.get(id),
     award: (id) => awards.get(id),
     color: (id) => colors.get(id),
@@ -339,8 +342,11 @@ export function roseFacts(rose: Rose, cat: CatalogueIndex): Fact[] {
 
 const LARGE = 1280;
 
-/** A copy of a photo for full-screen viewing: Commons' 1280 px thumbnail, or the original when it is no wider. */
-export function largePhotoUrl(photo: Pick<Image, 'url' | 'thumbUrl' | 'width'>): string {
-  if (photo.width <= LARGE) return photo.url;
-  return photo.thumbUrl.replace(/\/\d+px-(?=[^/]*$)/, `/${LARGE}px-`);
+/**
+ * A copy of a photo `width` pixels wide (by default 1280, for full-screen viewing): Commons' thumbnail of that width,
+ * or the original when it is no wider.
+ */
+export function largePhotoUrl(photo: Pick<Image, 'url' | 'thumbUrl' | 'width'>, width = LARGE): string {
+  if (photo.width <= width) return photo.url;
+  return photo.thumbUrl.replace(/\/\d+px-(?=[^/]*$)/, `/${width}px-`);
 }

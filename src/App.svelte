@@ -11,8 +11,9 @@
   import { routeFromHash } from './lib/tabs';
   import { session } from './lib/user/session.svelte';
 
-  // Screens without addresses below the tab; Каталог and Градина (rose pages) and Профил (credits) get the rest of the route.
-  const screens = { discover: Discover, guides: Guides };
+  // Screens without addresses below the tab; Каталог and Градина (rose pages), Съвети (guides) and Профил (credits)
+  // get the rest of the route.
+  const screens = { discover: Discover };
 
   let route = $state(routeFromHash(location.hash));
   const Screen = $derived(screens[route.tab as keyof typeof screens]);
@@ -44,6 +45,8 @@
     <Catalogue path={route.path} />
   {:else if route.tab === 'garden'}
     <Garden path={route.path} />
+  {:else if route.tab === 'guides'}
+    <Guides path={route.path} />
   {:else if route.tab === 'profile'}
     <Profile path={route.path} />
   {:else}

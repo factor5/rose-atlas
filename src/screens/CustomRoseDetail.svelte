@@ -10,7 +10,8 @@
   import RoseDrawing from '../components/RoseDrawing.svelte';
   import RoseNotes from '../components/RoseNotes.svelte';
   import { t } from '../lib/i18n';
-  import { hashForTab } from '../lib/tabs';
+  import { hashForGuide, hashForTab } from '../lib/tabs';
+  import { loadGuides, type GuidesIndex } from '../lib/guides/store';
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { deleteCustomRose } from '../lib/user/list-actions';
   import type { CustomRose } from '../lib/user/lists';
@@ -19,6 +20,11 @@
 
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
   let editing = $state(false);
+
+  // The guides for its class, if it has one (docs/specs/guides-and-calendar.md).
+  let guideIndex: GuidesIndex | undefined = $state();
+  loadGuides().then((g) => (guideIndex = g), () => {});
+  const guides = $derived(guideIndex?.forClass(cat, rose.classId) ?? []);
 
   async function remove() {
     if (await deleteCustomRose(rose)) location.replace(hashForTab('garden'));
@@ -61,6 +67,17 @@
     <button type="button" onclick={remove}>{t('custom.deleteRose')}</button>
   </div>
 </section>
+
+{#if guides.length}
+  <section class="guides" aria-labelledby="custom-guides">
+    <h2 id="custom-guides">{t('section.guides')}</h2>
+    <ul>
+      {#each guides as guide (guide.slug)}
+        <li><a href={hashForGuide(guide.slug)}>{guide.title}</a></li>
+      {/each}
+    </ul>
+  </section>
+{/if}
 
 {#if editing}<CustomRoseSheet {cat} {rose} onclose={() => (editing = false)} />{/if}
 
@@ -108,6 +125,25 @@
     margin-top: 20px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
+  }
+
+  .guides {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .guides ul {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .guides a {
+    color: var(--primary);
   }
 
   h2 {

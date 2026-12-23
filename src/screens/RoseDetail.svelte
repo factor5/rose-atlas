@@ -8,8 +8,9 @@
   import MyPhotos from '../components/MyPhotos.svelte';
   import RoseNotes from '../components/RoseNotes.svelte';
   import { t, type TextKey } from '../lib/i18n';
-  import { hashForTab } from '../lib/tabs';
+  import { hashForGuide, hashForTab } from '../lib/tabs';
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
+  import { loadGuides, type GuidesIndex } from '../lib/guides/store';
   import { catalogueSession } from '../lib/catalogue/session';
 
   /** `from`: the tab the page is shown in, Каталог or Градина; its back link leads there. */
@@ -24,6 +25,11 @@
   }));
   const linkKeys = ['helpmefind', 'ars', 'breeder', 'wikipedia', 'wikidata'] as const;
   const links = $derived(linkKeys.flatMap((key) => (rose.links[key] ? [{ key, url: rose.links[key] }] : [])));
+
+  // The guides its class names (docs/specs/guides-and-calendar.md); the section waits for them, and stays away if they cannot load.
+  let guideIndex: GuidesIndex | undefined = $state();
+  loadGuides().then((g) => (guideIndex = g), () => {});
+  const guides = $derived(guideIndex?.forClass(cat, rose.classId) ?? []);
 
   // Back to the grid: go back in history when the grid opened this page, so it returns to the same place.
   function back(e: MouseEvent) {
@@ -80,6 +86,14 @@
   <p>{rose.careNotes}</p>
 {/snippet}
 
+{#snippet guideList()}
+  <ul class="plain">
+    {#each guides as guide (guide.slug)}
+      <li><a href={hashForGuide(guide.slug)}>{guide.title}</a></li>
+    {/each}
+  </ul>
+{/snippet}
+
 {#snippet awardList()}
   <ul class="plain">
     {#each awards as award (award.awardId)}
@@ -108,6 +122,7 @@
   {@render section('rose-description', 'section.description', true, description)}
   {@render section('rose-facts', 'section.facts', true, characteristics)}
   {@render section('rose-care', 'section.care', false, care)}
+  {#if guides.length}{@render section('rose-guides', 'section.guides', false, guideList)}{/if}
   {#if awards.length}{@render section('rose-awards', 'section.awards', false, awardList)}{/if}
   {#if links.length}{@render section('rose-links', 'section.links', false, linkList)}{/if}
   {@render section('rose-credits', 'section.credits', false, credits)}
