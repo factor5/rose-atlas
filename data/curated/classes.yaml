@@ -1,94 +1,118 @@
 # Rose classes (the codes follow the American Rose Society's classification).
 # group decides where a rose sits in the catalogue: species, old-garden or modern.
+# guideIds: the guides a rose of the class links to from its page, in this order (docs/specs/guides-and-calendar.md).
 - id: species
   code: Sp
   group: species
   name: { bg: Дива (видова) роза, en: Species }
+  guideIds: [planting, pruning, pests-diseases]
 - id: gallica
   code: Gal
   group: old-garden
   name: { bg: Галика, en: Gallica }
+  guideIds: [planting, pruning, pests-diseases]
 - id: damask
   code: D
   group: old-garden
   name: { bg: Дамаска роза, en: Damask }
+  guideIds: [planting, pruning, pests-diseases]
 - id: alba
   code: A
   group: old-garden
   name: { bg: Алба, en: Alba }
+  guideIds: [planting, pruning, pests-diseases]
 - id: centifolia
   code: C
   group: old-garden
   name: { bg: Центифолия, en: Centifolia }
+  guideIds: [planting, pruning, pests-diseases]
 - id: moss
   code: M
   group: old-garden
   name: { bg: Мъхеста роза, en: Moss }
+  guideIds: [planting, pruning, pests-diseases]
 - id: china
   code: Ch
   group: old-garden
   name: { bg: Китайска роза, en: China }
+  guideIds: [planting, pruning, pests-diseases]
 - id: tea
   code: T
   group: old-garden
   name: { bg: Чайна роза, en: Tea }
+  guideIds: [planting, pruning, pests-diseases]
 - id: bourbon
   code: B
   group: old-garden
   name: { bg: Бурбонска роза, en: Bourbon }
+  guideIds: [planting, pruning, pests-diseases]
 - id: noisette
   code: N
   group: old-garden
   name: { bg: Нуазетова роза, en: Noisette }
+  guideIds: [planting, pruning, pests-diseases]
 - id: hybrid-perpetual
   code: HP
   group: old-garden
   name: { bg: Хибридна ремонтантна, en: Hybrid Perpetual }
+  guideIds: [planting, pruning, pests-diseases]
 - id: polyantha
   code: Pol
   group: modern
   name: { bg: Полиантова роза, en: Polyantha }
+  guideIds: [planting, pruning, pests-diseases]
 - id: hybrid-musk
   code: HMsk
   group: modern
   name: { bg: Мускусен хибрид, en: Hybrid Musk }
+  guideIds: [planting, pruning, pests-diseases]
 - id: hybrid-tea
   code: HT
   group: modern
   name: { bg: Чайно-хибридна, en: Hybrid Tea }
+  guideIds: [planting, pruning, pests-diseases]
 - id: floribunda
   code: F
   group: modern
   name: { bg: Флорибунда, en: Floribunda }
+  guideIds: [planting, pruning, pests-diseases]
 - id: grandiflora
   code: Gr
   group: modern
   name: { bg: Грандифлора, en: Grandiflora }
+  guideIds: [planting, pruning, pests-diseases]
 - id: shrub
   code: S
   group: modern
   name: { bg: Храстовидна (шръб), en: Shrub }
+  guideIds: [planting, pruning, pests-diseases]
 - id: english
   code: S (Aus)
   group: modern
   name: { bg: Английска роза (Дейвид Остин), en: English Rose (David Austin) }
+  guideIds: [planting, pruning, pests-diseases]
 - id: hybrid-rugosa
   code: HRg
   group: modern
   name: { bg: Ругоза хибрид, en: Hybrid Rugosa }
+  guideIds: [planting, pruning, pests-diseases]
 - id: climber
   code: LCl
   group: modern
   name: { bg: Едроцветна катерлива, en: Large-flowered Climber }
+  guideIds: [planting, pruning, pests-diseases]
 - id: rambler
   code: HWich
   group: modern
   name: { bg: Рамблер (катерлива с гъвкави стъбла), en: Rambler }
+  guideIds: [planting, pruning, pests-diseases]
 - id: miniature
   code: Min
   group: modern
   name: { bg: Миниатюрна, en: Miniature }
+  guideIds: [planting, pruning, pests-diseases]
 - id: groundcover
   code: S (GC)
   group: modern
   name: { bg: Почвопокривна, en: Ground cover }
+  guideIds: [planting, pruning, pests-diseases]

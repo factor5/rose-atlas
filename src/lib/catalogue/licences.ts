@@ -18,3 +18,12 @@ export function licenceFamily(shortName: string): LicenceFamily | null {
 export function isAllowedLicence(shortName: string): boolean {
   return licenceFamily(shortName) !== null;
 }
+
+/** Why a fetched Commons image cannot be shown: no author, no licence, or a licence the app may not use. */
+export function creditProblems(file: string, img: { author: string; license: string }): string[] {
+  const problems: string[] = [];
+  if (!img.author.trim()) problems.push(`${file} has no author`);
+  if (!img.license.trim()) problems.push(`${file} has no licence`);
+  else if (!isAllowedLicence(img.license)) problems.push(`${file} has licence "${img.license}"; only CC0, CC BY, CC BY-SA or public domain are allowed`);
+  return problems;
+}

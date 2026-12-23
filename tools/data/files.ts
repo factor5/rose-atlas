@@ -11,6 +11,7 @@ export const sourcesDir = path.join(root, 'data', 'sources');
 export const wikidataFile = path.join(sourcesDir, 'wikidata.json');
 export const commonsFile = path.join(sourcesDir, 'commons.json');
 export const catalogueFile = path.join(root, 'public', 'data', 'catalogue.json');
+export const guidesFile = path.join(root, 'public', 'data', 'guides.json');
 export const licencesFile = path.join(root, 'DATA-LICENSES.md');
 
 const yamlFile = (f: string): unknown => parse(readFileSync(f, 'utf8'));
@@ -40,4 +41,12 @@ export function stableJson(value: unknown): string {
       : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort((v as Record<string, unknown>)[k])]))
         : v;
   return JSON.stringify(sort(value), null, 2) + '\n';
+}
+
+/** Each guide's file text, by its slug (the file name without .md), from data/curated/guides/. */
+export function readGuides(): Record<string, string> {
+  const dir = path.join(curatedDir, 'guides');
+  if (!existsSync(dir)) return {};
+  return Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.md')).sort()
+    .map((f) => [f.slice(0, -'.md'.length), readFileSync(path.join(dir, f), 'utf8')]));
 }
