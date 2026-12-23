@@ -13,8 +13,19 @@ Then('статиите са:', async ({ page }, titles: DataTable) => {
   await expect(guides(page).getByRole('heading')).toHaveText(titles.raw().map(([title]) => title));
 });
 
-Then('всяка статия има снимка', async ({ page }) => {
-  for (const item of await guides(page).all()) await expect(item.getByRole('img')).toHaveCount(1);
+// A guide without photos shows the line drawing of a rose in the list (docs/specs/guides-and-calendar.md).
+Then('статиите със снимка са {текст}, другите са с рисунка', async ({ page }, titles: string) => {
+  const withPhoto = names(titles);
+  const items = guides(page);
+  await expect(items.first()).toBeVisible();
+  for (const item of await items.all()) {
+    const title = await item.getByRole('heading').textContent();
+    if (withPhoto.includes(title ?? '')) await expect(item.getByRole('img')).toHaveCount(1);
+    else {
+      await expect(item.getByRole('img')).toHaveCount(0);
+      await expect(item.locator('svg')).toBeVisible();
+    }
+  }
 });
 
 When('докосна статията {текст}', async ({ page }, title: string) => {
