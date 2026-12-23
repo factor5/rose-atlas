@@ -67,19 +67,22 @@ describe('tasksForClass', () => {
 });
 
 describe('suggestShift', () => {
-  it('is half a month later for about 2 °C colder in spring, earlier for warmer', () => {
+  it('is half a month later for about 3 °C colder in spring, earlier for warmer', () => {
     expect(suggestShift(12, 12)).toBe(0);
+    expect(suggestShift(9, 12)).toBe(1);
+    expect(suggestShift(15, 12)).toBe(-1);
+    expect(suggestShift(6, 12)).toBe(2);
     expect(suggestShift(10, 12)).toBe(1);
-    expect(suggestShift(14, 12)).toBe(-1);
-    expect(suggestShift(8, 12)).toBe(2);
   });
 
   it('rounds halves away from zero, the same both ways', () => {
-    expect(suggestShift(11.1, 12)).toBe(0);
-    expect(suggestShift(11, 12)).toBe(1);
-    expect(suggestShift(13, 12)).toBe(-1);
-    expect(suggestShift(12.9, 12)).toBe(0);
-    expect(Object.is(suggestShift(12.5, 12), 0)).toBe(true);
+    expect(suggestShift(10.6, 12)).toBe(0);
+    expect(suggestShift(10.5, 12)).toBe(1);
+    expect(suggestShift(13.5, 12)).toBe(-1);
+    expect(suggestShift(13.4, 12)).toBe(0);
+    expect(suggestShift(7.5, 12)).toBe(2);
+    expect(suggestShift(16.5, 12)).toBe(-2);
+    expect(Object.is(suggestShift(13, 12), 0)).toBe(true);
   });
 
   it('stays within −2 to +2', () => {
