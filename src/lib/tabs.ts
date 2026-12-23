@@ -32,6 +32,11 @@ export function hashForRose(roseId: string, tab: 'catalogue' | 'garden' = 'catal
   return `#/${tab}/${encodeURIComponent(roseId)}`;
 }
 
+/** The address of a guide in Съвети. */
+export function hashForGuide(slug: string): string {
+  return `#/guides/${encodeURIComponent(slug)}`;
+}
+
 export const CREDITS_HASH = '#/profile/credits';
 
 export function tabLabel(tab: Tab): TextKey {

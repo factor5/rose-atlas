@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { buildCatalogue } from '../catalogue/build.ts';
+import { indexCatalogue } from '../catalogue/store.ts';
+import { readGuides, readInputs } from '../../../tools/data/files.ts';
+import { buildGuides } from './build.ts';
+import { indexGuides } from './store.ts';
+
+// The real catalogue and guides, built in memory from data/ as `npm run build:data` builds them.
+const inputs = readInputs();
+const built = buildCatalogue(inputs);
+if (!built.ok) throw new Error(built.errors.join('\n'));
+const cat = indexCatalogue(built.catalogue);
+const builtGuides = buildGuides({
+  guides: readGuides(), classes: built.catalogue.classes, roseIds: built.catalogue.roses.map((r) => r.id), commons: inputs.commons,
+});
+if (!builtGuides.ok) throw new Error(builtGuides.errors.join('\n'));
+const guides = indexGuides(builtGuides.guides);
+
+describe('indexGuides', () => {
+  it('lists the guides in the plan\'s order', () => {
+    expect(guides.guides.map((g) => g.slug)).toEqual(['planting', 'pruning', 'pests-diseases']);
+  });
+
+  it('finds a guide by its slug, and nothing for an unknown one', () => {
+    expect(guides.guide('pruning')?.title).toBe('Резитба според вида роза');
+    expect(guides.guide('no-such-guide')).toBeUndefined();
+  });
+
+  it('gives the guides a class names, in its order, and none for a rose without a class', () => {
+    expect(guides.forClass(cat, 'hybrid-tea').map((g) => g.slug)).toEqual(['planting', 'pruning', 'pests-diseases']);
+    expect(guides.forClass(cat, undefined)).toEqual([]);
+    expect(guides.forClass(cat, 'no-such-class')).toEqual([]);
+  });
+
+  it('every guide has its photos with author, licence and source', () => {
+    for (const g of guides.guides) {
+      expect(g.images.every((i) => i.author && i.license && i.sourceUrl && i.caption)).toBe(true);
+    }
+    expect(guides.guide('pests-diseases')?.images).toHaveLength(3);
+  });
+});

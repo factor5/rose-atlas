@@ -95,6 +95,11 @@ describe('largePhotoUrl', () => {
   it('uses the original of a photo no wider than that', () => {
     expect(largePhotoUrl({ ...photo, width: 1000 })).toBe(photo.url);
   });
+
+  it('asks for another width when given one, as a guide does for its photos', () => {
+    expect(largePhotoUrl({ ...photo, width: 3000 }, 960)).toBe('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/A.jpg/960px-A.jpg?x=1');
+    expect(largePhotoUrl({ ...photo, width: 900 }, 960)).toBe(photo.url);
+  });
 });
 
 describe('query: search', () => {
