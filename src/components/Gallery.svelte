@@ -4,9 +4,13 @@
   import PhotoViewer from './PhotoViewer.svelte';
   import { t } from '../lib/i18n';
   import { largePhotoUrl, type Photo as PhotoData } from '../lib/catalogue/store';
+  import { movesPhoto } from '../lib/photo-move';
 
-  /** `morph`: the photo shown takes part in the move from the rose's card (docs/specs/polish.md, "Motion"). */
-  let { photos, name, morph = false }: { photos: PhotoData[]; name: string; morph?: boolean } = $props();
+  /**
+   * `moving`: the picture that moves from the rose's card; the photo shown takes part in the move only while it is
+   * that picture, so after a swipe to another photo, going back fades (docs/specs/polish.md, "Motion").
+   */
+  let { photos, name, moving }: { photos: PhotoData[]; name: string; moving?: string } = $props();
 
   let strip: HTMLElement | undefined = $state();
   let current = $state(0);
@@ -25,7 +29,7 @@
 <section class="gallery" aria-label={t('photo.gallery')}>
   <div class="strip" bind:this={strip} {onscroll}>
     {#each photos as photo, i (photo.id)}
-      <button type="button" class={['slide', { morph: morph && i === current }]} data-morph="page" onclick={() => (viewing = i)}>
+      <button type="button" class={['slide', { morph: i === current && movesPhoto(photo.id, moving) }]} data-morph="page" onclick={() => (viewing = i)}>
         <Photo src={photo.thumbUrl} alt={t('photo.alt', { name, n: i + 1, count: photos.length })} eager={i === 0} />
       </button>
     {/each}

@@ -17,11 +17,12 @@ export function duration(token: '--motion-short' | '--motion-medium'): number {
 }
 
 /**
- * The rose whose photo moves between its card and its page: set when she opens a rose from a card, kept while
- * that rose's page is open (so going back moves the photo back to the card), and forgotten after any other move.
- * A card and a rose page carry the `morph` class (`view-transition-name: rose-photo`) only for this rose.
+ * The picture that moves between a rose's card and its page: the catalogue photo the card showed when she opened
+ * the rose (none when the card showed her own photo), kept while that rose's page is open (so going back moves it
+ * back to the card), and forgotten after any other move. A card and a rose page's shown photo carry the `morph`
+ * class (`view-transition-name: rose-photo`) only while they show this picture (`movesPhoto` in `photo-move.ts`).
  */
-export const morph = $state({ roseId: undefined as string | undefined });
+export const morph = $state({ photoId: undefined as string | undefined });
 
 const MORPHING = '.morph';
 const PAGE_MORPHING = '.morph[data-morph="page"]';
@@ -50,7 +51,7 @@ export function changeScreen(update: () => void): void {
 }
 
 function forgetMorph() {
-  if (morph.roseId && !document.querySelector(PAGE_MORPHING)) morph.roseId = undefined;
+  if (morph.photoId && !document.querySelector(PAGE_MORPHING)) morph.photoId = undefined;
 }
 
 const closing = new WeakSet<HTMLDialogElement>();
