@@ -170,7 +170,7 @@
   }
 
   .segmented button {
-    min-height: 40px;
+    min-height: var(--touch);
     border: 0;
     border-radius: 999px;
     background: transparent;
