@@ -112,7 +112,7 @@ The look is a quiet botanical journal: large photos, soft colours, generous whit
 | Background | #FBF7F4 (warm paper) | #1A1517 (deep plum-black) | Page |
 | Surface | #FFFFFF | #251E21 | Cards, sheets |
 | Primary | #B23A5B (rose red) | #E0849C (soft rose) | Buttons, active tab, hearts |
-| Secondary | #5E7D5A (leaf green) | #9DBB95 | Care and guide accents, success |
+| Secondary | #55734F (leaf green; #5E7D5A until 2026-12-24, darkened for 4.5:1 contrast on the page, [polish](specs/polish.md)) | #9DBB95 | Care and guide accents, success |
 | Accent | #D9A441 (stamen gold) | #E8C06A | Awards, wish-list star |
 | Text | #2B2326 | #F2E9EC | Body |
 | Muted text | #7A6A70 | #A8979D | Labels, captions |
@@ -259,7 +259,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
    - Notes journal per rose, note editor with photo upload to Storage, timeline across roses, export and import JSON.
 6. **Guides and calendar** (built 2026-12-23, except the eight guides' photos; spec: [guides-and-calendar](specs/guides-and-calendar.md); part 1 of 4, the guide format and its build checks, Съвети and the guide article, rose cards and guide links on rose pages, credits, and three guides (planting, pruning, pests and diseases), built 2026-12-23; part 2, the other eight article guides (choosing, planning, buying, watering, feeding, winter, cuttings, cut roses), their text without photos yet, and six guides on every rose page, built 2026-12-23; part 3, the calendar with its guide and the shift for her place, „Място“ in Профил (settings, rules, backup), "Този месец" on rose pages, and Открий with the rose of the day, the seasonal tip, "Ново в каталога" and the guides, built 2026-12-23; part 4, the watering tip on Открий from the Open-Meteo forecast for her place, with the kept forecast offline, built 2026-12-23)
    - Twelve guide articles in Bulgarian, month-by-month calendar for Ruse, weather-based watering tip for Ruse, Discover home with rose of the day and seasonal tip; links from rose pages to guides.
-7. **Polish and grow** (part 1, polish: [spec](specs/polish.md), not built yet)
+7. **Polish and grow** (part 1, polish: [spec](specs/polish.md), in four PRs; PR 1, the test packages, built 2026-12-24; PR 2, the axe check on every screen and the accessibility fixes, built 2026-12-24)
    - Animations, empty states, accessibility pass, Lighthouse 90+; expand catalogue to 200 roses; pick the first ideas from “More ideas” (suggested: care reminders, bloom diary, garden map).
 
 Decisions:

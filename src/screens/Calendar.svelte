@@ -103,7 +103,9 @@
   }
 
   .more {
+    min-width: var(--touch);
     min-height: var(--touch);
+    text-align: left;
     padding: 0;
     border: 0;
     background: none;
@@ -166,9 +168,15 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
-    margin: 6px 0 0;
+    gap: 0 12px;
+    margin: 2px 0 0;
     font-size: 13px;
+  }
+
+  .meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
   }
 
   .half {
@@ -180,6 +188,6 @@
     padding: 2px 10px;
     border-radius: 12px;
     background: var(--line);
-    color: var(--muted);
+    color: var(--text);
   }
 </style>

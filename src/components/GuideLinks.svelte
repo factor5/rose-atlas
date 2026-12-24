@@ -50,7 +50,7 @@
 <style>
   ul {
     display: grid;
-    gap: 8px;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -67,7 +67,8 @@
   .tasks li {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 10px;
+    align-items: center;
+    gap: 0 10px;
   }
 
   .half {
@@ -77,6 +78,9 @@
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
     color: var(--primary);
   }
 </style>
