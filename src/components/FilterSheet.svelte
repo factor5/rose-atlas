@@ -4,6 +4,7 @@
   // chosen value; across groups it must match all. The button at the bottom shows the live count and closes
   // the sheet; Back on Android (Escape) or a tap outside closes it too. The Цвят, Клас and Аромат chips above
   // the grid open it at their group.
+  import { cancelSheet, closeSheet } from '../lib/motion.svelte';
   import { onMount } from 'svelte';
   import RangeSlider from './RangeSlider.svelte';
   import { t, type TextKey } from '../lib/i18n';
@@ -36,7 +37,7 @@
   });
 
   function close() {
-    dialog?.close();
+    void closeSheet(dialog);
   }
 
   // A tap on the dimmed page around the sheet lands on the dialog itself.
@@ -69,7 +70,7 @@
   </fieldset>
 {/snippet}
 
-<dialog bind:this={dialog} aria-labelledby="filters-title" {onclose} {onclick}>
+<dialog bind:this={dialog} data-sheet aria-labelledby="filters-title" {onclose} {onclick} oncancel={cancelSheet}>
   <div class="sheet">
     <span class="grip" aria-hidden="true"></span>
     <h2 id="filters-title">{t('filters.title')}</h2>

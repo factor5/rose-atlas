@@ -5,6 +5,7 @@
   // on the device when she saves. "Запази" saves and closes; a note needs text or a photo. Closing with changes
   // asks first. An existing note also has "Изтрий", which deletes it at once with an undo toast; its photo files
   // go when the toast does. Back on Android (Escape) closes it like the close button.
+  import { closeSheet } from '../lib/motion.svelte';
   import { onDestroy, onMount } from 'svelte';
   import Icon from './Icon.svelte';
   import MyPhoto from './MyPhoto.svelte';
@@ -56,7 +57,7 @@
 
   function close() {
     done = true;
-    dialog?.close();
+    void closeSheet(dialog);
   }
 
   /** Makes the picked photos smaller and adds them, up to the limit. */
@@ -121,7 +122,7 @@
   }
 </script>
 
-<dialog bind:this={dialog} aria-labelledby="{id}-title" {onclose} {oncancel}>
+<dialog bind:this={dialog} data-sheet aria-labelledby="{id}-title" {onclose} {oncancel}>
   <form class="sheet" novalidate onsubmit={save}>
     <header>
       <button type="button" class="icon" aria-label={t('lists.cancel')} onclick={leave}><Icon name="close" size={22} /></button>

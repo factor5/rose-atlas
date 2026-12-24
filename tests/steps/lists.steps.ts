@@ -197,3 +197,7 @@ When('добавя своя роза {текст} в {текст}', async ({ pag
   await sheet.getByRole('button', { name: 'Запази', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
 });
+
+Then('търсенето в списъка е празно', async ({ page }) => {
+  await expect(page.getByRole('searchbox', { name: 'Търси в списъка' })).toHaveValue('');
+});

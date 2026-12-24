@@ -20,6 +20,10 @@
   --touch: 48px;
   --tabbar-height: 64px;
 
+  /* Motion (docs/specs/polish.md): screen fades and the heart; sheets, the toast and the card-to-photo move. */
+  --motion-short: 150ms;
+  --motion-medium: 250ms;
+
   /* The full-screen photo viewer is dark in both themes, so photos keep their colours. */
   --viewer-bg: #000000;
   --viewer-text: #ffffff;
@@ -113,6 +117,56 @@ button {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Bottom sheets (dialogs marked data-sheet) slide up over a fading backdrop; closeSheet() in src/lib/motion.svelte.ts
+   slides them back down. */
+dialog[data-sheet][open] {
+  animation: sheet-up var(--motion-medium) ease-out;
+}
+
+dialog[data-sheet][open]::backdrop {
+  animation: fade-in var(--motion-medium) ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Screen changes (changeScreen() in src/lib/motion.svelte.ts): a short cross-fade of the whole page; from a rose's
+   card to its page and back, only the photo moves, and the rest changes at once. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-short);
+}
+
+.morph {
+  view-transition-name: rose-photo;
+}
+
+::view-transition-group(rose-photo) {
+  animation-duration: var(--motion-medium);
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(rose-photo),
+::view-transition-new(rose-photo) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: var(--motion-medium);
+}
+
+:root[data-motion='rose']::view-transition-old(root),
+:root[data-motion='rose']::view-transition-new(root) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

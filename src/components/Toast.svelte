@@ -2,11 +2,14 @@
   // The toast above the tab bar ("Добавена в Искам я · Отмени"); it goes after a few seconds.
   import { t } from '../lib/i18n';
   import { prompts } from '../lib/prompts.svelte';
+  import { duration } from '../lib/motion.svelte';
+  import { fade } from 'svelte/transition';
 </script>
 
 <div class="place" role="status">
   {#if prompts.toast}
-    <div class="toast">
+    <!-- It slides up when it comes (CSS) and fades out when it goes. -->
+    <div class="toast" out:fade={{ duration: duration('--motion-short') }}>
       <span>{prompts.toast.text}</span>
       {#if prompts.toast.undo}
         <button type="button" onclick={() => prompts.undoToast()}>{t('lists.undo')}</button>
@@ -39,6 +42,14 @@
     color: var(--toast-text);
     box-shadow: var(--shadow);
     pointer-events: auto;
+    animation: toast-up var(--motion-medium) ease-out;
+  }
+
+  @keyframes toast-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
   }
 
   button {

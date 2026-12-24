@@ -24,12 +24,19 @@
   const month = $derived(placeDate(new Date(), settings.place.timezone).month);
   const firstTask = $derived(index ? tasksForMonth(index.calendar, month, settings.calendarShift)[0] : undefined);
 
-  loadGuides().then((g) => (index = g), () => (failed = true));
+  /** Loads the guides; again from „Опитай пак“, since the store forgets a failed load. */
+  function load() {
+    failed = false;
+    loadGuides().then((g) => (index = g), () => (failed = true));
+  }
+  load();
 </script>
 
 {#if failed}
   <h1>{t('guides.title')}</h1>
-  <EmptyState text={t('guides.error')} />
+  <EmptyState text={t('guides.error')}>
+    <button type="button" class="empty-action" onclick={load}>{t('app.retry')}</button>
+  </EmptyState>
 {:else if !index}
   <h1>{t('guides.title')}</h1>
   <p class="center">{t('guides.loading')}</p>
@@ -40,8 +47,9 @@
     {#key guide.slug}<GuideArticle {guide} />{/key}
   {:else}
     <h1>{t('guides.title')}</h1>
-    <EmptyState text={t('guides.notFound')} />
-    <p class="center"><a href={hashForTab('guides')}>{t('guides.toGuides')}</a></p>
+    <EmptyState text={t('guides.notFound')}>
+      <a class="empty-action" href={hashForTab('guides')}>{t('guides.toGuides')}</a>
+    </EmptyState>
   {/if}
 {:else}
   <h1>{t('guides.title')}</h1>
@@ -138,13 +146,5 @@
   .center {
     color: var(--muted);
     text-align: center;
-  }
-
-  .center a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    color: var(--primary);
-    font-weight: 500;
   }
 </style>

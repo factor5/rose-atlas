@@ -51,11 +51,13 @@
       </ul>
     </section>
   {:else}
-    <EmptyState text={t('journal.none')} />
+    <EmptyState text={t('journal.none')}>
+      <button type="button" class="empty-action" onclick={() => (types = [])}>{t('journal.showAll')}</button>
+    </EmptyState>
   {/each}
 {:else}
   <EmptyState text={t('journal.empty')}>
-    <a class="browse" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
+    <a class="empty-action" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
   </EmptyState>
 {/if}
 
@@ -124,15 +126,4 @@
     list-style: none;
   }
 
-  .browse {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    padding: 0 20px;
-    border: 1px solid var(--primary);
-    border-radius: 999px;
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 500;
-  }
 </style>

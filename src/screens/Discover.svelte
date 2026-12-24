@@ -18,10 +18,15 @@
   let cat: CatalogueIndex | undefined = $state();
   let guides: GuidesIndex | undefined = $state();
   let failed = $state(false);
-  Promise.all([loadCatalogue(), loadGuides()]).then(([c, g]) => {
-    cat = c;
-    guides = g;
-  }, () => (failed = true));
+  /** Loads the catalogue and guides; again from „Опитай пак“, since the stores forget a failed load. */
+  function load() {
+    failed = false;
+    Promise.all([loadCatalogue(), loadGuides()]).then(([c, g]) => {
+      cat = c;
+      guides = g;
+    }, () => (failed = true));
+  }
+  load();
 
   const settings = $derived(userLists.settings);
   const today = $derived(placeDate(new Date(), settings.place.timezone));
@@ -34,7 +39,9 @@
 <h1>{t('discover.title')}</h1>
 
 {#if failed}
-  <EmptyState text={t('discover.error')} />
+  <EmptyState text={t('discover.error')}>
+    <button type="button" class="empty-action" onclick={load}>{t('app.retry')}</button>
+  </EmptyState>
 {:else if !cat || !guides}
   <p class="center">{t('discover.loading')}</p>
 {:else}

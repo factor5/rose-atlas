@@ -17,6 +17,8 @@ export default defineConfig({
     baseURL: 'http://localhost:4173/rose-atlas/',
     locale: 'bg-BG',
     timezoneId: 'Europe/Sofia',
+    // No scenario waits on an animation (docs/specs/polish.md); one turns motion back on to check the sheets.
+    reducedMotion: 'reduce',
     trace: 'off',
   },
   // A phone first (the app is mobile-first), then a desktop window.

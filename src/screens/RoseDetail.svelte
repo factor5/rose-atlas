@@ -12,6 +12,7 @@
   import { hashForTab } from '../lib/tabs';
   import { quickFacts, roseFacts, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import { catalogueSession } from '../lib/catalogue/session';
+  import { morph } from '../lib/motion.svelte';
 
   /** `from`: the tab the page is shown in, Каталог or Градина; its back link leads there. */
   let { rose, cat, from = 'catalogue' }: { rose: Rose; cat: CatalogueIndex; from?: 'catalogue' | 'garden' } = $props();
@@ -37,7 +38,7 @@
 
 <BackLink href={hashForTab(from)} label={t(from === 'garden' ? 'garden.back' : 'rose.back')} onclick={back} />
 
-<Gallery {photos} name={rose.name} />
+<Gallery {photos} name={rose.name} morph={morph.roseId === rose.id} />
 
 <div class="head">
   <h1>{rose.name}</h1>

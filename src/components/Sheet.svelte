@@ -1,6 +1,7 @@
 <script lang="ts">
   // A small bottom sheet (the "+" menu, the sign-in sheet, a confirmation): opens as a modal dialog, and
   // Back on Android (Escape) or a tap on the dimmed page closes it, like the filter sheet.
+  import { cancelSheet, closeSheet } from '../lib/motion.svelte';
   import { onMount, type Snippet } from 'svelte';
 
   let { title, onclose, children }: { title: string; onclose: () => void; children: Snippet<[close: () => void]> } = $props();
@@ -11,7 +12,7 @@
   onMount(() => dialog?.showModal());
 
   function close() {
-    dialog?.close();
+    void closeSheet(dialog);
   }
 
   function onclick(e: MouseEvent) {
@@ -19,7 +20,7 @@
   }
 </script>
 
-<dialog bind:this={dialog} aria-labelledby={titleId} {onclose} {onclick}>
+<dialog bind:this={dialog} data-sheet aria-labelledby={titleId} {onclose} {onclick} oncancel={cancelSheet}>
   <div class="sheet">
     <span class="grip" aria-hidden="true"></span>
     <h2 id={titleId}>{title}</h2>

@@ -10,6 +10,7 @@
   import { t } from './lib/i18n';
   import { routeFromHash } from './lib/tabs';
   import { session } from './lib/user/session.svelte';
+  import { changeScreen } from './lib/motion.svelte';
 
   // Screens without addresses below the tab; Каталог and Градина (rose pages), Съвети (guides) and Профил (credits)
   // get the rest of the route.
@@ -24,9 +25,13 @@
   history.scrollRestoration = 'manual';
 
   $effect(() => {
+    // A new screen comes with a short cross-fade, or the photo's move from a rose's card (docs/specs/polish.md).
     const onHashChange = () => {
-      route = routeFromHash(location.hash);
-      window.scrollTo(0, 0);
+      const next = routeFromHash(location.hash);
+      changeScreen(() => {
+        route = next;
+        window.scrollTo(0, 0);
+      });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
