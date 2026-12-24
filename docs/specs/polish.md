@@ -12,7 +12,7 @@ Milestones 1 to 6 built every screen of version 1. This part makes them pleasant
 - **Empty states: a button where it helps**, not on every one; screens that already have a button keep it.
 - **Accessibility: an automatic check in the tests (axe) plus fixes by hand.**
 - **Lighthouse: a separate CI workflow, run only when needed**, decided automatically from the files a PR changes, and startable by hand. A score under the target fails that check on the PR (90 for Accessibility and Best practices, 75 for Performance; see "Lighthouse"). It is not part of `tools/check.sh`.
-- **Four pull requests** (see below), and a fifth after PR 3 for the answers decided then; the two new test packages come on their own, as CLAUDE.md requires for tool versions.
+- **Five pull requests** (see below): four, and a fifth after PR 3 for the answers decided then; the two new test packages come on their own, as CLAUDE.md requires for tool versions.
 
 ## Motion
 

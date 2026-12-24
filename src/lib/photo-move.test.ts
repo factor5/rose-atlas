@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { movesPhoto } from './photo-move';
+import { cardPicture, movesPhoto } from './photo-move';
 
 // docs/specs/polish.md, "Motion" and "Decided after PR 3": the photo moves between a rose's card and its page only
 // when both show the same picture; otherwise the screen fades.
@@ -18,5 +18,20 @@ describe('movesPhoto', () => {
 
   it('fades when the screen shows no picture', () => {
     expect(movesPhoto(undefined, undefined)).toBe(false);
+  });
+});
+
+describe('cardPicture', () => {
+  it('is the catalogue photo on a card that shows it', () => {
+    expect(cardPicture(false, 'peace-1')).toBe('peace-1');
+  });
+
+  it('is none on a card with her own photo, so opening the rose fades', () => {
+    expect(cardPicture(true, 'peace-1')).toBeUndefined();
+    expect(movesPhoto(cardPicture(true, 'peace-1'), cardPicture(true, 'peace-1'))).toBe(false);
+  });
+
+  it('is none on a card without a photo', () => {
+    expect(cardPicture(false, undefined)).toBeUndefined();
   });
 });

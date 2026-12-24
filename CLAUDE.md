@@ -9,7 +9,7 @@ Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with 
 | Path | What it is |
 |---|---|
 | `src/App.svelte`, `src/screens/`, `src/components/` | the screens (one per tab), the tab bar and shared pieces |
-| `src/lib/` | plain TypeScript logic with its Vitest tests: tabs, routes and links (`tabs.ts`), theme choice (`theme.ts`), texts (`i18n.ts`); motion (`motion.svelte.ts`: screen changes through View Transitions, the card-to-photo move, the sheets' close) |
+| `src/lib/` | plain TypeScript logic with its Vitest tests: tabs, routes and links (`tabs.ts`), theme choice (`theme.ts`), texts (`i18n.ts`); motion (`motion.svelte.ts`: screen changes through View Transitions, the card-to-photo move, the sheets' close; `photo-move.ts`: whether the photo moves or the screen fades) |
 | `src/lib/guides/` | the guides: their schema, the small Markdown they are written in (`markdown.ts`), the guide and calendar build, the calendar's rules (`calendar.ts`: the shift, the seasonal tip, today in her place) and the guides store (`store.ts`) that screens read them through; with tests |
 | `src/lib/discover.ts`, `src/lib/places.ts`, `src/lib/weather.ts` | what Открий picks (rose of the day, newest roses); the Open-Meteo place search and spring temperature for „Място“; the Open-Meteo forecast, the watering rule and the kept forecast for „Поливане днес“ |
 | `src/lib/catalogue/` | the catalogue schema (zod), the image licence rules, Commons parsing and the catalogue build; the catalogue store (`store.ts`) that screens read the catalogue through, with its MiniSearch search, filters and sort; with tests |
