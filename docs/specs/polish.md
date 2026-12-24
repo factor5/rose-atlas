@@ -89,3 +89,12 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 - Animations beyond the list above.
 - Growing the catalogue to 200 roses, care reminders, the bloom diary and the garden map (the rest of milestone 7).
 - Lighthouse in `tools/check.sh` or on every PR.
+
+## Open questions after PR 3
+
+Left for the author to decide after trying PR 3 on the phone (2026-12-24). Each answer that changes something becomes a small follow-up PR; until then the app behaves as described here.
+
+1. **Where the screen fade runs.** It runs on every screen change, so also on „Снимки и права“, her own rose pages and leaving the welcome screen. The spec lists only tabs, rose pages, guides and the calendar. Keep it everywhere, or limit it to those?
+2. **The photo move from Градина's cards.** Those cards show her own latest photo, so the move there goes from her photo to the rose page's catalogue photo, two different pictures. Keep it, or show no move (only the fade) from a card with her own photo?
+3. **Which photo flies back after swiping.** If she swiped the rose page's gallery to another photo, that photo flies back to the card, not the first one (the card's photo). Keep it, or always move the first photo back?
+4. **„Опитай пак“ in Градина.** When the catalogue fails to load there, Градина shows the same "Провери връзката и опитай пак" sentence as Каталог, but no button; the table above doesn't list Градина. Add „Опитай пак“ there too?
