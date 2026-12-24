@@ -1,7 +1,6 @@
 // npm run lighthouse: Lighthouse, with its phone settings, on Открий, Каталог and a rose page of the built app
 // (docs/specs/polish.md, "Lighthouse"). Needs `npm run build:data && npm run build` first; serves dist/ with
-// `vite preview` itself. Fails when Accessibility or Best practices is under 90, or Performance under 75, on
-// any page, and writes each page's HTML and JSON report to lighthouse-reports/. Run by
+// `vite preview` itself. Fails when a score on any page is under its target (`targets` below), and writes each page's HTML and JSON report to lighthouse-reports/. Run by
 // .github/workflows/lighthouse.yml, not by tools/check.sh.
 //
 // - Chromium is Playwright's, so CI needs only `npx playwright install chromium`, as for the browser tests.
@@ -14,8 +13,10 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
+import { STORAGE_KEY as WELCOME_KEY } from '../src/lib/user/welcome.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
+// vite preview's port, from `npm run preview` in package.json.
 const origin = 'http://localhost:4173';
 const app = `${origin}/rose-atlas/`;
 const pages = [
@@ -27,7 +28,8 @@ const pages = [
 const targets = { performance: 75, accessibility: 90, 'best-practices': 90 } as const;
 const categories = Object.keys(targets) as (keyof typeof targets)[];
 const blocked = ['*open-meteo.com*', '*wikimedia.org*', '*googleapis.com*', '*firebaseapp.com*', '*google.com*'];
-const port = 9333;
+// Where Lighthouse reaches the browser that Playwright starts.
+const cdpPort = 9333;
 const reports = path.join(root, 'lighthouse-reports');
 
 const preview = spawn('npm', ['run', '--silent', 'preview'], { cwd: root, stdio: 'ignore', detached: true });
@@ -47,7 +49,7 @@ const failures: string[] = [];
 // A persistent context is the browser's default one, where Lighthouse opens its tab, so the stored welcome
 // flag below is seen there.
 const profile = mkdtempSync(path.join(tmpdir(), 'rose-atlas-lighthouse-'));
-const context = await chromium.launchPersistentContext(profile, { channel: 'chromium', args: [`--remote-debugging-port=${port}`] });
+const context = await chromium.launchPersistentContext(profile, { channel: 'chromium', args: [`--remote-debugging-port=${cdpPort}`] });
 try {
   await waitForPreview();
   mkdirSync(reports, { recursive: true });
@@ -59,11 +61,11 @@ try {
     await page.goto(`${app}favicon.svg`);
     await cdp.send('Storage.clearDataForOrigin', { origin, storageTypes: 'all' });
     await cdp.send('Network.clearBrowserCache');
-    await page.evaluate(() => localStorage.setItem('welcome', 'done'));
+    await page.evaluate((key) => localStorage.setItem(key, 'done'), WELCOME_KEY);
     await page.goto('about:blank');
 
     const result = await lighthouse(url, {
-      port,
+      port: cdpPort,
       output: ['html', 'json'],
       logLevel: 'error',
       onlyCategories: [...categories],

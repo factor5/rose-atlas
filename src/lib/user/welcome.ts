@@ -1,6 +1,6 @@
 // The welcome screen shows on a device until she signs in there or chooses "По-късно"
 // (docs/specs/accounts-and-lists.md). Remembered on the device, like the theme.
-const STORAGE_KEY = 'welcome';
+export const STORAGE_KEY = 'welcome';
 
 export function loadWelcomeDone(storage: Pick<Storage, 'getItem'> = localStorage): boolean {
   try {
