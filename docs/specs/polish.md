@@ -1,0 +1,90 @@
+# Spec: Polish
+
+Status: agreed, 2026-12-24. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (the first part: animations, empty states, accessibility pass, Lighthouse 90+; the catalogue's growth to 200 roses and the first "More ideas" come later, each with its own spec).
+
+## Why
+
+Milestones 1 to 6 built every screen of version 1. This part makes them pleasant and dependable to use: calm motion where she touches the app, a way out of every empty or failed screen, an accessibility check that keeps working after this PR, and the plan's Lighthouse target ("Lighthouse PWA and accessibility scores of 90 or more") checked automatically. The plan's "UI design" (Motion, Accessibility, Empty states) already describes the look; this spec adds what the author decided on top of it.
+
+## Decisions from the author's Q&A
+
+- **Motion: the plan's two animations, plus sheets, the toast and screen fades.** The author chose the liveliest of the three options offered.
+- **Empty states: a button where it helps**, not on every one; screens that already have a button keep it.
+- **Accessibility: an automatic check in the tests (axe) plus fixes by hand.**
+- **Lighthouse: a separate CI workflow, run only when needed**, decided automatically from the files a PR changes, and startable by hand. A score under 90 fails that check on the PR. It is not part of `tools/check.sh`.
+- **Four pull requests** (see below); the two new test packages come on their own, as CLAUDE.md requires for tool versions.
+
+## Motion
+
+Every animation below is skipped when the phone's "reduce motion" setting is on (`prefers-reduced-motion: reduce`; `src/app.css` already shortens all animations and transitions to nothing then). Durations come from two new tokens in `src/app.css`: `--motion-short` (150 ms) and `--motion-medium` (250 ms).
+
+- **Card to rose page.** Opening a rose from its card (Каталог, Градина, Открий's rows, a guide's "Рози по темата") moves the card's photo into the rose page's top photo; going back moves it back. Built on the browser's View Transitions; a browser without them opens the page at once.
+- **Heart bloom.** Tapping „Любими“ to add a rose: the heart grows a little and settles (`--motion-medium`); removing it has no animation.
+- **Sheets** (filters, „Място“, the note editor, the custom rose sheet, the list menu): slide up from the bottom over a fading backdrop when they open, and back down when they close.
+- **Toast** ("Добавена в Искам я · Отмени"): slides up above the tab bar and fades out when it goes.
+- **Screen fades.** A short cross-fade (`--motion-short`) when switching tabs, and when opening or leaving a rose page, a guide or the calendar. When a rose is opened from its card, the card-to-photo transition takes the place of the fade.
+- Nothing else moves: no animated lists, no parallax, no animation on load.
+
+## Empty and failed screens
+
+Every one keeps the rose drawing and its sentence (`EmptyState`). The button under it:
+
+| Screen | Sentence (as today) | Button |
+|---|---|---|
+| Каталог, nothing matches | "Няма рози, които отговарят на търсенето и филтрите." | „Покажи всички“ (as today, moved into the empty state) |
+| Градина, a list is empty | "Още нямаш … рози." | „Разгледай каталога“ (as today) |
+| Градина, signed out | "Влез, за да виждаш…" | the Google button (as today) |
+| Градина, list search finds nothing | "Няма рози в списъка, които отговарят на търсенето." | „Изчисти търсенето“: empties the search field |
+| Дневник, no notes at all | "Още нямаш бележки…" | „Разгледай каталога“ (as today) |
+| Дневник, none of the chosen type | "Няма бележки от избрания вид." | „Покажи всички“: clears the type filter |
+| Rose page, no notes yet | "Още няма бележки за тази роза." | none: the „Бележка“ button is already next to it |
+| A rose that isn't in the catalogue | "Тази роза не е в каталога." | „Към каталога“ |
+| An unknown guide | "Няма такъв съвет." | „Към съветите“ (as today, moved into the empty state) |
+| Каталог, Съвети or Открий failed to load | "… Провери връзката и опитай пак." | „Опитай пак“: loads the data again, without reloading the page; a failed load is not remembered, so a second try really asks again |
+
+## Accessibility
+
+- An **axe** check (the open-source `@axe-core/playwright`, pinned) runs in a Playwright scenario on each screen, in light and dark themes, on the phone and the desktop window, and fails on any violation of WCAG 2.1 A and AA rules. Screens checked: Открий, Каталог, the filter sheet, a rose page, Градина signed out and with a list, Дневник, the note editor, Съвети, a guide, the calendar, Профил, „Място“, „Снимки и права“, the welcome screen.
+- The pass fixes what axe finds and checks by hand what it can't: the plan's text contrast of at least 4.5:1 in both themes (also for muted text on cards and the green tip card), 48 px touch targets, a label on every icon button, a visible focus ring, headings in order on each screen, the sheets' focus kept inside while open and returned to the button that opened them, and Escape closing a sheet on the desktop.
+- A rule that can't be fixed yet is turned off for that one place in the check, with a comment saying why; never for the whole app.
+
+## Lighthouse
+
+- A separate GitHub Actions workflow, `.github/workflows/lighthouse.yml`, builds the app as `tools/check.sh` does, serves it with `vite preview`, and runs Lighthouse (pinned) with its phone settings on Открий, Каталог and a rose page.
+- It fails when Performance, Accessibility or Best practices is under 90 on any of them; it uploads the reports to the run. (Newer Lighthouse versions have no separate PWA score, so these three replace the plan's "PWA and accessibility".)
+- **When it runs:** on a pull request that changes what the phone loads: `src/`, `public/`, `index.html`, `vite.config.ts`, `package.json`, `package-lock.json` or `data/curated/` (the catalogue's size counts); not on one that only changes docs, tests or tools. It can also be started by hand from the Actions tab (`workflow_dispatch`).
+- Open-Meteo, Commons and Firebase are not reached: the run serves the app with the emulator build or blocks those hosts, so the scores depend only on the app.
+
+## Data
+
+Nothing new is stored: no catalogue, Firestore or Storage changes.
+
+## Offline and other devices
+
+Nothing changes. Animations are CSS and the browser's View Transitions, with no new files to cache; „Опитай пак“ offline fails again and shows the same screen.
+
+## Texts (Bulgarian)
+
+New: "Изчисти търсенето", "Покажи всички" (Дневник), "Към каталога", "Опитай пак". The rest are today's texts.
+
+## Tests
+
+- Playwright scenarios in Bulgarian: the axe check on each screen above in both themes; „Изчисти търсенето“, „Покажи всички“ in Дневник, „Към каталога“ and „Опитай пак“ (the catalogue answered by a test route that fails once, then succeeds); a sheet closing with Escape and focus returning to its button on the desktop.
+- Motion is not tested frame by frame. The scenarios run with reduce motion on, so no scenario waits on an animation; one scenario checks that with reduce motion off a sheet still opens and closes.
+- Vitest: the data stores forget a failed load (so „Опитай пак“ asks again).
+- The Lighthouse workflow is its own check, as above.
+
+## Pull requests
+
+1. **The two test packages**: `@axe-core/playwright` and `lighthouse`, pinned in `package.json` and `package-lock.json`, nothing else.
+2. **Accessibility**: the axe scenario and the fixes it and the hand check need.
+3. **Animations and empty states**: the motion tokens, the transitions above, the buttons in the empty and failed screens, and their scenarios.
+4. **Lighthouse**: the workflow and whatever fixes it needs to reach 90 on all three pages.
+
+## Out of scope
+
+- New illustrations; the empty states keep the existing rose drawing.
+- Haptic feedback or sounds.
+- Animations beyond the list above.
+- Growing the catalogue to 200 roses, care reminders, the bloom diary and the garden map (the rest of milestone 7).
+- Lighthouse in `tools/check.sh` or on every PR.
