@@ -41,7 +41,9 @@ export function changeScreen(update: () => void): void {
     // The photo moves only when both screens have it; the move then takes the place of the fade.
     if (fromMorph && document.querySelector(MORPHING)) root.dataset.motion = 'rose';
   });
-  transition.finished.finally(() => {
+  // A transition the browser skips (a second screen change before the first ends) rejects; the screen still changes.
+  transition.ready.catch(() => {});
+  transition.finished.catch(() => {}).finally(() => {
     delete root.dataset.motion;
     forgetMorph();
   });
