@@ -1,8 +1,8 @@
 name: Lighthouse
 
 # Lighthouse with its phone settings on Открий, Каталог and a rose page (docs/specs/polish.md, "Lighthouse"):
-# fails when Performance, Accessibility or Best practices is under 90. Only on pull requests that change what
-# the phone loads, or started by hand from the Actions tab; not part of tools/check.sh.
+# fails when Accessibility or Best practices is under 90, or Performance under 75. Only on pull requests that
+# change what the phone loads, or started by hand from the Actions tab; not part of tools/check.sh.
 on:
   pull_request:
     paths:
