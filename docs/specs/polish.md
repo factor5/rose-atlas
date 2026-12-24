@@ -12,7 +12,7 @@ Milestones 1 to 6 built every screen of version 1. This part makes them pleasant
 - **Empty states: a button where it helps**, not on every one; screens that already have a button keep it.
 - **Accessibility: an automatic check in the tests (axe) plus fixes by hand.**
 - **Lighthouse: a separate CI workflow, run only when needed**, decided automatically from the files a PR changes, and startable by hand. A score under the target fails that check on the PR (90 for Accessibility and Best practices, 75 for Performance; see "Lighthouse"). It is not part of `tools/check.sh`.
-- **Four pull requests** (see below); the two new test packages come on their own, as CLAUDE.md requires for tool versions.
+- **Four pull requests** (see below), and a fifth after PR 3 for the answers decided then; the two new test packages come on their own, as CLAUDE.md requires for tool versions.
 
 ## Motion
 
@@ -94,7 +94,7 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 
 ## Decided after PR 3
 
-Left open after PR 3 and decided by the author on 2026-12-24, after trying it on the phone; the sections above say what was chosen. Answers 2 to 4 change the app and come in one small follow-up PR; until it is merged, the app behaves as PR 3 built it.
+Left open after PR 3 and decided by the author on 2026-12-24, after trying it on the phone; the sections above say what was chosen. Answers 2 to 4 change the app and are built in PR 5 (2026-12-24).
 
 1. **Where the screen fade runs.** It runs on every screen change, so also on „Снимки и права“, her own rose pages and leaving the welcome screen. The spec lists only tabs, rose pages, guides and the calendar. Keep it everywhere, or limit it to those? **Decided: everywhere.** No code change.
 2. **The photo move from Градина's cards.** Those cards show her own latest photo, so the move there goes from her photo to the rose page's catalogue photo, two different pictures. Keep it, or show no move (only the fade) from a card with her own photo? **Decided: only the fade from a card with her own photo**; cards with the catalogue photo keep the move.

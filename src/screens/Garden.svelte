@@ -36,7 +36,12 @@
   const id = $props.id();
   let cat: CatalogueIndex | undefined = $state();
   let failed = $state(false);
-  loadCatalogue().then((c) => (cat = c), () => (failed = true));
+  /** Loads the catalogue; again from „Опитай пак“, since the store forgets a failed load. */
+  function load() {
+    failed = false;
+    loadCatalogue().then((c) => (cat = c), () => (failed = true));
+  }
+  load();
 
   const rose = $derived(roseId ? cat?.rose(roseId) : undefined);
   const isCustom = $derived(!!roseId && customRoseIdOf(roseId) !== null);
@@ -95,7 +100,9 @@
       {#if session.status !== 'unavailable'}<SignInButton />{/if}
     </EmptyState>
   {:else if failed}
-    <EmptyState text={t('catalogue.error')} />
+    <EmptyState text={t('catalogue.error')}>
+      <button type="button" class="empty-action" onclick={load}>{t('app.retry')}</button>
+    </EmptyState>
   {:else if cat && userLists.ready && segment === 'journal'}
     <Journal {cat} />
   {:else if cat && userLists.ready}
