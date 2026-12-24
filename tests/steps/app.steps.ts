@@ -23,6 +23,12 @@ Given('телефонът е със светла тема', async ({ page }) => 
   await page.emulateMedia({ colorScheme: 'light' });
 });
 
+// For scenario outlines that run in both themes: „светла“ or „тъмна“.
+Given('телефонът е в {текст} тема', async ({ page }, theme: string) => {
+  if (theme !== 'светла' && theme !== 'тъмна') throw new Error(`no such theme: ${theme}`);
+  await page.emulateMedia({ colorScheme: theme === 'тъмна' ? 'dark' : 'light' });
+});
+
 When('докосна раздела {текст}', async ({ page }, tab: string) => {
   await page.getByRole('navigation').getByRole('link', { name: tab }).click();
 });
