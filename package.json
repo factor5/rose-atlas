@@ -15,6 +15,7 @@
     "test:e2e": "bddgen && playwright test",
     "fetch:data": "node tools/data/fetch-data.ts",
     "build:data": "node tools/data/build-data.ts",
+    "lighthouse": "node tools/lighthouse.ts",
     "dev:emulator": "firebase emulators:exec --only auth,firestore,storage \"vite --mode emulator\"",
     "test:emulator": "firebase emulators:exec --only auth,firestore,storage \"vitest run --config vitest.emulator.config.ts\""
   },

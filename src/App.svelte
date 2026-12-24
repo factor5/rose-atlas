@@ -19,7 +19,14 @@
   let route = $state(routeFromHash(location.hash));
   const Screen = $derived(screens[route.tab as keyof typeof screens]);
 
-  session.start();
+  // Firebase (about 200 KB) loads in the first quiet moment after the page has loaded, not ahead of the first
+  // screen (docs/specs/polish.md, "Lighthouse"). Signing in starts it at once if she is quicker.
+  const startSession = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(() => session.start(), { timeout: 1000 });
+    else setTimeout(() => session.start(), 0);
+  };
+  if (document.readyState === 'complete') startSession();
+  else window.addEventListener('load', startSession, { once: true });
 
   // The app places the scroll itself: the top of each new screen, or the remembered spot in the catalogue grid.
   history.scrollRestoration = 'manual';
