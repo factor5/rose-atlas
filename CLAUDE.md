@@ -41,6 +41,7 @@ Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with 
 - A new file the app serves is picked up by the offline cache through the patterns in `vite.config.ts`; check that a new kind of file (a new extension, data under a new folder) is covered.
 
 ## Features
+- **Never start implementation until the author says to start.** Code, package installs and build branches wait for the author's explicit go-ahead, even right after a spec or a PR is merged: "merged" about one step is not a go-ahead for the next. Propose the next step and ask.
 - **No code before decisions.** `docs/plan.md` decides version 1. A new feature, or a behaviour change the plan and specs don't cover, starts with a Q&A with the author, written to `docs/specs/<feature>.md` and committed on its own as `docs: <feature> spec from the author's Q&A`; the build follows. Skill: `/feature-spec`. Bug fixes and exact instructions from the author need no spec.
 - When a milestone or feature is built: mark it done in the roadmap in `docs/plan.md`, with the date and a link to the spec if there is one; update the README's user-facing text if the behaviour is visible.
 - You cannot judge how a change feels on the phone; don't claim it "feels better". The author tries it on the phone.
