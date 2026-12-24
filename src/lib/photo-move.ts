@@ -9,3 +9,11 @@
 export function movesPhoto(shown: string | undefined, moving: string | undefined): boolean {
   return shown !== undefined && shown === moving;
 }
+
+/**
+ * The picture a rose's card can move into the page: its catalogue photo, or none when the card shows her own photo
+ * (in Градина), which is not the page's picture, or has no photo.
+ */
+export function cardPicture(showsOwnPhoto: boolean, cataloguePhotoId: string | undefined): string | undefined {
+  return showsOwnPhoto ? undefined : cataloguePhotoId;
+}

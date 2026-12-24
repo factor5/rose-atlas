@@ -13,7 +13,7 @@
   import type { CustomRose } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { morph } from '../lib/motion.svelte';
-  import { movesPhoto } from '../lib/photo-move';
+  import { cardPicture, movesPhoto } from '../lib/photo-move';
 
   let { rose, cat, href = hashForRose(rose.id), onopen, ownPhoto = false }: {
     rose: Rose | CustomRose;
@@ -25,8 +25,8 @@
 
   const photo = $derived(cat.photos(rose.id)[0]);
   const mine = $derived(ownPhoto ? userLists.latestPhoto(rose.id) : undefined);
-  /** The catalogue photo the card shows; none when it shows her own photo, so that opens with the fade. */
-  const shown = $derived(mine ? undefined : photo?.id);
+  /** The picture that can move into the rose page; none when the card shows her own photo, so that fades. */
+  const movable = $derived(cardPicture(!!mine, photo?.id));
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
   const fragrance = $derived('fragrance' in rose ? rose.fragrance : 0);
   const scent = $derived(fragranceName(fragrance));
@@ -34,8 +34,8 @@
 
 <li class="card">
   <!-- Its catalogue photo moves into the rose page's photo (docs/specs/polish.md, "Motion"). -->
-  <a {href} onclick={() => { morph.photoId = shown; onopen?.(); }}>
-    <div class={['photo', { morph: movesPhoto(shown, morph.photoId) }]}>
+  <a {href} onclick={() => { morph.photoId = movable; onopen?.(); }}>
+    <div class={['photo', { morph: movesPhoto(movable, morph.photoId) }]}>
       {#if mine}<MyPhoto path={mine.path} alt={rose.name} />{:else if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{:else if !('fragrance' in rose)}<div class="drawing"><RoseDrawing size={96} /></div>{/if}
     </div>
     <div class="text">
