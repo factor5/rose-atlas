@@ -11,7 +11,7 @@ Milestones 1 to 6 built every screen of version 1. This part makes them pleasant
 - **Motion: the plan's two animations, plus sheets, the toast and screen fades.** The author chose the liveliest of the three options offered.
 - **Empty states: a button where it helps**, not on every one; screens that already have a button keep it.
 - **Accessibility: an automatic check in the tests (axe) plus fixes by hand.**
-- **Lighthouse: a separate CI workflow, run only when needed**, decided automatically from the files a PR changes, and startable by hand. A score under 90 fails that check on the PR. It is not part of `tools/check.sh`.
+- **Lighthouse: a separate CI workflow, run only when needed**, decided automatically from the files a PR changes, and startable by hand. A score under the target fails that check on the PR (90 for Accessibility and Best practices, 75 for Performance; see "Lighthouse"). It is not part of `tools/check.sh`.
 - **Four pull requests** (see below); the two new test packages come on their own, as CLAUDE.md requires for tool versions.
 
 ## Motion
@@ -51,7 +51,8 @@ Every one keeps the rose drawing and its sentence (`EmptyState`). The button und
 ## Lighthouse
 
 - A separate GitHub Actions workflow, `.github/workflows/lighthouse.yml`, builds the app as `tools/check.sh` does, serves it with `vite preview`, and runs Lighthouse (pinned) with its phone settings on Открий, Каталог and a rose page.
-- It fails when Performance, Accessibility or Best practices is under 90 on any of them; it uploads the reports to the run. (Newer Lighthouse versions have no separate PWA score, so these three replace the plan's "PWA and accessibility".)
+- It fails when Accessibility or Best practices is under 90, or Performance under 75, on any of them; it uploads the reports to the run. (Newer Lighthouse versions have no separate PWA score, so these three replace the plan's "PWA and accessibility".)
+- **Why Performance is 75** (the author's choice, 2026-12-24, after PR 4's measurements): Performance came out at 80–88 on the three pages, held back by the web fonts (the text appears at about 4 s under Lighthouse's slow-4G phone simulation; without the fonts the pages scored 95–98). Reaching 90 would mean fewer font weights, no Great Vibes, or system fonts on the first visit, and the author kept the fonts as they are. 75 sits a few points under the lowest score, so run-to-run noise doesn't fail it, while a real slowdown, such as a large library on the first screen, still does. Accessibility and Best practices were 100.
 - **When it runs:** on a pull request that changes what the phone loads: `src/`, `public/`, `index.html`, `vite.config.ts`, `package.json`, `package-lock.json` or `data/curated/` (the catalogue's size counts); not on one that only changes docs, tests or tools. It can also be started by hand from the Actions tab (`workflow_dispatch`).
 - Open-Meteo, Commons and Firebase are not reached: the run serves the app with the emulator build or blocks those hosts, so the scores depend only on the app.
 
@@ -79,7 +80,7 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 1. **The two test packages**: `@axe-core/playwright` and `lighthouse`, pinned in `package.json` and `package-lock.json`, nothing else.
 2. **Accessibility**: the axe scenario and the fixes it and the hand check need.
 3. **Animations and empty states**: the motion tokens, the transitions above, the buttons in the empty and failed screens, and their scenarios.
-4. **Lighthouse**: the workflow and whatever fixes it needs to reach 90 on all three pages.
+4. **Lighthouse**: the workflow and whatever fixes it needs to reach the targets on all three pages.
 
 ## Out of scope
 
