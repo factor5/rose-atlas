@@ -243,5 +243,4 @@
     font-weight: 500;
     cursor: pointer;
   }
-
 </style>
