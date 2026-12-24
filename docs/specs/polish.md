@@ -18,11 +18,11 @@ Milestones 1 to 6 built every screen of version 1. This part makes them pleasant
 
 Every animation below is skipped when the phone's "reduce motion" setting is on (`prefers-reduced-motion: reduce`; `src/app.css` already shortens all animations and transitions to nothing then). Durations come from two new tokens in `src/app.css`: `--motion-short` (150 ms) and `--motion-medium` (250 ms).
 
-- **Card to rose page.** Opening a rose from its card (Каталог, Градина, Открий's rows, a guide's "Рози по темата") moves the card's photo into the rose page's top photo; going back moves it back. Built on the browser's View Transitions; a browser without them opens the page at once.
+- **Card to rose page.** Opening a rose from its card (Каталог, Градина, Открий's rows, a guide's "Рози по темата") moves the card's photo into the rose page's top photo; going back moves it back. Only when the two are the same picture: from a card in Градина that shows her own photo the page opens with the fade, and going back after swiping the gallery to another photo uses the fade too (decided after PR 3, below). Built on the browser's View Transitions; a browser without them opens the page at once.
 - **Heart bloom.** Tapping „Любими“ to add a rose: the heart grows a little and settles (`--motion-medium`); removing it has no animation.
 - **Sheets** (filters, „Място“, the note editor, the custom rose sheet, the list menu): slide up from the bottom over a fading backdrop when they open, and back down when they close.
 - **Toast** ("Добавена в Искам я · Отмени"): slides up above the tab bar and fades out when it goes.
-- **Screen fades.** A short cross-fade (`--motion-short`) when switching tabs, and when opening or leaving a rose page, a guide or the calendar. When a rose is opened from its card, the card-to-photo transition takes the place of the fade.
+- **Screen fades.** A short cross-fade (`--motion-short`) on every screen change: switching tabs, opening or leaving a rose page (her own roses' too), a guide, the calendar or „Снимки и права“, and leaving the welcome screen. When a rose is opened from its card, the card-to-photo transition takes the place of the fade.
 - Nothing else moves: no animated lists, no parallax, no animation on load.
 
 ## Empty and failed screens
@@ -40,7 +40,7 @@ Every one keeps the rose drawing and its sentence (`EmptyState`). The button und
 | Rose page, no notes yet | "Още няма бележки за тази роза." | none: the „Бележка“ button is already next to it |
 | A rose that isn't in the catalogue | "Тази роза не е в каталога." | „Към каталога“ |
 | An unknown guide | "Няма такъв съвет." | „Към съветите“ (as today, moved into the empty state) |
-| Каталог, Съвети or Открий failed to load | "… Провери връзката и опитай пак." | „Опитай пак“: loads the data again, without reloading the page; a failed load is not remembered, so a second try really asks again |
+| Каталог, Градина, Съвети or Открий failed to load | "… Провери връзката и опитай пак." | „Опитай пак“: loads the data again, without reloading the page; a failed load is not remembered, so a second try really asks again |
 
 ## Accessibility
 
@@ -72,7 +72,8 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 
 - Playwright scenarios in Bulgarian: the axe check on each screen above in both themes; „Изчисти търсенето“, „Покажи всички“ in Дневник, „Към каталога“ and „Опитай пак“ (the catalogue answered by a test route that fails once, then succeeds); a sheet closing with Escape and focus returning to its button on the desktop.
 - Motion is not tested frame by frame. The scenarios run with reduce motion on, so no scenario waits on an animation; one scenario checks that with reduce motion off a sheet still opens and closes.
-- Vitest: the data stores forget a failed load (so „Опитай пак“ asks again).
+- Vitest: the data stores forget a failed load (so „Опитай пак“ asks again); whether a screen change moves the photo or fades: the move only when the card's photo and the rose page's shown photo are the same picture (decided after PR 3).
+- After PR 3: „Опитай пак“ in Градина, in a scenario like Каталог's.
 - The Lighthouse workflow is its own check, as above.
 
 ## Pull requests
@@ -81,6 +82,7 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 2. **Accessibility**: the axe scenario and the fixes it and the hand check need.
 3. **Animations and empty states**: the motion tokens, the transitions above, the buttons in the empty and failed screens, and their scenarios.
 4. **Lighthouse**: the workflow and whatever fixes it needs to reach the targets on all three pages.
+5. **Follow-up to PR 3** (decided after PR 3, below): the fade in place of the photo move from a card with her own photo and after swiping the gallery, and „Опитай пак“ in Градина.
 
 ## Out of scope
 
@@ -90,11 +92,11 @@ New: "Изчисти търсенето", "Покажи всички" (Днев�
 - Growing the catalogue to 200 roses, care reminders, the bloom diary and the garden map (the rest of milestone 7).
 - Lighthouse in `tools/check.sh` or on every PR.
 
-## Open questions after PR 3
+## Decided after PR 3
 
-Left for the author to decide after trying PR 3 on the phone (2026-12-24). Each answer that changes something becomes a small follow-up PR; until then the app behaves as described here.
+Left open after PR 3 and decided by the author on 2026-12-24, after trying it on the phone; the sections above say what was chosen. Answers 2 to 4 change the app and come in one small follow-up PR; until it is merged, the app behaves as PR 3 built it.
 
-1. **Where the screen fade runs.** It runs on every screen change, so also on „Снимки и права“, her own rose pages and leaving the welcome screen. The spec lists only tabs, rose pages, guides and the calendar. Keep it everywhere, or limit it to those?
-2. **The photo move from Градина's cards.** Those cards show her own latest photo, so the move there goes from her photo to the rose page's catalogue photo, two different pictures. Keep it, or show no move (only the fade) from a card with her own photo?
-3. **Which photo flies back after swiping.** If she swiped the rose page's gallery to another photo, that photo flies back to the card, not the first one (the card's photo). Keep it, or always move the first photo back?
-4. **„Опитай пак“ in Градина.** When the catalogue fails to load there, Градина shows the same "Провери връзката и опитай пак" sentence as Каталог, but no button; the table above doesn't list Градина. Add „Опитай пак“ there too?
+1. **Where the screen fade runs.** It runs on every screen change, so also on „Снимки и права“, her own rose pages and leaving the welcome screen. The spec lists only tabs, rose pages, guides and the calendar. Keep it everywhere, or limit it to those? **Decided: everywhere.** No code change.
+2. **The photo move from Градина's cards.** Those cards show her own latest photo, so the move there goes from her photo to the rose page's catalogue photo, two different pictures. Keep it, or show no move (only the fade) from a card with her own photo? **Decided: only the fade from a card with her own photo**; cards with the catalogue photo keep the move.
+3. **Which photo flies back after swiping.** If she swiped the rose page's gallery to another photo, that photo flies back to the card, not the first one (the card's photo). Keep it, or always move the first photo back? **Decided: the fade.** Going back with the first photo showing still moves it into the card; going back from another photo uses only the fade.
+4. **„Опитай пак“ in Градина.** When the catalogue fails to load there, Градина shows the same "Провери връзката и опитай пак" sentence as Каталог, but no button; the table above doesn't list Градина. Add „Опитай пак“ there too? **Decided: yes**, the same button as in Каталог.
