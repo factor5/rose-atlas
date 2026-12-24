@@ -1,0 +1,44 @@
+name: Lighthouse
+
+# Lighthouse with its phone settings on Открий, Каталог and a rose page (docs/specs/polish.md, "Lighthouse"):
+# fails when Performance, Accessibility or Best practices is under 90. Only on pull requests that change what
+# the phone loads, or started by hand from the Actions tab; not part of tools/check.sh.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'data/curated/**'
+  workflow_dispatch:
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Built as tools/check.sh builds it; tools/lighthouse.ts serves it with vite preview.
+      - run: npm run build:data
+      - run: npm run build
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          retention-days: 14
