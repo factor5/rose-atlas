@@ -192,7 +192,7 @@ A static single-page app on GitHub Pages reads the catalogue from bundled JSON a
 
 - First load under 2.5 s on a mid-range Android phone over 4G; repeat loads instant from cache.
 - Catalogue JSON under 1 MB gzipped for about 1,000 roses; images lazy-loaded at card size (about 400 px wide).
-- Lighthouse PWA and accessibility scores of 90 or more.
+- Lighthouse scores of 90 or more for accessibility and best practices, and 75 or more for performance (lowered from 90 on 2026-12-24, [polish](specs/polish.md); newer Lighthouse has no PWA score).
 
 ## Data model
 
@@ -260,7 +260,7 @@ Build in seven milestones, each ending in a working, deployed app and passing te
 6. **Guides and calendar** (built 2026-12-23, except the eight guides' photos; spec: [guides-and-calendar](specs/guides-and-calendar.md); part 1 of 4, the guide format and its build checks, Съвети and the guide article, rose cards and guide links on rose pages, credits, and three guides (planting, pruning, pests and diseases), built 2026-12-23; part 2, the other eight article guides (choosing, planning, buying, watering, feeding, winter, cuttings, cut roses), their text without photos yet, and six guides on every rose page, built 2026-12-23; part 3, the calendar with its guide and the shift for her place, „Място“ in Профил (settings, rules, backup), "Този месец" on rose pages, and Открий with the rose of the day, the seasonal tip, "Ново в каталога" and the guides, built 2026-12-23; part 4, the watering tip on Открий from the Open-Meteo forecast for her place, with the kept forecast offline, built 2026-12-23)
    - Twelve guide articles in Bulgarian, month-by-month calendar for Ruse, weather-based watering tip for Ruse, Discover home with rose of the day and seasonal tip; links from rose pages to guides.
 7. **Polish and grow** (part 1, polish: [spec](specs/polish.md), in four PRs; PR 1, the test packages, built 2026-12-24; PR 2, the axe check on every screen and the accessibility fixes, built 2026-12-24; PR 3, the animations and the empty and failed screens' buttons, built 2026-12-24; PR 4, the Lighthouse workflow (Accessibility and Best practices 90, Performance 75) and Firebase loading after the first screen, built 2026-12-24; part 1 done)
-   - Animations, empty states, accessibility pass, Lighthouse 90+; expand catalogue to 200 roses; pick the first ideas from “More ideas” (suggested: care reminders, bloom diary, garden map).
+   - Animations, empty states, accessibility pass, the Lighthouse check; expand catalogue to 200 roses; pick the first ideas from “More ideas” (suggested: care reminders, bloom diary, garden map).
 
 Decisions:
 

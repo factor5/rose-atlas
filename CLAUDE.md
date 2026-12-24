@@ -23,6 +23,7 @@ Milestone 1 ("Foundation") is built: the app shell, themes, fonts, tab bar with 
 | `tests/features/`, `tests/steps/` | behaviour scenarios in Bulgarian and their steps (`tests/README.md`) |
 | `.github/workflows/` | CI (`tools/check.sh` on every PR), Lighthouse (on PRs that change what the phone loads, or by hand) and deploy to GitHub Pages on merge to `main` |
 | `tools/check.sh`, `tools/checks/` | the one way to verify a change |
+| `tools/lighthouse.ts` | `npm run lighthouse`: Lighthouse on three pages of the built app, run by `.github/workflows/lighthouse.yml` (targets in the file and in `docs/specs/polish.md`) |
 | `src/lib/user/` | the user store: Firebase sign-in (`session.svelte.ts`), the allow-list check, the welcome flag, and which Firebase to use (`config.ts`: the emulator in tests, the real project once its config is filled in); the lists, her own roses, her notes and her gallery (`lists.svelte.ts` for screens, `lists-firestore.ts` for Firestore, `notes.ts` for the notes' plain logic) and what the list buttons do (`list-actions.ts`); her place and calendar shift (`settings.ts`); her backup file and its check (`backup.ts`); her photos (`photos.svelte.ts` for screens, `photo-queue.ts` for the offline upload queue, `photo-resize.ts` for resizing to WebP) |
 | `firestore.rules`, `storage.rules`, `firebase.json`, `tests/rules/` | the Firestore and Storage security rules, the emulator's setup, and the rules' tests |
 

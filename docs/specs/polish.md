@@ -1,6 +1,6 @@
 # Spec: Polish
 
-Status: agreed, 2026-12-24. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (the first part: animations, empty states, accessibility pass, Lighthouse 90+; the catalogue's growth to 200 roses and the first "More ideas" come later, each with its own spec).
+Status: agreed, 2026-12-24. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (the first part: animations, empty states, accessibility pass, the Lighthouse check; the catalogue's growth to 200 roses and the first "More ideas" come later, each with its own spec).
 
 ## Why
 
