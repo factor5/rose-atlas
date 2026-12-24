@@ -38,7 +38,7 @@
 
 <BackLink href={hashForTab(from)} label={t(from === 'garden' ? 'garden.back' : 'rose.back')} onclick={back} />
 
-<Gallery {photos} name={rose.name} morph={morph.roseId === rose.id} />
+<Gallery {photos} name={rose.name} moving={morph.photoId} />
 
 <div class="head">
   <h1>{rose.name}</h1>
