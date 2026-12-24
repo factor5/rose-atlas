@@ -33,6 +33,7 @@ tools/check.sh       # everything CI runs: commit checks, lint, types, unit and 
 tools/check.sh fast  # without the browser tests
 npm run dev:emulator # the app against a local Firebase emulator, with a made-up Google sign-in
 npm run test:emulator # the security rules and the user store against the emulator
+npm run lighthouse   # after build:data and build: Lighthouse on three pages (its own CI workflow, not check.sh)
 ```
 
 Catalogue data (see [docs/specs/catalogue-data.md](docs/specs/catalogue-data.md)):
