@@ -3,6 +3,7 @@
   // empty, with the list to add the rose to (the current segment by default); "Редактирай" on the rose's page
   // opens it with the rose's facts. A name is required; class, colours and a description are optional. Saving
   // a new rose opens its page. Back on Android (Escape) closes it without saving.
+  import { cancelSheet, closeSheet } from '../lib/motion.svelte';
   import { onMount } from 'svelte';
   import Icon from './Icon.svelte';
   import { t } from '../lib/i18n';
@@ -41,7 +42,7 @@
   });
 
   function close() {
-    dialog?.close();
+    void closeSheet(dialog);
   }
 
   async function save(e: SubmitEvent) {
@@ -65,7 +66,7 @@
   }
 </script>
 
-<dialog bind:this={dialog} aria-labelledby="{id}-title" {onclose}>
+<dialog bind:this={dialog} data-sheet aria-labelledby="{id}-title" {onclose} oncancel={cancelSheet}>
   <form class="sheet" novalidate onsubmit={save}>
     <header>
       <button type="button" class="icon" aria-label={t('lists.cancel')} onclick={close}><Icon name="close" size={22} /></button>

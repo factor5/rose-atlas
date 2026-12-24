@@ -5,7 +5,8 @@
   import { t } from '../lib/i18n';
   import { largePhotoUrl, type Photo as PhotoData } from '../lib/catalogue/store';
 
-  let { photos, name }: { photos: PhotoData[]; name: string } = $props();
+  /** `morph`: the photo shown takes part in the move from the rose's card (docs/specs/polish.md, "Motion"). */
+  let { photos, name, morph = false }: { photos: PhotoData[]; name: string; morph?: boolean } = $props();
 
   let strip: HTMLElement | undefined = $state();
   let current = $state(0);
@@ -24,7 +25,7 @@
 <section class="gallery" aria-label={t('photo.gallery')}>
   <div class="strip" bind:this={strip} {onscroll}>
     {#each photos as photo, i (photo.id)}
-      <button type="button" class="slide" onclick={() => (viewing = i)}>
+      <button type="button" class={['slide', { morph: morph && i === current }]} data-morph="page" onclick={() => (viewing = i)}>
         <Photo src={photo.thumbUrl} alt={t('photo.alt', { name, n: i + 1, count: photos.length })} eager={i === 0} />
       </button>
     {/each}

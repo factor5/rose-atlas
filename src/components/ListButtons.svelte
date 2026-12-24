@@ -19,15 +19,29 @@
   // The "+" of a card: what it says and shows, by the one of Искам я and Имам я the rose is in.
   const plus = { wish: { label: 'lists.inWish', icon: 'star' }, mine: { label: 'lists.inMine', icon: 'check' } } as const;
   let menuOpen = $state(false);
+  // The heart blooms (grows a little and settles) when a tap adds the rose to Любими; removing it doesn't move.
+  let blooming = $state(false);
+
+  function toggleFavourite() {
+    whenSignedIn(() => {
+      if (!userLists.has('favourites', rose.id)) blooming = true;
+      void toggle('favourites', rose);
+    });
+  }
 </script>
+
+{#snippet heart()}
+  <span class={['heart', { bloom: blooming }]} onanimationend={() => (blooming = false)}>
+    <Icon name="heart" size={20} filled={favourite} />
+  </span>
+{/snippet}
 
 {#if session.status === 'unavailable'}
   <!-- No Firebase project: no lists. -->
 {:else if compact}
   <div class="compact">
-    <button type="button" aria-label={t('lists.favourites')} aria-pressed={favourite} class={{ on: favourite }}
-      onclick={() => whenSignedIn(() => void toggle('favourites', rose))}>
-      <Icon name="heart" size={20} filled={favourite} />
+    <button type="button" aria-label={t('lists.favourites')} aria-pressed={favourite} class={{ on: favourite }} onclick={toggleFavourite}>
+      {@render heart()}
     </button>
     <button type="button" aria-haspopup="dialog" class={{ on: inList }} aria-label={t(inList ? plus[inList].label : 'lists.add')}
       onclick={() => whenSignedIn(() => (menuOpen = true))}>
@@ -37,8 +51,8 @@
   {#if menuOpen}<ListMenu {rose} onclose={() => (menuOpen = false)} />{/if}
 {:else}
   <div class="bar">
-    <button type="button" aria-pressed={favourite} class={{ on: favourite }} onclick={() => whenSignedIn(() => void toggle('favourites', rose))}>
-      <Icon name="heart" size={20} filled={favourite} /><span>{t('lists.favourites')}</span>
+    <button type="button" aria-pressed={favourite} class={{ on: favourite }} onclick={toggleFavourite}>
+      {@render heart()}<span>{t('lists.favourites')}</span>
     </button>
     <button type="button" aria-pressed={wish} class={{ on: wish }} onclick={() => whenSignedIn(() => void toggle('wish', rose))}>
       <Icon name="star" size={20} filled={wish} /><span>{t('lists.wish')}</span>
@@ -50,6 +64,20 @@
 {/if}
 
 <style>
+  .heart {
+    display: inline-flex;
+  }
+
+  .bloom {
+    animation: bloom var(--motion-medium) ease-out;
+  }
+
+  @keyframes bloom {
+    50% {
+      transform: scale(1.3);
+    }
+  }
+
   button {
     display: inline-flex;
     align-items: center;

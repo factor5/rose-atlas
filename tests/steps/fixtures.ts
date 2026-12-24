@@ -88,8 +88,8 @@ export const test = base.extend<{
     await use({
       async page() {
         if (page) return page;
-        const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL } = $testInfo.project.use;
-        context = await browser.newContext({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL });
+        const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL, reducedMotion } = $testInfo.project.use;
+        context = await browser.newContext({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch, locale, timezoneId, baseURL, reducedMotion });
         await standInPhotos(context);
         await blockOpenMeteo(context);
         await passWelcome(context);

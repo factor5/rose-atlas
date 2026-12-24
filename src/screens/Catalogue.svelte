@@ -57,7 +57,12 @@
     clearFilters();
   }
 
-  loadCatalogue().then((c) => (cat = c), () => (failed = true));
+  /** Loads the catalogue; again from „Опитай пак“, since the store forgets a failed load. */
+  function load() {
+    failed = false;
+    loadCatalogue().then((c) => (cat = c), () => (failed = true));
+  }
+  load();
 
   // Back on the grid: return to where she was when she opened a rose.
   $effect(() => {
@@ -81,7 +86,9 @@
 
 {#if failed}
   <h1>{t('catalogue.title')}</h1>
-  <EmptyState text={t('catalogue.error')} />
+  <EmptyState text={t('catalogue.error')}>
+    <button type="button" class="empty-action" onclick={load}>{t('app.retry')}</button>
+  </EmptyState>
 {:else if !cat}
   <h1>{t('catalogue.title')}</h1>
   <p class="loading">{t('catalogue.loading')}</p>
@@ -90,8 +97,9 @@
     {#key rose.id}<RoseDetail {rose} {cat} />{/key}
   {:else}
     <h1>{t('catalogue.title')}</h1>
-    <EmptyState text={t('rose.notFound')} />
-    <p class="center"><a href={hashForTab('catalogue')}>{t('rose.toCatalogue')}</a></p>
+    <EmptyState text={t('rose.notFound')}>
+      <a class="empty-action" href={hashForTab('catalogue')}>{t('rose.toCatalogue')}</a>
+    </EmptyState>
   {/if}
 {:else}
   <h1>{t('catalogue.title')}</h1>
@@ -132,8 +140,9 @@
       {/each}
     </ul>
   {:else}
-    <EmptyState text={t('catalogue.none')} />
-    <p class="center"><button type="button" class="clear" onclick={showAll}>{t('catalogue.showAll')}</button></p>
+    <EmptyState text={t('catalogue.none')}>
+      <button type="button" class="empty-action" onclick={showAll}>{t('catalogue.showAll')}</button>
+    </EmptyState>
   {/if}
   {#if sheetOpen}
     <FilterSheet bind:sort={query.sort} bind:filters={query.filters} {cat} count={results.length} focus={sheetFocus} {signedIn}
@@ -248,17 +257,6 @@
     font-size: 14px;
   }
 
-  .clear {
-    min-height: var(--touch);
-    padding: 0 20px;
-    border: 1px solid var(--primary);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--primary);
-    font-weight: 500;
-    cursor: pointer;
-  }
-
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
@@ -268,18 +266,9 @@
     list-style: none;
   }
 
-  .loading,
-  .center {
+  .loading {
     color: var(--muted);
     text-align: center;
-  }
-
-  .center a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    color: var(--primary);
-    font-weight: 500;
   }
 
   .top {

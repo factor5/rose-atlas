@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ListName } from '../user/lists';
 import { buildCatalogue } from './build.ts';
 import { readInputs } from '../../../tools/data/files.ts';
 import {
-  activeFilters, countLabel, fragranceLabel, indexCatalogue, largePhotoUrl, nameCollator, noFilters, quickFacts, removeFilter,
+  activeFilters, countLabel, fragranceLabel, indexCatalogue, largePhotoUrl, loadCatalogue, nameCollator, noFilters, quickFacts, removeFilter,
   roseFacts, type Filters,
 } from './store.ts';
 
@@ -329,5 +329,23 @@ describe('activeFilters and removeFilter', () => {
     expect(after.classes).toEqual(['gallica']);
     expect(after.shade).toBe(true);
     expect(f.classes).toEqual(['english', 'gallica']);
+  });
+});
+
+describe('loadCatalogue', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('forgets a failed load, so „Опитай пак“ asks again', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
+      .mockResolvedValueOnce(Response.json(built.ok && built.catalogue));
+    vi.stubGlobal('fetch', fetch);
+    await expect(loadCatalogue()).rejects.toThrow('catalogue.json: 503');
+    const loaded = await loadCatalogue();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(loaded.rose('peace')?.name).toBe('Peace');
+    // Once loaded, it is kept.
+    await loadCatalogue();
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });

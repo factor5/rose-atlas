@@ -63,3 +63,16 @@ Then('в „Профил“ е избрана тема {текст}', async ({ p
   await page.getByRole('navigation').getByRole('link', { name: 'Профил' }).click();
   await expect(page.getByRole('radio', { name: theme })).toHaveAttribute('aria-checked', 'true');
 });
+
+// „Опитай пак“ (docs/specs/polish.md): the page's first request for the data file fails as if offline; the next
+// one reaches the app's own file. Only the page's requests are caught, not the service worker's.
+Given('{word} не се зарежда/зареждат при първия опит', async ({ page }, what: string) => {
+  const file = { каталогът: 'catalogue.json', съветите: 'guides.json' }[what];
+  if (!file) throw new Error(`Unknown data: ${what}`);
+  await page.route(`**/data/${file}`, (route) => route.abort('internetdisconnected'), { times: 1 });
+});
+
+// The scenarios run with "reduce motion" on (playwright.config.ts); this one turns it off, so the animations run.
+Given('телефонът не намалява движението', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+});

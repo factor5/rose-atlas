@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import RoseDrawing from './RoseDrawing.svelte';
 
-  /** `children`: an optional button under the sentence, e.g. "Разгледай каталога". */
+  /** `children`: an optional button under the sentence, e.g. "Разгледай каталога"; give it the class `empty-action`. */
   let { text, children }: { text: string; children?: Snippet } = $props();
 </script>
 
@@ -33,5 +33,20 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+  }
+
+  .action :global(.empty-action) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 0 20px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
   }
 </style>

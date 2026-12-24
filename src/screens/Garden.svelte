@@ -75,7 +75,9 @@
   <!-- Her own rose: waiting for the lists. -->
 {:else if roseId && (cat || failed)}
   <h1>{t('garden.title')}</h1>
-  <EmptyState text={t('rose.notFound')} />
+  <EmptyState text={t('rose.notFound')}>
+    <a class="empty-action" href={hashForTab('catalogue')}>{t('rose.toCatalogue')}</a>
+  </EmptyState>
 {:else if !roseId}
   <h1>{t('garden.title')}</h1>
   {#if session.status === 'signed-in'}
@@ -120,11 +122,13 @@
           {/each}
         </ul>
       {:else}
-        <EmptyState text={t('garden.none')} />
+        <EmptyState text={t('garden.none')}>
+          <button type="button" class="empty-action" onclick={() => (view.text = '')}>{t('garden.clearSearch')}</button>
+        </EmptyState>
       {/if}
     {:else}
       <EmptyState text={t(`garden.empty.${list}`)}>
-        <a class="browse" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
+        <a class="empty-action" href={hashForTab('catalogue')}>{t('garden.browse')}</a>
       </EmptyState>
     {/if}
   {/if}
@@ -240,15 +244,4 @@
     cursor: pointer;
   }
 
-  .browse {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch);
-    padding: 0 20px;
-    border: 1px solid var(--primary);
-    border-radius: 999px;
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 500;
-  }
 </style>

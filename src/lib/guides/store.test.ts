@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildCatalogue } from '../catalogue/build.ts';
 import { indexCatalogue } from '../catalogue/store.ts';
 import { readCalendar, readGuides, readInputs } from '../../../tools/data/files.ts';
 import { buildGuides } from './build.ts';
-import { indexGuides } from './store.ts';
+import { indexGuides, loadGuides } from './store.ts';
 
 // The real catalogue and guides, built in memory from data/ as `npm run build:data` builds them.
 const inputs = readInputs();
@@ -40,5 +40,22 @@ describe('indexGuides', () => {
       expect(g.images.every((i) => i.author && i.license && i.sourceUrl && i.caption)).toBe(true);
     }
     expect(guides.guide('pests-diseases')?.images).toHaveLength(3);
+  });
+});
+
+describe('loadGuides', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('forgets a failed load, so „Опитай пак“ asks again', async () => {
+    const fetch = vi.fn()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce(Response.json(builtGuides.ok && builtGuides.guides));
+    vi.stubGlobal('fetch', fetch);
+    await expect(loadGuides()).rejects.toThrow('Failed to fetch');
+    const loaded = await loadGuides();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(loaded.guide('calendar')).toBeDefined();
+    await loadGuides();
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });

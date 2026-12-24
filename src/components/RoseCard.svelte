@@ -12,6 +12,7 @@
   import { fragranceName, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
   import type { CustomRose } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
+  import { morph } from '../lib/motion.svelte';
 
   let { rose, cat, href = hashForRose(rose.id), onopen, ownPhoto = false }: {
     rose: Rose | CustomRose;
@@ -29,8 +30,9 @@
 </script>
 
 <li class="card">
-  <a {href} onclick={onopen}>
-    <div class="photo">
+  <!-- Its photo moves into the rose page's photo (docs/specs/polish.md, "Motion"). -->
+  <a {href} onclick={() => { morph.roseId = rose.id; onopen?.(); }}>
+    <div class={['photo', { morph: morph.roseId === rose.id }]}>
       {#if mine}<MyPhoto path={mine.path} alt={rose.name} />{:else if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{:else if !('fragrance' in rose)}<div class="drawing"><RoseDrawing size={96} /></div>{/if}
     </div>
     <div class="text">

@@ -1,5 +1,6 @@
 {
   "app.name": "Розов атлас",
+  "app.retry": "Опитай пак",
   "nav.label": "Основни раздели",
   "tab.discover": "Открий",
   "tab.catalogue": "Каталог",
@@ -35,6 +36,7 @@
   "garden.search": "Търси в списъка",
   "garden.sort": "Подреди",
   "garden.none": "Няма рози в списъка, които отговарят на търсенето.",
+  "garden.clearSearch": "Изчисти търсенето",
   "garden.addCustom": "Добави роза",
   "custom.new": "Нова роза",
   "custom.editTitle": "Промени розата",
@@ -263,6 +265,7 @@
   "journal.empty": "Още нямаш бележки. Добави първата от страницата на роза.",
   "journal.types": "Вид бележка",
   "journal.none": "Няма бележки от избрания вид.",
+  "journal.showAll": "Покажи всички",
   "notes.title": "Бележки",
   "notes.add": "Бележка",
   "notes.list": "Бележки за розата",
