@@ -182,7 +182,7 @@
           {#each photos as photo, i (photo.path)}
             <li>
               <MyPhoto path={photo.path} src={photo.local} alt={t('notes.photo', { n: i + 1, count: photos.length })} />
-              <button type="button" class="remove" aria-label={t('gallery.remove')} onclick={() => removePhoto(i)}>
+              <button type="button" class="remove" aria-label={t('gallery.remove', { n: i + 1 })} onclick={() => removePhoto(i)}>
                 <span class="mark"><Icon name="close" size={16} /></span>
               </button>
             </li>

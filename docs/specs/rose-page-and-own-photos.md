@@ -75,7 +75,7 @@ From top to bottom:
 - **Who can add and remove photos**
   - Her own roses: in any list (Имам я, Искам я, Любими).
   - Catalogue roses: only while in Имам я, as today. Out of Имам я, their photos still show but can't be changed.
-- **Removing.** Each thumbnail has a ×, as large as a touch target needs (48 px),. Tapping it removes the photo at once with the toast „Снимката е изтрита · Отмени“, as the full-screen view does today.
+- **Removing.** Each thumbnail has a ×, as large as a touch target needs (48 px), at its corner; thumbnails stand three across, so the × stays clear of the thumbnail's middle, which opens the photo (the author's choice after PR 2). Tapping it removes the photo at once with the toast „Снимката е изтрита · Отмени“, as the full-screen view does today.
   - „Изтрий снимката“ in the full-screen view stays.
 - **Starring.** The full-screen view gets a star button „Основна снимка“, which makes the photo shown the main one.
   - The main photo is marked with a small star on its thumbnail, and comes first in the gallery.
@@ -111,7 +111,7 @@ The count stands on its own line under the chip row, so it is never cut off or s
 
 ## Texts (Bulgarian)
 
-New: „Снимки“, „Основна снимка“, „Добави подробности“, „Избери ден“, „Махни снимката“ (the ×'s label), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
+New: „Снимки“, „Основна снимка“, „Добави подробности“, „Избери ден“, „Махни снимка 1“, „Махни снимка 2“ and so on (the ×'s label, numbered like the note editor's), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
 
 ## Tests
 

@@ -33,7 +33,7 @@ Then('в „Мои снимки“ има {int} снимки', async ({ page }, 
 Then('в „Мои снимки“ не мога да добавям', async ({ page }) => {
   await expect(gallery(page)).toBeVisible();
   await expect(gallery(page).getByRole('button', { name: 'Снимка', exact: true })).toHaveCount(0);
-  await expect(gallery(page).getByRole('button', { name: 'Махни снимката', exact: true })).toHaveCount(0);
+  await expect(gallery(page).getByRole('button', { name: /^Махни снимка \d+$/ })).toHaveCount(0);
 });
 
 /**
@@ -94,12 +94,12 @@ async function pickInDialog(page: Page, count: number, expected: number) {
 
 When('махна снимка {int} в прозореца', async ({ page }, n: number) => {
   const before = await dialogPhotos(page).count();
-  await openDialog(page).getByRole('button', { name: 'Махни снимката', exact: true }).nth(n - 1).click();
+  await openDialog(page).getByRole('button', { name: `Махни снимка ${n}`, exact: true }).click();
   await expect(dialogPhotos(page)).toHaveCount(before - 1);
 });
 
 When('махна моя снимка {int}', async ({ page }, n: number) => {
-  await gallery(page).getByRole('button', { name: 'Махни снимката', exact: true }).nth(n - 1).click();
+  await gallery(page).getByRole('button', { name: `Махни снимка ${n}`, exact: true }).click();
 });
 
 const pageTop = (page: Page) => page.getByRole('main').getByRole('region', { name: 'Снимки на розата', exact: true });
