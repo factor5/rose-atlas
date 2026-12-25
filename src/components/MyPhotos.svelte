@@ -3,8 +3,8 @@
   // Имам я she adds them with "+ Снимка" (the phone's own picker, several at once; each made smaller here, at most
   // 1600 px, WebP, and kept on the device until it uploads) and deletes one from the full-screen view, with an
   // undo toast. Once the rose has left Имам я the photos stay and still show, but cannot be changed.
-  // In "Моето растение" (`inCard`) it is a part of the card; once the rose has left Имам я, a section of its own
-  // on the rose's page, shown only when there are photos.
+  // A section of its own on the rose's page, after the list's card (docs/specs/rose-page-and-own-photos.md),
+  // shown while the rose is in Имам я or when it has photos.
   import Icon from './Icon.svelte';
   import MyPhoto from './MyPhoto.svelte';
   import PhotoViewer from './PhotoViewer.svelte';
@@ -16,7 +16,7 @@
   import { userPhotos } from '../lib/user/photos.svelte';
   import type { GalleryPhoto } from '../lib/user/notes';
 
-  let { rose, inCard = false }: { rose: RoseRef; inCard?: boolean } = $props();
+  let { rose }: { rose: RoseRef } = $props();
 
   const id = $props.id();
   const photos = $derived(userLists.galleryOf(rose.id));
@@ -57,9 +57,9 @@
   }
 </script>
 
-{#if inCard || (photos.length && !editable)}
-  <section class={['gallery', { alone: !inCard }]} aria-labelledby="{id}-title">
-    {#if inCard}<h3 id="{id}-title">{t('gallery.title')}</h3>{:else}<h2 id="{id}-title">{t('gallery.title')}</h2>{/if}
+{#if editable || photos.length}
+  <section class="gallery" aria-labelledby="{id}-title">
+    <h2 id="{id}-title">{t('gallery.title')}</h2>
     <ul class="photos" aria-labelledby="{id}-title">
       {#each photos as photo, i (photo.id)}
         <li>
@@ -92,20 +92,9 @@
     gap: 10px;
   }
 
-  .alone {
-    margin-top: 20px;
-  }
-
   h2 {
     font-size: 24px;
     font-weight: 500;
-  }
-
-  h3 {
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 400;
   }
 
   .photos {

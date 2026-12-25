@@ -181,3 +181,12 @@ Then('виждам височина {текст} във филтрите', async
 Then('височината във филтрите не е {текст}', async ({ page }, text: string) => {
   await expect(heightShown(page)).not.toHaveText(text);
 });
+
+// docs/specs/rose-page-and-own-photos.md: the count stands on its own line, inside the window, not cut off.
+Then('броят {текст} се вижда цял', async ({ page }, text: string) => {
+  const count = page.getByRole('status').filter({ hasText: text });
+  await expect(count).toHaveText(text);
+  await expect(count).toBeInViewport({ ratio: 1 });
+  const cut = await count.evaluate((el) => el.scrollWidth > el.clientWidth);
+  expect(cut).toBe(false);
+});

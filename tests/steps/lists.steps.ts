@@ -104,7 +104,17 @@ When('отворя розата {текст} в „Градина“ в {тек�
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(rose);
 });
 
-// Fills a field and leaves it, as a person does; leaving it saves it.
+// The list's card on a rose's page: „Редактирай“ opens its sheet (docs/specs/rose-page-and-own-photos.md).
+When('редактирам {текст}', async ({ page }, card: string) => {
+  await page.getByRole('button', { name: `Редактирай „${card}“`, exact: true }).click();
+  await expect(page.getByRole('dialog', { name: card })).toBeVisible();
+});
+
+Then('прозорецът {текст} е затворен', async ({ page }, title: string) => {
+  await expect(page.getByRole('dialog', { name: title })).toHaveCount(0);
+});
+
+// Fills a field and leaves it, as a person does.
 When('попълня {текст} с {текст}', async ({ page }, label: string, value: string) => {
   const field = page.getByRole('main').getByLabel(label, { exact: true });
   await field.fill(value);
@@ -116,9 +126,17 @@ async function fieldIs(page: Page, label: string, value: string) {
   await expect.poll(async () => plain(await field.inputValue())).toBe(value);
 }
 
+/** A field in the list's card: its value as shown, or the address of its link. */
+async function shownFieldIs(page: Page, label: string, value: string) {
+  const shown = page.getByRole('main').locator(`dt:text-is("${label}") + dd`);
+  if (/^https?:/.test(value)) await expect(shown.getByRole('link')).toHaveAttribute('href', value);
+  else await expect.poll(async () => plain(await shown.innerText())).toBe(value);
+}
+
+/** The priority in Искам я's card, as stars. */
 async function priorityIs(page: Page, stars: string) {
-  await expect(page.getByRole('radiogroup', { name: 'Приоритет' }).getByRole('radio', { name: stars, exact: true }))
-    .toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('main').locator('dt:text-is("Приоритет") + dd').getByRole('img', { name: stars, exact: true }))
+    .toBeVisible();
 }
 
 /** The other device, on a rose's page in Градина. */
@@ -135,7 +153,7 @@ Then('полето {текст} е {текст}', async ({ page }, label: string
 
 Then('на другото устройство при розата {текст} в {текст} полето {текст} е {текст}',
   async ({ secondDevice }, rose: string, list: string, label: string, value: string) => {
-    await fieldIs(await otherDeviceAt(secondDevice, rose, list), label, value);
+    await shownFieldIs(await otherDeviceAt(secondDevice, rose, list), label, value);
   });
 
 Then('на другото устройство при розата {текст} в {текст} приоритетът е {текст}',

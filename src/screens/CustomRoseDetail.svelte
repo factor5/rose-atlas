@@ -39,39 +39,43 @@
 </div>
 
 <ListButtons {rose} />
-<ListFields {rose} />
-<MyPhotos {rose} />
-<RoseNotes {rose} />
 
-<section class="about" aria-labelledby="custom-about">
-  <h2 id="custom-about">{t('custom.about')}</h2>
-  {#if rose.description}<p>{rose.description}</p>{/if}
-  <dl>
-    <div><dt>{t('custom.class')}</dt><dd>{rose.classId ? cat.className(rose.classId) : '—'}</dd></div>
-    <div>
-      <dt>{t('custom.colors')}</dt>
-      <dd>
-        {#each colors as color (color.id)}
-          <span class="color"><span class="dot" style:--dot={color.hex} aria-hidden="true"></span>{color.name}</span>
-        {:else}—{/each}
-      </dd>
+<!-- About the rose first, then hers (docs/specs/rose-page-and-own-photos.md). -->
+<div class="blocks">
+  <section class="about" aria-labelledby="custom-about">
+    <h2 id="custom-about">{t('custom.about')}</h2>
+    {#if rose.description}<p>{rose.description}</p>{/if}
+    <dl>
+      <div><dt>{t('custom.class')}</dt><dd>{rose.classId ? cat.className(rose.classId) : '—'}</dd></div>
+      <div>
+        <dt>{t('custom.colors')}</dt>
+        <dd>
+          {#each colors as color (color.id)}
+            <span class="color"><span class="dot" style:--dot={color.hex} aria-hidden="true"></span>{color.name}</span>
+          {:else}—{/each}
+        </dd>
+      </div>
+    </dl>
+    <div class="actions">
+      <button type="button" onclick={() => (editing = true)}>{t('custom.edit')}</button>
+      <button type="button" onclick={remove}>{t('custom.deleteRose')}</button>
     </div>
-  </dl>
-  <div class="actions">
-    <button type="button" onclick={() => (editing = true)}>{t('custom.edit')}</button>
-    <button type="button" onclick={remove}>{t('custom.deleteRose')}</button>
-  </div>
-</section>
+  </section>
 
-<!-- The guides for its class, if it has one. -->
-<GuideLinks {cat} classId={rose.classId}>
-  {#snippet children(list)}
-    <section class="guides" aria-labelledby="custom-guides">
-      <h2 id="custom-guides">{t('section.guides')}</h2>
-      {@render list()}
-    </section>
-  {/snippet}
-</GuideLinks>
+  <ListFields {rose} />
+  <MyPhotos {rose} />
+  <RoseNotes {rose} />
+
+  <!-- The guides for its class, if it has one. -->
+  <GuideLinks {cat} classId={rose.classId}>
+    {#snippet children(list)}
+      <section class="guides" aria-labelledby="custom-guides">
+        <h2 id="custom-guides">{t('section.guides')}</h2>
+        {@render list()}
+      </section>
+    {/snippet}
+  </GuideLinks>
+</div>
 
 {#if editing}<CustomRoseSheet {cat} {rose} onclose={() => (editing = false)} />{/if}
 
@@ -113,16 +117,21 @@
     font-size: 13px;
   }
 
+  /* The page's blocks after the list buttons, evenly apart. */
+  .blocks {
+    display: grid;
+    gap: 28px;
+    margin-top: 20px;
+  }
+
   .about {
     display: grid;
     gap: 12px;
-    margin-top: 20px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
   }
 
   .guides {
-    margin-top: 20px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
   }

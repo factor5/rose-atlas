@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cleanCustomRose, customEntryId, customRoseIdOf, formatDate, formatPrice, localDate, nameMatches, parsePrice, priorityOf, sortEntries,
+  cleanCustomRose, customEntryId, customRoseIdOf, formatDate, formatPrice, localDate, mineEdit, mineForm, nameMatches, parsePrice, priorityOf,
+  sortEntries, wishEdit, wishForm,
   type Entry,
 } from './lists';
 
@@ -101,5 +102,40 @@ describe('her own roses', () => {
     expect(nameMatches('Rosé de Provence', 'rose')).toBe(true);
     expect(nameMatches('Бабината роза', 'лале')).toBe(false);
     expect(nameMatches('Бабината роза', '')).toBe(true);
+  });
+});
+
+// docs/specs/rose-page-and-own-photos.md: the list's fields are changed in a sheet and saved on „Запази“.
+describe('the list fields sheet', () => {
+  const added = new Date('2026-06-15T10:00:00+03:00').getTime();
+
+  it('starts Моето растение from the entry, the planting day being the day it was added until set', () => {
+    expect(mineForm({ list: 'mine', roseId: 'peace', addedAt: added })).toEqual({ plantedAt: '2026-06-15', location: '', source: '' });
+    expect(mineForm({ list: 'mine', roseId: 'peace', addedAt: added, plantedAt: '2026-04-20', location: 'до оградата' }))
+      .toEqual({ plantedAt: '2026-04-20', location: 'до оградата', source: '' });
+  });
+
+  it('saves only what changed in Моето растение, trimmed, and clears an emptied field', () => {
+    const e: Entry = { list: 'mine', roseId: 'peace', addedAt: added, location: 'до оградата' };
+    const start = mineForm(e);
+    expect(mineEdit(start, start)).toEqual({});
+    expect(mineEdit(start, { ...start, source: '  разсадник в Русе ', location: ' ' }))
+      .toEqual({ source: 'разсадник в Русе', location: null });
+    expect(mineEdit(start, { ...start, plantedAt: '2026-04-20' })).toEqual({ plantedAt: '2026-04-20' });
+  });
+
+  it('starts Искам я from the entry, with the default priority and the price as Bulgarian euros', () => {
+    expect(wishForm({ list: 'wish', roseId: 'peace', addedAt: added })).toEqual({ priority: 2, shop: '', price: '', note: '' });
+    expect(wishForm({ list: 'wish', roseId: 'peace', addedAt: added, priority: 3, price: 18.5 }))
+      .toEqual({ priority: 3, shop: '', price: '18,50\u00a0€', note: '' });
+  });
+
+  it('saves only what changed in Искам я, and refuses a price that is not one', () => {
+    const start = wishForm({ list: 'wish', roseId: 'peace', addedAt: added, price: 12 });
+    expect(wishEdit(start, start)).toEqual({});
+    expect(wishEdit(start, { ...start, priority: 3, price: '18,5', shop: ' https://example.com/peace ' }))
+      .toEqual({ priority: 3, price: 18.5, shop: 'https://example.com/peace' });
+    expect(wishEdit(start, { ...start, price: '' })).toEqual({ price: null });
+    expect(wishEdit(start, { ...start, price: 'евтино' })).toBeUndefined();
   });
 });

@@ -60,7 +60,11 @@
     justify-items: start;
     gap: 4px;
     padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+  }
+
+  /* A line between notes only, so the last one doesn't add a line under the list. */
+  .note + :global(.note) {
+    border-top: 1px solid var(--line);
   }
 
   .rose {
