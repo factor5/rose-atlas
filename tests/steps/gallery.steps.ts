@@ -33,6 +33,7 @@ Then('в „Мои снимки“ има {int} снимки', async ({ page }, 
 Then('в „Мои снимки“ не мога да добавям', async ({ page }) => {
   await expect(gallery(page)).toBeVisible();
   await expect(gallery(page).getByRole('button', { name: 'Снимка', exact: true })).toHaveCount(0);
+  await expect(gallery(page).getByRole('button', { name: 'Махни снимката', exact: true })).toHaveCount(0);
 });
 
 /**
@@ -66,23 +67,39 @@ const openDialog = (page: Page) => page.getByRole('dialog');
 const dialogPhotos = (page: Page) => openDialog(page).getByRole('img', { name: /^Снимка \d+ от \d+$/ });
 
 When('в прозореца избера {int} снимки', async ({ page }, count: number) => {
-  const before = await dialogPhotos(page).count();
+  await pickInDialog(page, count, (await dialogPhotos(page).count()) + count);
+});
+
+// The sheet takes up to 10 at a time: the rest of a larger pick is left out.
+When('в прозореца избера {int} снимки наведнъж', async ({ page }, count: number) => {
+  await pickInDialog(page, count, Math.min(10, (await dialogPhotos(page).count()) + count));
+});
+
+Then('в прозореца има {int} снимки', async ({ page }, count: number) => {
+  await expect(dialogPhotos(page)).toHaveCount(count);
+});
+
+Then('в прозореца не може да се добавят още снимки', async ({ page }) => {
+  await expect(openDialog(page).getByRole('button', { name: 'Снимка', exact: true })).toHaveCount(0);
+});
+
+async function pickInDialog(page: Page, count: number, expected: number) {
   const first = picked.get(page) ?? 0;
   picked.set(page, first + count);
   const chooser = page.waitForEvent('filechooser');
   await openDialog(page).getByRole('button', { name: 'Снимка', exact: true }).click();
   await (await chooser).setFiles(Array.from({ length: count }, (_, i) => photoFile(first + i)));
-  await expect(dialogPhotos(page)).toHaveCount(before + count);
-});
+  await expect(dialogPhotos(page)).toHaveCount(expected);
+}
 
 When('махна снимка {int} в прозореца', async ({ page }, n: number) => {
   const before = await dialogPhotos(page).count();
-  await openDialog(page).getByRole('button', { name: `Махни снимка ${n}`, exact: true }).click();
+  await openDialog(page).getByRole('button', { name: 'Махни снимката', exact: true }).nth(n - 1).click();
   await expect(dialogPhotos(page)).toHaveCount(before - 1);
 });
 
 When('махна моя снимка {int}', async ({ page }, n: number) => {
-  await gallery(page).getByRole('button', { name: `Махни снимка ${n}`, exact: true }).click();
+  await gallery(page).getByRole('button', { name: 'Махни снимката', exact: true }).nth(n - 1).click();
 });
 
 const pageTop = (page: Page) => page.getByRole('main').getByRole('region', { name: 'Снимки на розата', exact: true });
