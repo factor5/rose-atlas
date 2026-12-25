@@ -411,6 +411,23 @@ describe('the gallery', () => {
     expect(phone.deletePhoto('no-such-photo')).toBeNull();
   });
 
+  it('takes a main photo, and starring another clears its star on both devices', async () => {
+    const uid = `user-${++users}`;
+    const phone = await device(uid);
+    const laptop = await device(uid);
+    const roseId = phone.createCustom({ name: 'Бабината роза', colors: [] }, 'wish');
+    const first = phone.addPhoto(roseId, photo(uid, 'a'), true);
+    const second = phone.addPhoto(roseId, photo(uid, 'b'));
+    const other = phone.addPhoto('peace', photo(uid, 'c'), true);
+    const starred = (watch: ListsWatch) => watch.photos().filter((p) => p.main).map((p) => p.id).sort();
+    await expect.poll(() => starred(laptop)).toEqual([first, other].sort());
+    expect(phone.starPhoto(second)).toBe(true);
+    expect(starred(phone)).toEqual([second, other].sort());
+    await expect.poll(() => starred(laptop)).toEqual([second, other].sort());
+    expect(galleryOf(laptop, roseId).find((p) => p.id === first)).not.toHaveProperty('main');
+    expect(phone.starPhoto('no-such-photo')).toBe(false);
+  });
+
   it('stays when the rose leaves My roses', async () => {
     const uid = `user-${++users}`;
     const phone = await device(uid);

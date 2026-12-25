@@ -110,9 +110,43 @@ export interface GalleryPhoto extends NotePhoto {
   roseId: string;
   /** When she added it, in milliseconds. */
   addedAt: number;
+  /** Her main photo of the rose (docs/specs/rose-page-and-own-photos.md); on at most one of its photos. */
+  main?: true;
 }
 
 /** Gallery photos, the last added first. */
 export function newestPhotosFirst(photos: Iterable<GalleryPhoto>): GalleryPhoto[] {
   return [...photos].sort((a, b) => b.addedAt - a.addedAt);
+}
+
+/**
+ * A rose's gallery as it shows: the main photo first, then the newest first. The main photo is the starred one (the
+ * newer, should two devices each have starred one), else the newest.
+ */
+export function galleryOrder(photos: Iterable<GalleryPhoto>): GalleryPhoto[] {
+  const newest = newestPhotosFirst(photos);
+  const main = newest.findIndex((photo) => photo.main);
+  return main > 0 ? [newest[main], ...newest.slice(0, main), ...newest.slice(main + 1)] : newest;
+}
+
+/** A rose's main photo, on its cards in Градина and at the top of her own rose's page; none without photos. */
+export function mainPhoto(photos: Iterable<GalleryPhoto>): GalleryPhoto | undefined {
+  return galleryOrder(photos)[0];
+}
+
+/** What starring `photoId` writes among a rose's photos: its star, and clearing any other; nothing if it has none to change. */
+export function starChanges(photos: readonly { id: string; main?: true }[], photoId: string): { id: string; main: boolean }[] {
+  const photo = photos.find((p) => p.id === photoId);
+  if (!photo) return [];
+  const cleared = photos.filter((p) => p.main && p.id !== photoId).map(({ id }) => ({ id, main: false }));
+  return photo.main ? cleared : [{ id: photoId, main: true }, ...cleared];
+}
+
+/**
+ * The photo picked in her own rose's sheet that becomes the main one on „Запази“, by path: the one she starred, else
+ * the first picked; on a rose that already has photos, only one she starred, so the star she set before stays.
+ */
+export function pickedMain(picked: readonly string[], starred: string | undefined, hasPhotos: boolean): string | undefined {
+  if (starred !== undefined && picked.includes(starred)) return starred;
+  return hasPhotos ? undefined : picked[0];
 }

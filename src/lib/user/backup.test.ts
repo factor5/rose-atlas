@@ -78,6 +78,13 @@ describe('backup file', () => {
     expect(older?.settings).toBeUndefined();
   });
 
+  it('carries her main photo; a file without it still reads', () => {
+    const starred = file((b) => ((b.photos as BackupData['photos'])[0].main = true));
+    expect(parseBackup(starred, UID)?.photos[0]).toMatchObject({ id: 'g1', main: true });
+    expect(parseBackup(file(), UID)?.photos[0]).not.toHaveProperty('main');
+    expect(parseBackup(file((b) => ((b.photos as BackupData['photos'])[0].main = 'yes')), UID)).toBeNull();
+  });
+
   it('refuses settings the rules would refuse', () => {
     const settings = (change: (s: { place: Record<string, unknown>; calendarShift: unknown }) => void) =>
       file((b) => change(b.settings as { place: Record<string, unknown>; calendarShift: unknown }));

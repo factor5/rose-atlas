@@ -1,7 +1,7 @@
 <script lang="ts">
-  // A rose in a grid: a catalogue rose, or one she added by hand (in Градина), which has no photo, only the
-  // line drawing, and no fragrance. In Градина (`ownPhoto`) the photo she added last to the rose's "Мои снимки"
-  // stands in for the catalogue picture or the drawing (docs/specs/notes.md).
+  // A rose in a grid: a catalogue rose, or one she added by hand (in Градина), which has no catalogue photo and
+  // no fragrance. In Градина (`ownPhoto`) her main photo of the rose (the starred one, else the one she added last;
+  // docs/specs/rose-page-and-own-photos.md) stands in for the catalogue picture or the drawing.
   import Icon from './Icon.svelte';
   import MyPhoto from './MyPhoto.svelte';
   import ListButtons from './ListButtons.svelte';
@@ -10,7 +10,7 @@
   import { t } from '../lib/i18n';
   import { hashForRose } from '../lib/tabs';
   import { fragranceName, type CatalogueIndex, type Rose } from '../lib/catalogue/store';
-  import type { CustomRose } from '../lib/user/lists';
+  import { customRoseIdOf, type CustomRose } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
   import { morph } from '../lib/motion.svelte';
   import { cardPicture, movesPhoto } from '../lib/photo-move';
@@ -24,16 +24,19 @@
   } = $props();
 
   const photo = $derived(cat.photos(rose.id)[0]);
-  const mine = $derived(ownPhoto ? userLists.latestPhoto(rose.id) : undefined);
-  /** The picture that can move into the rose page; none when the card shows her own photo, so that fades. */
-  const movable = $derived(cardPicture(!!mine, photo?.id));
+  const mine = $derived(ownPhoto ? userLists.mainPhoto(rose.id) : undefined);
+  /**
+   * The picture that can move into the rose page: her own rose's main photo, which tops its page too; none for her
+   * photo on a catalogue rose, whose page shows the catalogue's, so that fades.
+   */
+  const movable = $derived(cardPicture(mine && { id: mine.id, onPage: customRoseIdOf(rose.id) !== null }, photo?.id));
   const colors = $derived(rose.colors.flatMap((id) => cat.color(id) ?? []));
   const fragrance = $derived('fragrance' in rose ? rose.fragrance : 0);
   const scent = $derived(fragranceName(fragrance));
 </script>
 
 <li class="card">
-  <!-- Its catalogue photo moves into the rose page's photo (docs/specs/polish.md, "Motion"). -->
+  <!-- The picture moves into the rose page's when the page shows it too (docs/specs/polish.md, "Motion"). -->
   <a {href} onclick={() => { morph.photoId = movable; onopen?.(); }}>
     <div class={['photo', { morph: movesPhoto(movable, morph.photoId) }]}>
       {#if mine}<MyPhoto path={mine.path} alt={rose.name} />{:else if photo}<Photo src={photo.thumbUrl} alt={rose.name} />{:else if !('fragrance' in rose)}<div class="drawing"><RoseDrawing size={96} /></div>{/if}

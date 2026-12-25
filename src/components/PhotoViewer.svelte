@@ -1,7 +1,8 @@
 <script lang="ts">
   // Full-screen photos: swipe sideways between them; pinch with two fingers (or double-tap) to zoom,
   // drag to move a zoomed photo. Closes with the button or Back on Android (Escape). With `ondelete`, a button
-  // under the photo deletes the one shown ("Изтрий снимката" in "Мои снимки").
+  // under the photo deletes the one shown ("Изтрий снимката" in "Мои снимки"); with `onstar`, a star makes it her
+  // main photo of the rose („Основна снимка“, docs/specs/rose-page-and-own-photos.md), pressed on the main one.
   import { onMount } from 'svelte';
   import Icon from './Icon.svelte';
   import Photo from './Photo.svelte';
@@ -14,13 +15,17 @@
     caption?: string;
   }
 
-  let { photos, name, start, onclose, ondelete }: {
+  let { photos, name, start, onclose, ondelete, onstar, mainId }: {
     photos: ViewerPhoto[];
     name: string;
     start: number;
     onclose: (index: number) => void;
     /** Deletes the photo shown, by its id; the viewer closes first. */
     ondelete?: (id: string) => void;
+    /** Makes the photo shown the main one, by its id; the viewer stays open. */
+    onstar?: (id: string) => void;
+    /** The main photo's id, as it is now. */
+    mainId?: string;
   } = $props();
 
   let dialog: HTMLDialogElement | undefined = $state();
@@ -66,6 +71,13 @@
     if (id !== undefined) ondelete?.(id);
   }
 
+  const shownIsMain = $derived(photos[current]?.id === mainId);
+
+  function star() {
+    const id = photos[current]?.id;
+    if (id !== undefined && id !== mainId) onstar?.(id);
+  }
+
   function onscroll() {
     if (!strip) return;
     const index = Math.round(strip.scrollLeft / strip.clientWidth);
@@ -106,7 +118,9 @@
 </script>
 
 <dialog bind:this={dialog} aria-label={t('photo.viewer')} onclose={() => onclose(current)}>
-  <div class={["strip", { zoomed: scale > 1 }]} bind:this={strip} {onscroll}>
+  <!-- Focusable, so the arrow keys move between the photos too. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class={["strip", { zoomed: scale > 1 }]} bind:this={strip} {onscroll} tabindex="0">
     {#each photos as photo, i (photo.id)}
       <figure>
         <div class="frame" {onpointerdown} {onpointermove} {onpointerup} onpointercancel={onpointerup} {ondblclick}
@@ -120,9 +134,15 @@
       </figure>
     {/each}
   </div>
-  <button type="button" class="close" aria-label={t('photo.close')} onclick={close}>
+  <!-- Focus starts on the close button, as before the photos could take focus. -->
+  <button type="button" class="close" aria-label={t('photo.close')} onclick={close} autofocus>
     <Icon name="close" />
   </button>
+  {#if onstar}
+    <button type="button" class="star" aria-pressed={shownIsMain} aria-label={t('gallery.main')} onclick={star}>
+      <Icon name="star" filled={shownIsMain} />
+    </button>
+  {/if}
   {#if ondelete}
     <button type="button" class="delete" onclick={remove}>{t('gallery.delete')}</button>
   {/if}
@@ -207,7 +227,8 @@
     cursor: pointer;
   }
 
-  .close {
+  .close,
+  .star {
     position: fixed;
     top: calc(8px + env(safe-area-inset-top));
     right: 8px;
@@ -220,5 +241,10 @@
     background: var(--viewer-button);
     color: var(--viewer-text);
     cursor: pointer;
+  }
+
+  .star {
+    right: auto;
+    left: 8px;
   }
 </style>

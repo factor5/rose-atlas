@@ -1,6 +1,6 @@
-// "Мои снимки" (docs/specs/notes.md, docs/specs/rose-page-and-own-photos.md): her own photos of a rose, and the
-// last one on its card in Градина; her own rose's photos in the sheet and at the top of its page.
-import { expect, type Page } from '@playwright/test';
+// "Мои снимки" (docs/specs/notes.md, docs/specs/rose-page-and-own-photos.md): her own photos of a rose, and her
+// main one on its card in Градина; her own rose's photos in the sheet and at the top of its page.
+import { expect, type Locator, type Page } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test } from './fixtures';
 import { photoColour, photoFile } from './photos';
@@ -8,7 +8,8 @@ import { photoColour, photoFile } from './photos';
 const { When, Then } = createBdd(test);
 
 const gallery = (page: Page) => page.getByRole('main').getByRole('region', { name: 'Мои снимки', exact: true });
-const thumbnails = (page: Page) => gallery(page).getByRole('button', { name: /^Моя снимка \d+ от \d+(, чака връзка)?$/ });
+const thumbnails = (page: Page) =>
+  gallery(page).getByRole('button', { name: /^Моя снимка \d+ от \d+(, основна снимка)?(, чака връзка)?$/ });
 /** How many photos each page has picked so far, so each new one has a colour of its own. */
 const picked = new WeakMap<Page, number>();
 
@@ -36,13 +37,32 @@ Then('в „Мои снимки“ не мога да добавям', async ({ 
   await expect(gallery(page).getByRole('button', { name: 'Махни снимката', exact: true })).toHaveCount(0);
 });
 
+Then('моя снимка {int} е основната', async ({ page }, n: number) => {
+  await expect(thumbnails(page).nth(n - 1)).toHaveAccessibleName(/, основна снимка/);
+  await expect(gallery(page).getByRole('button', { name: /, основна снимка/ })).toHaveCount(1);
+});
+
+// Her photos stand by when she added them, which the server settles a moment after each is added: this waits for
+// that before a step picks one by its place.
+Then('моя снимка {int} е снимката ми {int}', async ({ page }, place: number, n: number) => {
+  await shows(thumbnails(page).nth(place - 1).getByRole('img'), n);
+});
+
+/** A rose's card image in Градина. */
+const cardImage = (page: Page, name: string) => page.getByRole('list', { name: 'Рози в списъка' }).getByRole('listitem')
+  .filter({ has: page.getByRole('heading', { name, exact: true }) }).getByRole('img', { name, exact: true });
+
+/** Whether an image shows the `n`-th photo picked (from 1); WebP keeps colours only nearly. */
+async function shows(image: Locator, n: number) {
+  const want = photoColour(n - 1);
+  await expect.poll(async () => (await colourOf(image))?.every((c, i) => Math.abs(c - want[i]) <= 8)).toBe(true);
+}
+
 /**
  * The colour in the middle of an image as shown, to tell which photo it is; null when it could not be read,
  * as when the photo has just uploaded and shows from Storage instead of the device.
  */
-async function colourOf(page: Page, name: string) {
-  const image = page.getByRole('list', { name: 'Рози в списъка' }).getByRole('listitem')
-    .filter({ has: page.getByRole('heading', { name, exact: true }) }).getByRole('img', { name, exact: true });
+async function colourOf(image: Locator) {
   await expect(image).toBeVisible();
   return image.evaluate(async (img: HTMLImageElement) => {
     try {
@@ -58,9 +78,7 @@ async function colourOf(page: Page, name: string) {
 }
 
 Then('на картата на {текст} е снимката ми {int}', async ({ page }, name: string, n: number) => {
-  const want = photoColour(n - 1);
-  // WebP keeps colours only nearly.
-  await expect.poll(async () => (await colourOf(page, name))?.every((c, i) => Math.abs(c - want[i]) <= 8)).toBe(true);
+  await shows(cardImage(page, name), n);
 });
 
 const openDialog = (page: Page) => page.getByRole('dialog');
@@ -108,11 +126,30 @@ Then('горе на страницата има {int} снимки', async ({ pa
   await expect(pageTop(page).getByRole('button')).toHaveCount(count);
 });
 
+Then('горе на страницата първа е снимката ми {int}', async ({ page }, n: number) => {
+  await shows(pageTop(page).getByRole('img').first(), n);
+});
+
+When('в прозореца направя снимка {int} основна', async ({ page }, n: number) => {
+  const star = openDialog(page).getByRole('button', { name: `Основна снимка ${n}`, exact: true });
+  await star.click();
+  await expect(star).toHaveAttribute('aria-pressed', 'true');
+});
+
+Then('в прозореца снимка {int} е основната', async ({ page }, n: number) => {
+  await expect(openDialog(page).getByRole('button', { name: `Основна снимка ${n}`, exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(openDialog(page).getByRole('button', { name: /^Основна снимка \d+$/, pressed: true })).toHaveCount(1);
+});
+
+Then('в прозореца снимка {int} не е основната', async ({ page }, n: number) => {
+  await expect(openDialog(page).getByRole('button', { name: `Основна снимка ${n}`, exact: true })).toHaveAttribute('aria-pressed', 'false');
+});
+
 Then('горе на страницата няма снимки', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(pageTop(page)).toHaveCount(0);
 });
 
 Then('на картата на {текст} има моя снимка', async ({ page }, name: string) => {
-  await expect.poll(async () => (await colourOf(page, name)) !== null).toBe(true);
+  await expect.poll(async () => (await colourOf(cardImage(page, name))) !== null).toBe(true);
 });

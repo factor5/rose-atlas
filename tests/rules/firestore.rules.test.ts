@@ -234,10 +234,16 @@ describe('gallery photos', () => {
     for (const bad of [
       { path: 'users/other-uid/photos/a.webp' }, { path: 'users/rose-uid/photos/a.jpg' }, { path: null },
       { width: 1601 }, { height: 0 }, { width: 10.5 }, { addedAt: 'today' }, { addedAt: null }, { other: 1 },
-      { roseId: null }, { customRoseId: 'abc' },
+      { roseId: null }, { customRoseId: 'abc' }, { main: 'yes' }, { main: 1 },
     ]) {
       await assertFails(at().set(photo(bad)));
     }
+  });
+
+  it('take her main photo, and lose it again', async () => {
+    await assertSucceeds(at().set(photo({ main: true })));
+    await assertSucceeds(at().set(photo()));
+    await assertSucceeds(at('p2').set(photo({ roseId: null, customRoseId: 'abc', main: true })));
   });
 });
 

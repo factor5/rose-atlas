@@ -3,7 +3,9 @@
   // last added first. Where she can change them (her own rose in any list, a catalogue rose in Имам я) she adds
   // them with "+ Снимка" (the phone's own picker, several at once; each made smaller here, at most 1600 px, WebP,
   // and kept on the device until it uploads) and deletes one with the × on its thumbnail or from the full-screen
-  // view, with an undo toast. A catalogue rose out of Имам я keeps its photos, shown but not changed.
+  // view, with an undo toast, and stars one as her main photo („Основна снимка“) from the full-screen view. The main
+  // photo (the starred one, else the newest) comes first, with a small star on its thumbnail. A catalogue rose out
+  // of Имам я keeps its photos, shown but not changed.
   // A section of its own on the rose's page, after the list's card, shown where she can change the photos or
   // when there are some.
   import Icon from './Icon.svelte';
@@ -29,6 +31,9 @@
   /** The full-screen view: where it starts, and the photos as they were when it opened. */
   let viewing: { start: number; photos: GalleryPhoto[] } | undefined = $state();
   const alt = (n: number) => t('gallery.photo', { n, count: photos.length });
+  /** A thumbnail's name: which photo, whether it is the main one, and „чака връзка“ while the mark on it says so. */
+  const label = (photo: GalleryPhoto, i: number) =>
+    [alt(i + 1), ...(i === 0 ? [t('gallery.isMain')] : []), ...(userPhotos.waiting(photo.path) ? [t('notes.waiting')] : [])].join(', ');
 
   /** Makes the picked photos smaller and adds them to the gallery. */
   async function picked() {
@@ -64,11 +69,10 @@
     <ul class="photos" aria-labelledby="{id}-title">
       {#each photos as photo, i (photo.id)}
         <li>
-          <!-- Its name says „чака връзка“ too while the mark on it does. -->
-          <button type="button" class="thumb" onclick={() => (viewing = { start: i, photos })}
-            aria-label={userPhotos.waiting(photo.path) ? `${alt(i + 1)}, ${t('notes.waiting')}` : alt(i + 1)}>
+          <button type="button" class="thumb" onclick={() => (viewing = { start: i, photos })} aria-label={label(photo, i)}>
             <MyPhoto path={photo.path} alt={alt(i + 1)} />
           </button>
+          {#if i === 0}<span class="main" aria-hidden="true"><Icon name="star" size={16} filled /></span>{/if}
           {#if editable}
             <!-- A 48 px touch target around a smaller round mark. -->
             <button type="button" class="remove" aria-label={t('gallery.remove')} onclick={() => void remove(photo.id)}>
@@ -92,6 +96,7 @@
 {#if viewing}
   <PhotoViewer name={rose.name} start={viewing.start} onclose={() => (viewing = undefined)}
     ondelete={editable ? (photoId) => void remove(photoId) : undefined}
+    onstar={editable ? (photoId) => void userLists.starPhoto(photoId) : undefined} mainId={photos[0]?.id}
     photos={viewing.photos.map((photo) => ({ id: photo.id, src: userPhotos.url(photo.path) }))} />
 {/if}
 
@@ -173,6 +178,21 @@
     border: 0;
     background: transparent;
     cursor: pointer;
+  }
+
+  /* The main photo's star, in the corner away from the ×; it shows, and is not a button. */
+  .main {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--viewer-button);
+    color: var(--viewer-text);
+    pointer-events: none;
   }
 
   .mark {
