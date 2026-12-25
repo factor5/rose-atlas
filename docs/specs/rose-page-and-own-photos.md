@@ -36,8 +36,8 @@ From top to bottom:
 4. **„За розата“.**
    - Catalogue rose: the collapsible sections Описание and Характеристики (open by default) and Грижи (closed), as today.
    - Her own rose: her description, class and colours, with „Редактирай“ and „Изтрий“, as today.
-5. **The list's card**, when the rose is in Имам я or Искам я.
-6. **„Мои снимки“**, when she has photos of the rose or can add them.
+5. **The list's card**, when the rose is in Имам я or Искам я, on a page opened from Градина (as before).
+6. **„Мои снимки“**, when she has photos of the rose or can add them, on a page opened from Градина only. A page opened from Каталог shows neither the card nor „Мои снимки“ (the author's choice after PR 1).
 7. **„Бележки“**, as today.
 8. **Съвети, Награди, Връзки, Права за снимките** (catalogue roses), as today, collapsible. For her own rose: Съвети for its class.
 
@@ -50,6 +50,7 @@ From top to bottom:
 - **„Моето растение“ (Имам я)**
   - The card shows what she filled in: planted on, where, from where. Empty fields are not shown.
   - With nothing filled in, it shows one line, „Добави подробности“.
+  - **The planting day shows only once she sets it** (the author's choice after PR 1). Adding a rose to Имам я, „Купих я“ included, no longer sets it to that day. In the sheet an unset day reads „Избери ден“. Roses added earlier keep the day stored then, until she clears it.
 - **„Искам я“**
   - The card shows the priority (stars), where to buy, the price and the note.
   - „Купих я“ stays on the card.
@@ -110,7 +111,7 @@ The count stands on its own line under the chip row, so it is never cut off or s
 
 ## Texts (Bulgarian)
 
-New: „Снимки“, „Основна снимка“, „Добави подробности“, „Махни снимката“ (the ×'s label), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
+New: „Снимки“, „Основна снимка“, „Добави подробности“, „Избери ден“, „Махни снимката“ (the ×'s label), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
 
 ## Tests
 

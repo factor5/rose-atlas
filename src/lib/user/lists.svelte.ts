@@ -116,11 +116,14 @@ class UserLists {
     return (await this.#ready) !== null;
   }
 
-  /** Adds a rose; to Имам я with today as its planting date, which is also "Купих я" from Искам я. */
+  /**
+   * Adds a rose to a list (also "Купих я" from Искам я). Имам я gets no planting date: its card shows the date
+   * only once she sets it (docs/specs/rose-page-and-own-photos.md).
+   */
   async add(list: ListName, roseId: string): Promise<ListChange | null> {
     const watch = await this.#ready;
     if (!watch) return null;
-    return list === 'mine' ? watch.add('mine', roseId, { plantedAt: localDate(new Date()) }) : watch.add(list, roseId);
+    return watch.add(list, roseId);
   }
 
   /** Saves a change to a rose's fields in a list; false if the rose is not in it. */
@@ -138,11 +141,11 @@ class UserLists {
     return change;
   }
 
-  /** Adds her own rose to a list (to Имам я planted today); its id in the lists, or null while signed out. */
+  /** Adds her own rose to a list; its id in the lists, or null while signed out. */
   async createCustom(rose: CustomRoseFields, list: ListName): Promise<string | null> {
     const watch = await this.#ready;
     if (!watch) return null;
-    return list === 'mine' ? watch.createCustom(rose, 'mine', { plantedAt: localDate(new Date()) }) : watch.createCustom(rose, list);
+    return watch.createCustom(rose, list);
   }
 
   async editCustom(roseId: string, rose: CustomRoseFields): Promise<boolean> {

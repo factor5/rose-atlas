@@ -7,7 +7,7 @@
   import ListFieldsSheet from './ListFieldsSheet.svelte';
   import { t } from '../lib/i18n';
   import { addTo, type RoseRef } from '../lib/user/list-actions';
-  import { formatDate, formatPrice, plantedDay, priorityOf, starsKey, type Entry } from '../lib/user/lists';
+  import { formatDate, formatPrice, priorityOf, starsKey, type Entry } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
 
   let { rose }: { rose: RoseRef } = $props();
@@ -36,12 +36,12 @@
       </button>
     </div>
     {#if list === 'mine'}
-      <dl>
-        <div><dt>{t('fields.plantedAt')}</dt><dd>{formatDate(plantedDay(entry))}</dd></div>
+      {#if entry.plantedAt || entry.location || entry.source}<dl>
+        {#if entry.plantedAt}<div><dt>{t('fields.plantedAt')}</dt><dd>{formatDate(entry.plantedAt)}</dd></div>{/if}
         {#if entry.location}<div><dt>{t('fields.location')}</dt><dd>{entry.location}</dd></div>{/if}
         {#if entry.source}<div><dt>{t('fields.source')}</dt><dd>{entry.source}</dd></div>{/if}
-      </dl>
-      {#if !entry.location && !entry.source}
+      </dl>{/if}
+      {#if !entry.plantedAt && !entry.location && !entry.source}
         <button type="button" class="details" onclick={edit}>{t('fields.addDetails')}</button>
       {/if}
     {:else}

@@ -74,7 +74,7 @@
       <div class="field">
         <label for="{id}-planted">{t('fields.plantedAt')}</label>
         <span class="date">
-          <span class="shown" aria-hidden="true">{formatDate(mine.plantedAt || startMine.plantedAt)}</span>
+          <span class={['shown', { empty: !mine.plantedAt }]} aria-hidden="true">{mine.plantedAt ? formatDate(mine.plantedAt) : t('fields.pickDay')}</span>
           <input id="{id}-planted" type="date" bind:value={mine.plantedAt} onclick={openPicker} />
         </span>
       </div>
@@ -211,6 +211,10 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--bg);
+  }
+
+  .shown.empty {
+    color: var(--muted);
   }
 
   .date input {

@@ -109,9 +109,11 @@
     {@render section('rose-care', 'section.care', false, care)}
   </div>
 
-  <!-- In Градина: the card of the list the rose is in. -->
-  {#if from === 'garden'}<ListFields {rose} />{/if}
-  <MyPhotos {rose} />
+  <!-- In Градина only: the card of the list the rose is in, and her photos. -->
+  {#if from === 'garden'}
+    <ListFields {rose} />
+    <MyPhotos {rose} />
+  {/if}
   <RoseNotes {rose} />
 
   <div class="sections">

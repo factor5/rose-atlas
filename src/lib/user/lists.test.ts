@@ -109,14 +109,14 @@ describe('her own roses', () => {
 describe('the list fields sheet', () => {
   const added = new Date('2026-06-15T10:00:00+03:00').getTime();
 
-  it('starts Моето растение from the entry, the planting day being the day it was added until set', () => {
-    expect(mineForm({ list: 'mine', roseId: 'peace', addedAt: added })).toEqual({ plantedAt: '2026-06-15', location: '', source: '' });
+  it('starts Моето растение from the entry, the planting day empty until she sets it', () => {
+    expect(mineForm({ list: 'mine', roseId: 'peace', addedAt: added })).toEqual({ plantedAt: '', location: '', source: '' });
     expect(mineForm({ list: 'mine', roseId: 'peace', addedAt: added, plantedAt: '2026-04-20', location: 'до оградата' }))
       .toEqual({ plantedAt: '2026-04-20', location: 'до оградата', source: '' });
   });
 
   it('saves only what changed in Моето растение, trimmed, and clears an emptied field', () => {
-    const e: Entry = { list: 'mine', roseId: 'peace', addedAt: added, location: 'до оградата' };
+    const e: Entry = { list: 'mine', roseId: 'peace', addedAt: added, plantedAt: '2026-06-15', location: 'до оградата' };
     const start = mineForm(e);
     expect(mineEdit(start, start)).toEqual({});
     expect(mineEdit(start, { ...start, source: '  разсадник в Русе ', location: ' ' }))
