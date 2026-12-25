@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cleanCustomRose, customEntryId, customRoseIdOf, formatDate, formatPrice, localDate, mineEdit, mineForm, nameMatches, parsePrice, priorityOf,
+  cleanCustomRose, customEntryId, customRoseIdOf, formatDate, formatPrice, canChangePhotos, localDate, mineEdit, mineForm, nameMatches, parsePrice, priorityOf,
   sortEntries, wishEdit, wishForm,
   type Entry,
 } from './lists';
@@ -138,5 +138,17 @@ describe('the list fields sheet', () => {
       .toEqual({ priority: 3, price: 18.5, shop: 'https://example.com/peace' });
     expect(wishEdit(start, { ...start, price: '' })).toEqual({ price: null });
     expect(wishEdit(start, { ...start, price: 'евтино' })).toBeUndefined();
+  });
+});
+
+// docs/specs/rose-page-and-own-photos.md: her own roses' photos change in any list, a catalogue rose's in Имам я only.
+describe('who can change a rose\'s photos', () => {
+  it('is any of her own roses, whatever list it is in', () => {
+    expect(canChangePhotos(customEntryId('abc'), false)).toBe(true);
+  });
+
+  it('is a catalogue rose only while it is in Имам я', () => {
+    expect(canChangePhotos('peace', true)).toBe(true);
+    expect(canChangePhotos('peace', false)).toBe(false);
   });
 });

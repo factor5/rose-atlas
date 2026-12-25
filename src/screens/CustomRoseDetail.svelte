@@ -1,6 +1,7 @@
 <script lang="ts">
   // The page of a rose she added by hand, in Градина (docs/specs/accounts-and-lists.md): like a catalogue rose's
-  // page, with the line drawing in place of photos and her own facts in place of the catalogue's sections, the
+  // page, with her photos at the top, or the line drawing while it has none (docs/specs/rose-page-and-own-photos.md),
+  // and her own facts in place of the catalogue's sections, the
   // list buttons, the list's fields, her photos and notes on it, and "Редактирай" and "Изтрий".
   import BackLink from '../components/BackLink.svelte';
   import CustomRoseSheet from '../components/CustomRoseSheet.svelte';
@@ -8,13 +9,14 @@
   import ListButtons from '../components/ListButtons.svelte';
   import ListFields from '../components/ListFields.svelte';
   import MyPhotos from '../components/MyPhotos.svelte';
-  import RoseDrawing from '../components/RoseDrawing.svelte';
+  import OwnRoseGallery from '../components/OwnRoseGallery.svelte';
   import RoseNotes from '../components/RoseNotes.svelte';
   import { t } from '../lib/i18n';
   import { hashForTab } from '../lib/tabs';
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { deleteCustomRose } from '../lib/user/list-actions';
   import type { CustomRose } from '../lib/user/lists';
+  import { userLists } from '../lib/user/lists.svelte';
 
   let { rose, cat }: { rose: CustomRose; cat: CatalogueIndex } = $props();
 
@@ -28,7 +30,7 @@
 
 <BackLink href={hashForTab('garden')} label={t('garden.back')} />
 
-<div class="drawing"><RoseDrawing size={160} /></div>
+<OwnRoseGallery photos={userLists.galleryOf(rose.id)} name={rose.name} />
 
 <div class="head">
   <h1>{rose.name}</h1>
@@ -80,16 +82,6 @@
 {#if editing}<CustomRoseSheet {cat} {rose} onclose={() => (editing = false)} />{/if}
 
 <style>
-  .drawing {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    max-height: 320px;
-    margin-top: 8px;
-    border-radius: var(--radius-card);
-    background: var(--line);
-  }
-
   .head {
     padding: 16px 0 12px;
   }

@@ -2,11 +2,18 @@
   // The full-screen sheet for her own rose (docs/specs/accounts-and-lists.md): "Добави роза" in Градина opens it
   // empty, with the list to add the rose to (the current segment by default); "Редактирай" on the rose's page
   // opens it with the rose's facts. A name is required; class, colours and a description are optional. Saving
-  // a new rose opens its page. Back on Android (Escape) closes it without saving.
-  import { cancelSheet, closeSheet } from '../lib/motion.svelte';
-  import { onMount } from 'svelte';
+  // a new rose opens its page. „Снимки“ takes up to 10 new photos at a time, each made smaller here (at most
+  // 1600 px, WebP) and kept, to upload when there is network, on „Запази“ (docs/specs/rose-page-and-own-photos.md);
+  // the photos she already has are changed in „Мои снимки“ on the page. Closing with changes (Откажи, Back on
+  // Android) asks first.
+  import { closeSheet } from '../lib/motion.svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Icon from './Icon.svelte';
+  import MyPhoto from './MyPhoto.svelte';
   import { t } from '../lib/i18n';
+  import { prompts } from '../lib/prompts.svelte';
+  import { resizePhoto } from '../lib/user/photo-resize';
+  import { userPhotos } from '../lib/user/photos.svelte';
   import { hashForRose } from '../lib/tabs';
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { CUSTOM_LIMITS, LIST_NAMES, cleanCustomRose, type CustomRose, type ListName } from '../lib/user/lists';
@@ -24,15 +31,26 @@
   const id = $props.id();
   // The form starts from the rose as it was when the sheet opened.
   // svelte-ignore state_referenced_locally
-  const form = $state({
+  const start = {
     name: rose?.name ?? '',
     classId: rose?.classId ?? '',
     colors: [...(rose?.colors ?? [])],
     description: rose?.description ?? '',
     list,
-  });
+  };
+  const form = $state({ ...start, colors: [...start.colors] });
+  /** The photos picked in the sheet, made smaller and not yet kept. */
+  let photos: { path: string; blob: Blob; width: number; height: number; local: string }[] = $state([]);
+  /** Photos being made smaller; they count towards the limit, and „Запази“ waits for them. */
+  let resizing = $state(0);
+  let photoFailed = $state(false);
+  let fileInput: HTMLInputElement | undefined = $state();
+  const changed = $derived(photos.length > 0 || resizing > 0 || form.name !== start.name || form.classId !== start.classId
+    || form.description !== start.description || form.list !== start.list
+    || [...form.colors].sort().join() !== [...start.colors].sort().join());
   let nameMissing = $state(false);
   let saving = false;
+  let done = false;
   let dialog: HTMLDialogElement | undefined = $state();
   let nameField: HTMLInputElement | undefined = $state();
 
@@ -41,8 +59,54 @@
     if (!rose) nameField?.focus();
   });
 
+  onDestroy(() => photos.forEach((photo) => URL.revokeObjectURL(photo.local)));
+
   function close() {
+    done = true;
     void closeSheet(dialog);
+  }
+
+  /** Closes, asking first when something was changed. */
+  async function leave() {
+    if (!changed || (await prompts.confirm(t('notes.discard'), t('notes.discardYes')))) close();
+  }
+
+  // Back on Android (Escape): the same as the close button.
+  function oncancel(e: Event) {
+    e.preventDefault();
+    if (!done) void leave();
+  }
+
+  /** Makes the picked photos smaller and adds them, up to the limit. */
+  async function picked() {
+    const files = [...(fileInput?.files ?? [])].slice(0, CUSTOM_LIMITS.photos - photos.length - resizing);
+    if (fileInput) fileInput.value = '';
+    photoFailed = false;
+    resizing += files.length;
+    await Promise.all(files.map(async (file) => {
+      try {
+        const path = userPhotos.newPath();
+        if (!path) return;
+        const { blob, width, height } = await resizePhoto(file);
+        if (done) return;
+        photos.push({ path, blob, width, height, local: URL.createObjectURL(blob) });
+      } catch (error) {
+        console.error('Розов атлас: a photo could not be added', error);
+        photoFailed = true;
+      } finally {
+        resizing -= 1;
+      }
+    }));
+  }
+
+  function removePhoto(index: number) {
+    const [photo] = photos.splice(index, 1);
+    if (photo) URL.revokeObjectURL(photo.local);
+  }
+
+  /** Keeps the picked photos in the rose's gallery, to upload when there is network. */
+  function keepPhotos(roseId: string) {
+    for (const { path, blob, width, height } of photos) void userLists.addPhoto(roseId, { path, blob, width, height });
   }
 
   async function save(e: SubmitEvent) {
@@ -53,25 +117,27 @@
       nameField?.focus();
       return;
     }
-    if (saving) return;
+    if (saving || resizing) return;
     saving = true;
     if (rose) {
       await userLists.editCustom(rose.id, fields);
+      keepPhotos(rose.id);
       close();
       return;
     }
     const roseId = await userLists.createCustom(fields, form.list);
+    if (roseId) keepPhotos(roseId);
     close();
     if (roseId) location.hash = hashForRose(roseId, 'garden');
   }
 </script>
 
-<dialog bind:this={dialog} data-sheet aria-labelledby="{id}-title" {onclose} oncancel={cancelSheet}>
+<dialog bind:this={dialog} data-sheet aria-labelledby="{id}-title" {onclose} {oncancel}>
   <form class="sheet" novalidate onsubmit={save}>
     <header>
-      <button type="button" class="icon" aria-label={t('lists.cancel')} onclick={close}><Icon name="close" size={22} /></button>
+      <button type="button" class="icon" aria-label={t('lists.cancel')} onclick={leave}><Icon name="close" size={22} /></button>
       <h2 id="{id}-title">{t(rose ? 'custom.editTitle' : 'custom.new')}</h2>
-      <button type="submit" class="save">{t('custom.save')}</button>
+      <button type="submit" class="save" disabled={resizing > 0}>{t('custom.save')}</button>
     </header>
 
     <div class="fields">
@@ -108,6 +174,28 @@
       <div class="field">
         <label for="{id}-description">{t('custom.description')}</label>
         <textarea id="{id}-description" rows="4" bind:value={form.description} maxlength={CUSTOM_LIMITS.description}></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label" id="{id}-photos">{t('custom.photos')}</span>
+        <ul class="photos" aria-labelledby="{id}-photos">
+          {#each photos as photo, i (photo.path)}
+            <li>
+              <MyPhoto path={photo.path} src={photo.local} alt={t('notes.photo', { n: i + 1, count: photos.length })} />
+              <button type="button" class="remove" aria-label={t('gallery.remove', { n: i + 1 })} onclick={() => removePhoto(i)}>
+                <span class="mark"><Icon name="close" size={16} /></span>
+              </button>
+            </li>
+          {/each}
+          {#each { length: resizing }, i (i)}<li class="busy" aria-busy="true"></li>{/each}
+        </ul>
+        {#if photos.length + resizing < CUSTOM_LIMITS.photos}
+          <button type="button" class="add-photo" onclick={() => fileInput?.click()}>
+            <Icon name="plus" size={20} />{t('gallery.add')}
+          </button>
+        {/if}
+        <input type="file" accept="image/*" multiple hidden bind:this={fileInput} onchange={picked} aria-label={t('gallery.add')} />
+        {#if photoFailed}<p class="error" role="alert">{t('notes.photoFailed')}</p>{/if}
       </div>
 
       {#if !rose}
@@ -206,6 +294,7 @@
   }
 
   .field > label,
+  .label,
   legend {
     color: var(--muted);
     font-size: 14px;
@@ -247,6 +336,79 @@
 
   input[aria-invalid='true'] {
     border-color: var(--primary);
+  }
+
+  /* Three across, so the × in a corner stays clear of the thumbnail's middle, which opens the photo. */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .photos:empty {
+    display: none;
+  }
+
+  .photos li {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  .photos li:empty,
+  .photos li > :global(:first-child) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .remove {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: var(--touch);
+    height: var(--touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--viewer-button);
+    color: var(--viewer-text);
+  }
+
+  .add-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 6px;
+    min-height: var(--touch);
+    padding: 0 18px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .save:disabled {
+    opacity: 0.6;
   }
 
   .error {

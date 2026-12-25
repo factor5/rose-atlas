@@ -5,7 +5,7 @@
 import type { Backup } from './backup';
 import type { Connection } from './firebase';
 import {
-  emptyLists, onlyIn, listsOf, localDate, newestFirst, wishOrMine,
+  canChangePhotos, emptyLists, onlyIn, listsOf, localDate, newestFirst, wishOrMine,
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
@@ -182,6 +182,11 @@ class UserLists {
     return this.photos.filter((photo) => photo.roseId === roseId);
   }
 
+  /** Whether she can add or delete her photos of a rose: her own rose in any list, a catalogue rose in Имам я. */
+  canChangePhotos(roseId: string): boolean {
+    return canChangePhotos(roseId, this.has('mine', roseId));
+  }
+
   /** The photo she added last to a rose's gallery, which stands on its cards in Градина. */
   latestPhoto(roseId: string): GalleryPhoto | undefined {
     return this.photos.find((photo) => photo.roseId === roseId);
@@ -189,11 +194,11 @@ class UserLists {
 
   /**
    * Adds a photo to a rose's gallery: the file is kept on the device and uploaded when there is network, while
-   * its record is written at once. Only while the rose is in Имам я; false otherwise.
+   * its record is written at once. Only where she can change the rose's photos (`canChangePhotos`); false otherwise.
    */
   async addPhoto(roseId: string, { path, blob, width, height }: NewPhotoFile & NotePhoto): Promise<boolean> {
     const watch = await this.#ready;
-    if (!watch || !this.has('mine', roseId)) return false;
+    if (!watch || !this.canChangePhotos(roseId)) return false;
     userPhotos.add(path, blob);
     watch.addPhoto(roseId, { path, width, height });
     return true;
@@ -201,12 +206,12 @@ class UserLists {
 
   /**
    * Deletes a gallery photo; returns its undo, and `settle` to call once the undo has gone unused, which deletes
-   * its file. Only while the rose is in Имам я; null otherwise, or if there was no such photo.
+   * its file. Only where she can change the rose's photos; null otherwise, or if there was no such photo.
    */
   async deletePhoto(photoId: string): Promise<Deletion | null> {
     const watch = await this.#ready;
     const photo = this.photos.find((p) => p.id === photoId);
-    const undo = photo && this.has('mine', photo.roseId) ? watch?.deletePhoto(photoId) : null;
+    const undo = photo && this.canChangePhotos(photo.roseId) ? watch?.deletePhoto(photoId) : null;
     if (!photo || !undo) return null;
     return withSettle(undo, [photo.path]);
   }

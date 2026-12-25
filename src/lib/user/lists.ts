@@ -123,7 +123,8 @@ export const customEntryId = (customRoseId: string): string => CUSTOM + customRo
 export const customRoseIdOf = (roseId: string): string | null => (roseId.startsWith(CUSTOM) ? roseId.slice(CUSTOM.length) : null);
 
 /** The longest a custom rose's texts may be, and how many colours it takes, as in firestore.rules. */
-export const CUSTOM_LIMITS = { name: 100, description: 1000, colors: 20 } as const;
+/** `photos`: how many photos the sheet takes at a time (docs/specs/rose-page-and-own-photos.md). */
+export const CUSTOM_LIMITS = { name: 100, description: 1000, colors: 20, photos: 10 } as const;
 
 /**
  * Her own rose's fields as she left the form: texts trimmed, empty ones left out; null when there is no name.
@@ -251,4 +252,12 @@ export function wishEdit(start: WishForm, form: WishForm): FieldsEdit<'wish'> | 
     price,
     note: textChange(start.note, form.note),
   });
+}
+
+/**
+ * Whether her photos of a rose can be added or deleted (docs/specs/rose-page-and-own-photos.md): her own rose's in
+ * any list, since it has no catalogue picture; a catalogue rose's only while it is in Имам я (`inMine`).
+ */
+export function canChangePhotos(roseId: string, inMine: boolean): boolean {
+  return customRoseIdOf(roseId) !== null || inMine;
 }
