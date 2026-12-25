@@ -122,6 +122,7 @@ describe('the list fields sheet', () => {
     expect(mineEdit(start, { ...start, source: '  разсадник в Русе ', location: ' ' }))
       .toEqual({ source: 'разсадник в Русе', location: null });
     expect(mineEdit(start, { ...start, plantedAt: '2026-04-20' })).toEqual({ plantedAt: '2026-04-20' });
+    expect(mineEdit(start, { ...start, plantedAt: '' })).toEqual({ plantedAt: null });
   });
 
   it('starts Искам я from the entry, with the default priority and the price as Bulgarian euros', () => {

@@ -7,7 +7,7 @@
   import ListFieldsSheet from './ListFieldsSheet.svelte';
   import { t } from '../lib/i18n';
   import { addTo, type RoseRef } from '../lib/user/list-actions';
-  import { formatDate, formatPrice, plantedDay, priorityOf } from '../lib/user/lists';
+  import { formatDate, formatPrice, plantedDay, priorityOf, starsKey, type Entry } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
 
   let { rose }: { rose: RoseRef } = $props();
@@ -16,11 +16,14 @@
   const entry = $derived(list ? userLists.entry(list, rose.id) : undefined);
   const priority = $derived(priorityOf(entry ?? {}));
   const id = $props.id();
-  let editing = $state(false);
+  /** The sheet, open on the list and entry as they were when she tapped „Редактирай“. */
+  let editing: { list: 'mine' | 'wish'; entry: Entry } | undefined = $state();
+  function edit() {
+    if (list && entry) editing = { list, entry: { ...entry } };
+  }
   const title = $derived(t(list === 'mine' ? 'fields.mine' : 'lists.wish'));
 
-  const plural = new Intl.PluralRules('bg-BG');
-  const stars = (count: number) => t(plural.select(count) === 'one' ? 'fields.stars.one' : 'fields.stars.other', { count });
+  const stars = (count: number) => t(starsKey(count), { count });
   const isLink = (text: string | undefined) => !!text && /^https?:\/\/\S+$/.test(text.trim());
 </script>
 
@@ -28,7 +31,7 @@
   <section class="card" aria-labelledby="{id}-title">
     <div class="head">
       <h2 id="{id}-title">{title}</h2>
-      <button type="button" class="edit" aria-label={t('fields.edit', { name: title })} onclick={() => (editing = true)}>
+      <button type="button" class="edit" aria-label={t('fields.edit', { name: title })} onclick={edit}>
         {t('custom.edit')}
       </button>
     </div>
@@ -39,7 +42,7 @@
         {#if entry.source}<div><dt>{t('fields.source')}</dt><dd>{entry.source}</dd></div>{/if}
       </dl>
       {#if !entry.location && !entry.source}
-        <button type="button" class="details" onclick={() => (editing = true)}>{t('fields.addDetails')}</button>
+        <button type="button" class="details" onclick={edit}>{t('fields.addDetails')}</button>
       {/if}
     {:else}
       <dl>
@@ -63,8 +66,9 @@
       </button>
     {/if}
   </section>
-  {#if editing}<ListFieldsSheet roseId={rose.id} {list} {entry} onclose={() => (editing = false)} />{/if}
 {/if}
+<!-- Kept open if the rose changes list meanwhile, so her edits are not lost without asking. -->
+{#if editing}<ListFieldsSheet roseId={rose.id} list={editing.list} entry={editing.entry} onclose={() => (editing = undefined)} />{/if}
 
 <style>
   .card {

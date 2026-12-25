@@ -10,7 +10,7 @@
   import { openPicker } from '../lib/picker';
   import { prompts } from '../lib/prompts.svelte';
   import {
-    MAX_LENGTH, formatDate, mineEdit, mineForm, wishEdit, wishForm, type Entry, type MineForm, type WishForm,
+    MAX_LENGTH, formatDate, mineEdit, mineForm, starsKey, wishEdit, wishForm, type Entry, type MineForm, type WishForm,
   } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
 
@@ -28,12 +28,11 @@
   let done = false;
   let dialog: HTMLDialogElement | undefined = $state();
 
-  const changed = $derived(list === 'mine'
-    ? Object.keys(mineEdit(startMine, mine)).length > 0
-    : wishEdit(startWish, wish) === undefined || Object.keys(wishEdit(startWish, wish)!).length > 0);
+  /** What „Запази“ would save; undefined while the price is not one. */
+  const edit = $derived(list === 'mine' ? mineEdit(startMine, mine) : wishEdit(startWish, wish));
+  const changed = $derived(edit === undefined || Object.keys(edit).length > 0);
 
-  const plural = new Intl.PluralRules('bg-BG');
-  const stars = (count: number) => t(plural.select(count) === 'one' ? 'fields.stars.one' : 'fields.stars.other', { count });
+  const stars = (count: number) => t(starsKey(count), { count });
 
   onMount(() => dialog?.showModal());
 
@@ -59,15 +58,9 @@
   function save(e: SubmitEvent) {
     e.preventDefault();
     if (done) return;
-    if (list === 'mine') {
-      const edit = mineEdit(startMine, mine);
-      if (Object.keys(edit).length) void userLists.edit('mine', roseId, edit);
-    } else {
-      const edit = wishEdit(startWish, wish);
-      priceInvalid = edit === undefined;
-      if (!edit) return;
-      if (Object.keys(edit).length) void userLists.edit('wish', roseId, edit);
-    }
+    priceInvalid = edit === undefined;
+    if (!edit) return;
+    if (Object.keys(edit).length) void userLists.edit(list, roseId, edit);
     close();
   }
 </script>
