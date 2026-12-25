@@ -75,7 +75,7 @@
           {#if i === 0}<span class="main" aria-hidden="true"><Icon name="star" size={16} filled /></span>{/if}
           {#if editable}
             <!-- A 48 px touch target around a smaller round mark. -->
-            <button type="button" class="remove" aria-label={t('gallery.remove')} onclick={() => void remove(photo.id)}>
+            <button type="button" class="remove" aria-label={t('gallery.remove', { n: i + 1 })} onclick={() => void remove(photo.id)}>
               <span class="mark"><Icon name="close" size={16} /></span>
             </button>
           {/if}
