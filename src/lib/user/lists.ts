@@ -208,13 +208,9 @@ export interface MineForm { plantedAt: string; location: string; source: string 
 /** Искам я in the sheet; the price as she typed it. */
 export interface WishForm { priority: number; shop: string; price: string; note: string }
 
-/** The day it was planted: as set, else the day it was added (an older entry without one shows that day too). */
-export function plantedDay(entry: Entry): string {
-  return entry.plantedAt ?? localDate(new Date(entry.addedAt));
-}
-
+/** Моето растение from the entry; the planting day empty until she sets it. */
 export function mineForm(entry: Entry): MineForm {
-  return { plantedAt: plantedDay(entry), location: entry.location ?? '', source: entry.source ?? '' };
+  return { plantedAt: entry.plantedAt ?? '', location: entry.location ?? '', source: entry.source ?? '' };
 }
 
 /** A text field's change: its trimmed value, null when emptied, or nothing when it is as it was. */
@@ -228,7 +224,7 @@ function definedOnly<T extends object>(edit: T): T {
 
 export function mineEdit(start: MineForm, form: MineForm): FieldsEdit<'mine'> {
   return definedOnly({
-    // An emptied day is cleared, which brings back the day it was added.
+    // An emptied day is cleared, and the card shows no date again.
     plantedAt: form.plantedAt === start.plantedAt ? undefined : form.plantedAt || null,
     location: textChange(start.location, form.location),
     source: textChange(start.source, form.source),

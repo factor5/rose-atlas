@@ -211,6 +211,7 @@
   "fields.edit": "Редактирай „{name}“",
   "fields.addDetails": "Добави подробности",
   "fields.plantedAt": "Засадена на",
+  "fields.pickDay": "Избери ден",
   "fields.location": "Място в градината",
   "fields.source": "Откъде е",
   "fields.priority": "Приоритет",
