@@ -198,6 +198,11 @@ export function localDate(date: Date): string {
 // The list's fields in the edit sheet on a rose's page (docs/specs/rose-page-and-own-photos.md): the form starts
 // from the entry as text, and „Запази“ saves only what changed, trimmed, with an emptied field cleared.
 
+/** The text for a priority in stars, by Bulgarian plural rules: "1 звезда", "3 звезди". */
+export function starsKey(count: number): 'fields.stars.one' | 'fields.stars.other' {
+  return new Intl.PluralRules('bg-BG').select(count) === 'one' ? 'fields.stars.one' : 'fields.stars.other';
+}
+
 /** Моето растение in the sheet. */
 export interface MineForm { plantedAt: string; location: string; source: string }
 /** Искам я in the sheet; the price as she typed it. */
@@ -223,7 +228,8 @@ function definedOnly<T extends object>(edit: T): T {
 
 export function mineEdit(start: MineForm, form: MineForm): FieldsEdit<'mine'> {
   return definedOnly({
-    plantedAt: form.plantedAt && form.plantedAt !== start.plantedAt ? form.plantedAt : undefined,
+    // An emptied day is cleared, which brings back the day it was added.
+    plantedAt: form.plantedAt === start.plantedAt ? undefined : form.plantedAt || null,
     location: textChange(start.location, form.location),
     source: textChange(start.source, form.source),
   });
@@ -240,8 +246,9 @@ export function wishForm(entry: Entry): WishForm {
 
 /** What changed in Искам я; undefined when the price is not one (the sheet then says so). */
 export function wishEdit(start: WishForm, form: WishForm): FieldsEdit<'wish'> | undefined {
-  const price = form.price.trim() === start.price.trim() ? undefined : parsePrice(form.price);
-  if (price === undefined && form.price.trim() !== start.price.trim()) return undefined;
+  const priceChanged = form.price.trim() !== start.price.trim();
+  const price = priceChanged ? parsePrice(form.price) : undefined;
+  if (priceChanged && price === undefined) return undefined;
   return definedOnly({
     priority: form.priority !== start.priority ? form.priority : undefined,
     shop: textChange(start.shop, form.shop),

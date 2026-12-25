@@ -114,7 +114,7 @@ Then('прозорецът {текст} е затворен', async ({ page }, t
   await expect(page.getByRole('dialog', { name: title })).toHaveCount(0);
 });
 
-// Fills a field and leaves it, as a person does.
+// Fills a field, then moves on from it, as a person does.
 When('попълня {текст} с {текст}', async ({ page }, label: string, value: string) => {
   const field = page.getByRole('main').getByLabel(label, { exact: true });
   await field.fill(value);
