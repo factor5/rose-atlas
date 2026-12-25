@@ -474,7 +474,7 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       apply([
         { store: PHOTOS, id, local: { ...data, addedAt: Timestamp.now() }, remote: { ...data, addedAt: serverTimestamp() } },
         // Her earlier main photo of the rose loses its star in the same batch.
-        ...(main ? photos.filter((p) => p.roseId === roseId && p.main).flatMap((p) => starWrite(p.id, false)) : []),
+        ...(main ? starChanges([...photos.filter((p) => p.roseId === roseId), { id, main: true }], id).flatMap((c) => starWrite(c.id, c.main)) : []),
       ]);
       return id;
     },
