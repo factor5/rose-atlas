@@ -56,7 +56,7 @@ The catalogue works, but the heart and "+" buttons are greyed out: she can look 
 
 ### My rose page and Wish list page (`#/garden/<rose-id>`)
 
-- The catalogue rose page, plus a card for the list it is in, with the fields editable in place and saved as she leaves each field (no Save button):
+- The catalogue rose page, plus a card for the list it is in, with the fields editable in place and saved as she leaves each field (no Save button; since 2026-12-25 a read-only card with „Редактирай“ and a sheet that saves on „Запази“, [rose-page-and-own-photos](rose-page-and-own-photos.md)):
   - **Имам я** ("Моето растение"): planted on (a date, default the day it was added), place in the garden (free text), where it came from (free text).
   - **Искам я**: priority (1 to 3 gold stars, default 2), where to buy (free text or a link, opened in a new tab), price (optional, in euros, shown as "18,50 €"), note (short text).
 - The list buttons work here too; "Купих я" is offered on a Wish list rose.

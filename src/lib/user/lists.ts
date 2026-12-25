@@ -194,3 +194,58 @@ export function localDate(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
+
+// The list's fields in the edit sheet on a rose's page (docs/specs/rose-page-and-own-photos.md): the form starts
+// from the entry as text, and „Запази“ saves only what changed, trimmed, with an emptied field cleared.
+
+/** Моето растение in the sheet. */
+export interface MineForm { plantedAt: string; location: string; source: string }
+/** Искам я in the sheet; the price as she typed it. */
+export interface WishForm { priority: number; shop: string; price: string; note: string }
+
+/** The day it was planted: as set, else the day it was added (an older entry without one shows that day too). */
+export function plantedDay(entry: Entry): string {
+  return entry.plantedAt ?? localDate(new Date(entry.addedAt));
+}
+
+export function mineForm(entry: Entry): MineForm {
+  return { plantedAt: plantedDay(entry), location: entry.location ?? '', source: entry.source ?? '' };
+}
+
+/** A text field's change: its trimmed value, null when emptied, or nothing when it is as it was. */
+function textChange(start: string, now: string): string | null | undefined {
+  return now.trim() === start.trim() ? undefined : now.trim() || null;
+}
+
+function definedOnly<T extends object>(edit: T): T {
+  return Object.fromEntries(Object.entries(edit).filter(([, value]) => value !== undefined)) as T;
+}
+
+export function mineEdit(start: MineForm, form: MineForm): FieldsEdit<'mine'> {
+  return definedOnly({
+    plantedAt: form.plantedAt && form.plantedAt !== start.plantedAt ? form.plantedAt : undefined,
+    location: textChange(start.location, form.location),
+    source: textChange(start.source, form.source),
+  });
+}
+
+export function wishForm(entry: Entry): WishForm {
+  return {
+    priority: priorityOf(entry),
+    shop: entry.shop ?? '',
+    price: entry.price === undefined ? '' : formatPrice(entry.price),
+    note: entry.note ?? '',
+  };
+}
+
+/** What changed in Искам я; undefined when the price is not one (the sheet then says so). */
+export function wishEdit(start: WishForm, form: WishForm): FieldsEdit<'wish'> | undefined {
+  const price = form.price.trim() === start.price.trim() ? undefined : parsePrice(form.price);
+  if (price === undefined && form.price.trim() !== start.price.trim()) return undefined;
+  return definedOnly({
+    priority: form.priority !== start.priority ? form.priority : undefined,
+    shop: textChange(start.shop, form.shop),
+    price,
+    note: textChange(start.note, form.note),
+  });
+}

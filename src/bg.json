@@ -208,6 +208,8 @@
   "lists.cancel": "Откажи",
   "lists.bought": "Купих я",
   "fields.mine": "Моето растение",
+  "fields.edit": "Редактирай „{name}“",
+  "fields.addDetails": "Добави подробности",
   "fields.plantedAt": "Засадена на",
   "fields.location": "Място в градината",
   "fields.source": "Откъде е",

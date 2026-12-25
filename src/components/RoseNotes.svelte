@@ -47,10 +47,6 @@
 {/if}
 
 <style>
-  .notes {
-    margin-top: 20px;
-  }
-
   .head {
     display: flex;
     align-items: center;

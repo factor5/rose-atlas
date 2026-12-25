@@ -50,11 +50,6 @@
 </div>
 
 <ListButtons {rose} />
-<!-- In Градина: the fields of the list the rose is in. -->
-{#if from === 'garden'}<ListFields {rose} />{/if}
-<!-- Her photos once the rose has left Имам я; while it is there, they are in "Моето растение". -->
-<MyPhotos {rose} />
-<RoseNotes {rose} />
 
 {#snippet section(id: string, title: TextKey, open: boolean, body: import('svelte').Snippet)}
   <section aria-labelledby={id}>
@@ -106,16 +101,27 @@
   </ol>
 {/snippet}
 
-<div class="sections">
-  {@render section('rose-description', 'section.description', true, description)}
-  {@render section('rose-facts', 'section.facts', true, characteristics)}
-  {@render section('rose-care', 'section.care', false, care)}
-  <GuideLinks {cat} classId={rose.classId}>
-    {#snippet children(list)}{@render section('rose-guides', 'section.guides', false, list)}{/snippet}
-  </GuideLinks>
-  {#if awards.length}{@render section('rose-awards', 'section.awards', false, awardList)}{/if}
-  {#if links.length}{@render section('rose-links', 'section.links', false, linkList)}{/if}
-  {@render section('rose-credits', 'section.credits', false, credits)}
+<!-- About the rose first, then hers (docs/specs/rose-page-and-own-photos.md). -->
+<div class="blocks">
+  <div class="sections">
+    {@render section('rose-description', 'section.description', true, description)}
+    {@render section('rose-facts', 'section.facts', true, characteristics)}
+    {@render section('rose-care', 'section.care', false, care)}
+  </div>
+
+  <!-- In Градина: the card of the list the rose is in. -->
+  {#if from === 'garden'}<ListFields {rose} />{/if}
+  <MyPhotos {rose} />
+  <RoseNotes {rose} />
+
+  <div class="sections">
+    <GuideLinks {cat} classId={rose.classId}>
+      {#snippet children(list)}{@render section('rose-guides', 'section.guides', false, list)}{/snippet}
+    </GuideLinks>
+    {#if awards.length}{@render section('rose-awards', 'section.awards', false, awardList)}{/if}
+    {#if links.length}{@render section('rose-links', 'section.links', false, linkList)}{/if}
+    {@render section('rose-credits', 'section.credits', false, credits)}
+  </div>
 </div>
 
 <style>
@@ -146,8 +152,14 @@
     font-size: 13px;
   }
 
-  .sections {
+  /* The page's blocks after the list buttons, evenly apart; lines only between the collapsible sections. */
+  .blocks {
+    display: grid;
+    gap: 28px;
     margin-top: 20px;
+  }
+
+  .sections {
     border-top: 1px solid var(--line);
   }
 

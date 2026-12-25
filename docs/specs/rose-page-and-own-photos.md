@@ -1,6 +1,6 @@
 # Spec: Rose page and her own roses' photos
 
-Status: agreed, 2026-12-25. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (a follow-up to the notes milestone, from the author's notes after using the app).
+Status: agreed, 2026-12-25; PR 1 built 2026-12-25. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (a follow-up to the notes milestone, from the author's notes after using the app).
 
 ## Why
 

@@ -118,8 +118,9 @@
           {query.filters[group].length ? t('filters.chosen', { name: t(label), count: query.filters[group].length }) : t(label)}
         </button>
       {/each}
-      <p class="count" role="status">{countLabel(results.length)}</p>
     </div>
+    <!-- On its own line, so the chip row never hides it (docs/specs/rose-page-and-own-photos.md). -->
+    <p class="count" role="status">{countLabel(results.length)}</p>
     {#if active.length}
       <ul class="active" aria-label={t('filters.active')}>
         {#each active as filter (`${filter.group}:${filter.value ?? ''}`)}
@@ -251,8 +252,7 @@
   }
 
   .count {
-    margin: 0 0 0 auto;
-    flex: none;
+    margin: 6px 0 0;
     color: var(--muted);
     font-size: 14px;
   }
