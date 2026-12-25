@@ -122,8 +122,10 @@ export const customEntryId = (customRoseId: string): string => CUSTOM + customRo
 /** The custom rose an id in the lists stands for, or null for a catalogue rose. */
 export const customRoseIdOf = (roseId: string): string | null => (roseId.startsWith(CUSTOM) ? roseId.slice(CUSTOM.length) : null);
 
-/** The longest a custom rose's texts may be, and how many colours it takes, as in firestore.rules. */
-/** `photos`: how many photos the sheet takes at a time (docs/specs/rose-page-and-own-photos.md). */
+/**
+ * The longest a custom rose's texts may be and how many colours it takes, as in firestore.rules; and how many
+ * photos its sheet takes at a time (`photos`, docs/specs/rose-page-and-own-photos.md), which only the app limits.
+ */
 export const CUSTOM_LIMITS = { name: 100, description: 1000, colors: 20, photos: 10 } as const;
 
 /**

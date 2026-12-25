@@ -298,7 +298,7 @@
   "gallery.photo": "Моя снимка {n} от {count}",
   "gallery.delete": "Изтрий снимката",
   "gallery.deleted": "Снимката е изтрита",
-  "gallery.remove": "Махни снимка {n}",
+  "gallery.remove": "Махни снимката",
   "backup.title": "Резервно копие",
   "backup.export": "Изтегли копие",
   "backup.import": "Възстанови от копие",
