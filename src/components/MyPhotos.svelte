@@ -1,10 +1,11 @@
 <script lang="ts">
-  // "Мои снимки" (docs/specs/notes.md): her own photos of a rose, the last added first. While the rose is in
-  // Имам я she adds them with "+ Снимка" (the phone's own picker, several at once; each made smaller here, at most
-  // 1600 px, WebP, and kept on the device until it uploads) and deletes one from the full-screen view, with an
-  // undo toast. Once the rose has left Имам я the photos stay and still show, but cannot be changed.
-  // A section of its own on the rose's page, after the list's card (docs/specs/rose-page-and-own-photos.md),
-  // shown while the rose is in Имам я or when it has photos.
+  // "Мои снимки" (docs/specs/notes.md, docs/specs/rose-page-and-own-photos.md): her own photos of a rose, the
+  // last added first. Where she can change them (her own rose in any list, a catalogue rose in Имам я) she adds
+  // them with "+ Снимка" (the phone's own picker, several at once; each made smaller here, at most 1600 px, WebP,
+  // and kept on the device until it uploads) and deletes one with the × on its thumbnail or from the full-screen
+  // view, with an undo toast. A catalogue rose out of Имам я keeps its photos, shown but not changed.
+  // A section of its own on the rose's page, after the list's card, shown where she can change the photos or
+  // when there are some.
   import Icon from './Icon.svelte';
   import MyPhoto from './MyPhoto.svelte';
   import PhotoViewer from './PhotoViewer.svelte';
@@ -20,7 +21,7 @@
 
   const id = $props.id();
   const photos = $derived(userLists.galleryOf(rose.id));
-  const editable = $derived(userLists.has('mine', rose.id));
+  const editable = $derived(userLists.canChangePhotos(rose.id));
   let fileInput: HTMLInputElement | undefined = $state();
   /** Photos being made smaller, shown as empty places until they are added. */
   let resizing = $state(0);
@@ -63,9 +64,17 @@
     <ul class="photos" aria-labelledby="{id}-title">
       {#each photos as photo, i (photo.id)}
         <li>
-          <button type="button" class="thumb" aria-label={alt(i + 1)} onclick={() => (viewing = { start: i, photos })}>
+          <!-- Its name says „чака връзка“ too while the mark on it does. -->
+          <button type="button" class="thumb" onclick={() => (viewing = { start: i, photos })}
+            aria-label={userPhotos.waiting(photo.path) ? `${alt(i + 1)}, ${t('notes.waiting')}` : alt(i + 1)}>
             <MyPhoto path={photo.path} alt={alt(i + 1)} />
           </button>
+          {#if editable}
+            <!-- A 48 px touch target around a smaller round mark. -->
+            <button type="button" class="remove" aria-label={t('gallery.remove', { n: i + 1 })} onclick={() => void remove(photo.id)}>
+              <span class="mark"><Icon name="close" size={16} /></span>
+            </button>
+          {/if}
         </li>
       {/each}
       {#each { length: resizing }, i (i)}<li class="busy" aria-busy="true"></li>{/each}
@@ -97,9 +106,10 @@
     font-weight: 500;
   }
 
+  /* Three across, so the × in a corner stays clear of the thumbnail's middle, which opens the photo. */
   .photos {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin: 0;
     padding: 0;
@@ -111,7 +121,15 @@
   }
 
   .photos li {
+    position: relative;
     aspect-ratio: 1;
+  }
+
+  .photos li:empty,
+  .photos li > :global(:first-child) {
+    display: block;
+    width: 100%;
+    height: 100%;
     border-radius: 10px;
     overflow: hidden;
     background: var(--line);
@@ -141,6 +159,30 @@
     font: inherit;
     font-weight: 500;
     cursor: pointer;
+  }
+
+  .remove {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: var(--touch);
+    height: var(--touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--viewer-button);
+    color: var(--viewer-text);
   }
 
   .error {

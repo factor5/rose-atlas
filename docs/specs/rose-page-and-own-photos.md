@@ -1,6 +1,6 @@
 # Spec: Rose page and her own roses' photos
 
-Status: agreed, 2026-12-25; PR 1 built 2026-12-25. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (a follow-up to the notes milestone, from the author's notes after using the app).
+Status: agreed, 2026-12-25; PR 1 built 2026-12-25; PR 2 built 2026-12-25. Roadmap item: **Roadmap for Claude Code → 7. Polish and grow** (a follow-up to the notes milestone, from the author's notes after using the app).
 
 ## Why
 
@@ -75,7 +75,7 @@ From top to bottom:
 - **Who can add and remove photos**
   - Her own roses: in any list (Имам я, Искам я, Любими).
   - Catalogue roses: only while in Имам я, as today. Out of Имам я, their photos still show but can't be changed.
-- **Removing.** Each thumbnail has a ×, as large as a touch target needs (48 px). Tapping it removes the photo at once with the toast „Снимката е изтрита · Отмени“, as the full-screen view does today.
+- **Removing.** Each thumbnail has a ×, as large as a touch target needs (48 px), at its corner; the thumbnails stand three across, so the × stays clear of the thumbnail's middle, which opens the photo. Tapping it removes the photo at once with the toast „Снимката е изтрита · Отмени“, as the full-screen view does today.
   - „Изтрий снимката“ in the full-screen view stays.
 - **Starring.** The full-screen view gets a star button „Основна снимка“, which makes the photo shown the main one.
   - The main photo is marked with a small star on its thumbnail, and comes first in the gallery.
@@ -111,7 +111,7 @@ The count stands on its own line under the chip row, so it is never cut off or s
 
 ## Texts (Bulgarian)
 
-New: „Снимки“, „Основна снимка“, „Добави подробности“, „Избери ден“, „Махни снимката“ (the ×'s label), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
+New: „Снимки“, „Основна снимка“, „Добави подробности“, „Избери ден“, „Махни снимка {n}“ (the ×'s label, like the note editor's), „Редактирай“ on the list's card, „Запази“, „Откажи“. The rest are today's texts.
 
 ## Tests
 
