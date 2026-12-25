@@ -108,15 +108,17 @@ service cloud.firestore {
       }
 
       // The "Мои снимки" gallery (docs/specs/notes.md): users/{uid}/photos/{id}, one photo of a catalogue rose or
-      // her own, with when she added it.
+      // her own, with when she added it, and `main` on her main photo of the rose
+      // (docs/specs/rose-page-and-own-photos.md). Which lists may change photos is the app's to decide.
       function validGalleryPhoto(id) {
         let d = request.resource.data;
         return id.size() <= 100
-          && d.keys().hasOnly(['roseId', 'customRoseId', 'path', 'width', 'height', 'addedAt'])
+          && d.keys().hasOnly(['roseId', 'customRoseId', 'path', 'width', 'height', 'addedAt', 'main'])
           && (('roseId' in d && !('customRoseId' in d) && d.roseId is string && d.roseId.size() <= 100)
             || ('customRoseId' in d && !('roseId' in d) && d.customRoseId is string && d.customRoseId.size() <= 100))
           && validPhoto({ 'path': d.get('path', null), 'width': d.get('width', null), 'height': d.get('height', null) })
-          && d.addedAt is timestamp;
+          && d.addedAt is timestamp
+          && (!('main' in d) || d.main is bool);
       }
 
       match /photos/{id} {

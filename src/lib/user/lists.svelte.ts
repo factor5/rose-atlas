@@ -9,7 +9,7 @@ import {
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListName, type ListsState,
 } from './lists';
 import type { CustomRoses, ListChange, ListsWatch } from './lists-firestore';
-import { newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
+import { galleryOrder, mainPhoto, newestNotesFirst, newestPhotosFirst, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 import type { PendingPhoto } from './photo-queue';
 import { userPhotos } from './photos.svelte';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
@@ -179,7 +179,7 @@ class UserLists {
 
   /** A rose's "Мои снимки", the last added first. */
   galleryOf(roseId: string): GalleryPhoto[] {
-    return this.photos.filter((photo) => photo.roseId === roseId);
+    return galleryOrder(this.photos.filter((photo) => photo.roseId === roseId));
   }
 
   /** Whether she can add or delete her photos of a rose: her own rose in any list, a catalogue rose in Имам я. */
@@ -187,21 +187,32 @@ class UserLists {
     return canChangePhotos(roseId, this.has('mine', roseId));
   }
 
-  /** The photo she added last to a rose's gallery, which stands on its cards in Градина. */
-  latestPhoto(roseId: string): GalleryPhoto | undefined {
-    return this.photos.find((photo) => photo.roseId === roseId);
+  /**
+   * Her main photo of a rose (docs/specs/rose-page-and-own-photos.md): the one she starred, else the one she added
+   * last; it stands on the rose's cards in Градина and at the top of her own rose's page.
+   */
+  mainPhoto(roseId: string): GalleryPhoto | undefined {
+    return mainPhoto(this.photos.filter((photo) => photo.roseId === roseId));
   }
 
   /**
-   * Adds a photo to a rose's gallery: the file is kept on the device and uploaded when there is network, while
-   * its record is written at once. Only where she can change the rose's photos (`canChangePhotos`); false otherwise.
+   * Adds a photo to a rose's gallery, with `main` as her main photo of it: the file is kept on the device and
+   * uploaded when there is network, while its record is written at once. Only where she can change the rose's photos (`canChangePhotos`); false otherwise.
    */
-  async addPhoto(roseId: string, { path, blob, width, height }: NewPhotoFile & NotePhoto): Promise<boolean> {
+  async addPhoto(roseId: string, { path, blob, width, height }: NewPhotoFile & NotePhoto, main = false): Promise<boolean> {
     const watch = await this.#ready;
     if (!watch || !this.canChangePhotos(roseId)) return false;
     userPhotos.add(path, blob);
-    watch.addPhoto(roseId, { path, width, height });
+    watch.addPhoto(roseId, { path, width, height }, main);
     return true;
+  }
+
+  /** Makes a photo her main photo of its rose („Основна снимка“). Only where she can change the rose's photos; false otherwise. */
+  async starPhoto(photoId: string): Promise<boolean> {
+    const watch = await this.#ready;
+    const photo = this.photos.find((p) => p.id === photoId);
+    if (!watch || !photo || !this.canChangePhotos(photo.roseId)) return false;
+    return watch.starPhoto(photoId);
   }
 
   /**

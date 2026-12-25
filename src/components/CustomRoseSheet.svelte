@@ -4,8 +4,10 @@
   // opens it with the rose's facts. A name is required; class, colours and a description are optional. Saving
   // a new rose opens its page. „Снимки“ takes up to 10 new photos at a time, each made smaller here (at most
   // 1600 px, WebP) and kept, to upload when there is network, on „Запази“ (docs/specs/rose-page-and-own-photos.md);
-  // the photos she already has are changed in „Мои снимки“ on the page. Closing with changes (Откажи, Back on
-  // Android) asks first.
+  // the photos she already has are changed in „Мои снимки“ on the page. A star on a picked photo makes it her main
+  // photo of the rose; the first picked is the main one until she stars another, except on a rose that already has
+  // photos, whose main photo stays unless she stars a new one. Closing with changes (Откажи, Back on Android) asks
+  // first.
   import { closeSheet } from '../lib/motion.svelte';
   import { onDestroy, onMount } from 'svelte';
   import Icon from './Icon.svelte';
@@ -18,6 +20,7 @@
   import type { CatalogueIndex } from '../lib/catalogue/store';
   import { CUSTOM_LIMITS, LIST_NAMES, cleanCustomRose, type CustomRose, type ListName } from '../lib/user/lists';
   import { userLists } from '../lib/user/lists.svelte';
+  import { pickedMain } from '../lib/user/notes';
 
   let { cat, rose, list = 'mine', onclose }: {
     cat: CatalogueIndex;
@@ -44,6 +47,12 @@
   /** Photos being made smaller; they count towards the limit, and „Запази“ waits for them. */
   let resizing = $state(0);
   let photoFailed = $state(false);
+  /** The picked photo she starred, by path. */
+  let starred: string | undefined = $state();
+  // Whether the rose had photos when the sheet opened: then its main photo stays unless she stars a new one.
+  // svelte-ignore state_referenced_locally
+  const hadPhotos = rose ? userLists.galleryOf(rose.id).length > 0 : false;
+  const main = $derived(pickedMain(photos.map((photo) => photo.path), starred, hadPhotos));
   let fileInput: HTMLInputElement | undefined = $state();
   const changed = $derived(photos.length > 0 || resizing > 0 || form.name !== start.name || form.classId !== start.classId
     || form.description !== start.description || form.list !== start.list
@@ -77,26 +86,29 @@
     if (!done) void leave();
   }
 
-  /** Makes the picked photos smaller and adds them, up to the limit. */
+  /** Makes the picked photos smaller and adds them, up to the limit, in the order she picked them. */
   async function picked() {
     const files = [...(fileInput?.files ?? [])].slice(0, CUSTOM_LIMITS.photos - photos.length - resizing);
     if (fileInput) fileInput.value = '';
     photoFailed = false;
     resizing += files.length;
-    await Promise.all(files.map(async (file) => {
+    const made = await Promise.all(files.map(async (file) => {
       try {
         const path = userPhotos.newPath();
-        if (!path) return;
+        if (!path) return [];
         const { blob, width, height } = await resizePhoto(file);
-        if (done) return;
-        photos.push({ path, blob, width, height, local: URL.createObjectURL(blob) });
+        return [{ path, blob, width, height }];
       } catch (error) {
         console.error('Розов атлас: a photo could not be added', error);
         photoFailed = true;
+        return [];
       } finally {
         resizing -= 1;
       }
     }));
+    if (done) return;
+    // In the order she picked them, whichever was made smaller first, so the first picked is the first shown.
+    for (const photo of made.flat()) photos.push({ ...photo, local: URL.createObjectURL(photo.blob) });
   }
 
   function removePhoto(index: number) {
@@ -106,7 +118,7 @@
 
   /** Keeps the picked photos in the rose's gallery, to upload when there is network. */
   function keepPhotos(roseId: string) {
-    for (const { path, blob, width, height } of photos) void userLists.addPhoto(roseId, { path, blob, width, height });
+    for (const { path, blob, width, height } of photos) void userLists.addPhoto(roseId, { path, blob, width, height }, path === main);
   }
 
   async function save(e: SubmitEvent) {
@@ -184,6 +196,10 @@
               <MyPhoto path={photo.path} src={photo.local} alt={t('notes.photo', { n: i + 1, count: photos.length })} />
               <button type="button" class="remove" aria-label={t('gallery.remove')} onclick={() => removePhoto(i)}>
                 <span class="mark"><Icon name="close" size={16} /></span>
+              </button>
+              <button type="button" class="star" aria-label={t('gallery.mainNumbered', { n: i + 1 })} aria-pressed={photo.path === main}
+                onclick={() => (starred = photo.path)}>
+                <span class="mark"><Icon name="star" size={16} filled={photo.path === main} /></span>
               </button>
             </li>
           {/each}
@@ -367,7 +383,8 @@
     background: var(--line);
   }
 
-  .remove {
+  .remove,
+  .star {
     position: absolute;
     top: -6px;
     right: -6px;
@@ -379,6 +396,13 @@
     border: 0;
     background: transparent;
     cursor: pointer;
+  }
+
+  .star {
+    top: auto;
+    right: auto;
+    bottom: -6px;
+    left: -6px;
   }
 
   .mark {

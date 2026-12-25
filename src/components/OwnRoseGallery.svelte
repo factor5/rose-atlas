@@ -1,24 +1,29 @@
 <script lang="ts">
   // The top of her own rose's page (docs/specs/rose-page-and-own-photos.md): her photos of it, edge to edge,
-  // swiped sideways, the newest first, a tap opening the full-screen view; the line drawing while it has none.
-  // Adding and deleting them is in „Мои снимки“ further down the page.
+  // swiped sideways, her main photo first, then the newest first, a tap opening the full-screen view; the line
+  // drawing while it has none. Adding, deleting and starring them is in „Мои снимки“ further down the page. The
+  // main photo is the one on the rose's card in Градина, so it moves between the two (docs/specs/polish.md).
   import MyPhoto from './MyPhoto.svelte';
   import PhotoViewer from './PhotoViewer.svelte';
   import RoseDrawing from './RoseDrawing.svelte';
   import { t } from '../lib/i18n';
   import type { GalleryPhoto } from '../lib/user/notes';
   import { userPhotos } from '../lib/user/photos.svelte';
+  import { movesPhoto } from '../lib/photo-move';
 
-  let { photos, name }: { photos: GalleryPhoto[]; name: string } = $props();
+  /** `movingPhotoId`: the picture that moves from the rose's card, as in Gallery.svelte. */
+  let { photos, name, movingPhotoId }: { photos: GalleryPhoto[]; name: string; movingPhotoId?: string } = $props();
 
   let strip: HTMLElement | undefined = $state();
   let current = $state(0);
   /** The full-screen view: where it starts, and the photos as they were when it opened. */
   let viewing: { start: number; photos: GalleryPhoto[] } | undefined = $state();
 
-  // A photo added or deleted: back to the first, the newest, so it doesn't open on whichever photo slid into place.
+  // A photo added, deleted or starred: back to the first, the main one, so it doesn't open on whichever photo slid
+  // into place.
   $effect(() => {
     void photos.length;
+    void photos[0]?.id;
     strip?.scrollTo({ left: 0 });
     current = 0;
   });
@@ -37,7 +42,8 @@
   <section class="gallery" aria-label={t('photo.gallery')}>
     <div class="strip" bind:this={strip} {onscroll}>
       {#each photos as photo, i (photo.id)}
-        <button type="button" class="slide" onclick={() => (viewing = { start: i, photos })}>
+        <button type="button" class={['slide', { morph: i === current && movesPhoto(photo.id, movingPhotoId) }]} data-morph="page"
+          onclick={() => (viewing = { start: i, photos })}>
           <MyPhoto path={photo.path} alt={t('gallery.photo', { n: i + 1, count: photos.length })} />
         </button>
       {/each}

@@ -26,7 +26,7 @@ import {
   type CustomRose, type CustomRoseFields, type Entry, type FieldsEdit, type ListFields, type ListName, type ListsState,
 } from './lists';
 import type { BackupData, BackupDoc } from './backup';
-import { isNoteType, photoRecord, photosOf, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
+import { isNoteType, photoRecord, photosOf, starChanges, type GalleryPhoto, type Note, type NoteFields, type NotePhoto } from './notes';
 import { settingsOf, type Settings } from './settings';
 
 /** What an add or removal did, with its undo for the toast. */
@@ -81,8 +81,10 @@ export interface ListsWatch {
   editNote(noteId: string, fields: NoteFields): boolean;
   /** Deletes a note; returns its undo, or null if there is no such note. */
   deleteNote(noteId: string): (() => void) | null;
-  /** Adds a photo to a rose's gallery; returns the record's id. */
-  addPhoto(roseId: string, photo: NotePhoto): string;
+  /** Adds a photo to a rose's gallery, with `main` as her main photo of it (clearing any other star); returns the record's id. */
+  addPhoto(roseId: string, photo: NotePhoto, main?: boolean): string;
+  /** Makes a gallery photo her main photo of its rose, clearing the star on its others in the same batch; false if there is no such photo. */
+  starPhoto(photoId: string): boolean;
   /** Deletes a gallery photo's record; returns its undo, or null if there is no such photo. */
   deletePhoto(photoId: string): (() => void) | null;
   /** Everything of hers on the device, for her backup; works offline. */
@@ -176,7 +178,7 @@ function galleryPhotoOf(id: string, data: DocumentData): GalleryPhoto | undefine
     : typeof data.customRoseId === 'string' ? customEntryId(data.customRoseId) : undefined;
   const [photo] = photosOf([data]);
   if (!roseId || !photo) return undefined;
-  return { id, roseId, ...photo, addedAt: millis(data.addedAt) };
+  return { id, roseId, ...photo, addedAt: millis(data.addedAt), ...(data.main === true ? { main: true } : {}) };
 }
 
 /** What changed, handed to `onChange`. */
@@ -328,6 +330,16 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
     ([NOTES, PHOTOS] as const).flatMap((store) => [...raw[store]].filter(([, data]) => data.customRoseId === customRoseId)
       .map(([id]): Write => ({ store, id, local: null, remote: null })));
 
+  /** Sets or clears the star on a gallery photo, leaving its other fields; none if there is no such photo. */
+  const starWrite = (id: string, main: boolean): Write[] => {
+    const before = raw[PHOTOS].get(id);
+    if (!before) return [];
+    const local = { ...before };
+    if (main) local.main = true;
+    else delete local.main;
+    return [{ store: PHOTOS, id, local, remote: { main: main ? true : deleteField() }, update: true }];
+  };
+
   /** Deletes a document of `store`; returns its undo, or null if there is no such document. */
   function deleteWithUndo(store: Store, id: string): (() => void) | null {
     if (!raw[store].has(id)) return null;
@@ -456,11 +468,22 @@ export function watchLists(db: Firestore, uid: string, onChange?: (snapshot: Lis
       return true;
     },
     deleteNote: (noteId) => deleteWithUndo(NOTES, noteId),
-    addPhoto(roseId, photo) {
+    addPhoto(roseId, photo, main = false) {
       const id = doc(collectionOf(PHOTOS)).id;
-      const data = { ...entryFor(roseId), ...photoRecord(photo) };
-      apply([{ store: PHOTOS, id, local: { ...data, addedAt: Timestamp.now() }, remote: { ...data, addedAt: serverTimestamp() } }]);
+      const data = { ...entryFor(roseId), ...photoRecord(photo), ...(main ? { main: true } : {}) };
+      apply([
+        { store: PHOTOS, id, local: { ...data, addedAt: Timestamp.now() }, remote: { ...data, addedAt: serverTimestamp() } },
+        // Her earlier main photo of the rose loses its star in the same batch.
+        ...(main ? photos.filter((p) => p.roseId === roseId && p.main).flatMap((p) => starWrite(p.id, false)) : []),
+      ]);
       return id;
+    },
+    starPhoto(photoId) {
+      const photo = photos.find((p) => p.id === photoId);
+      if (!photo) return false;
+      const writes = starChanges(photos.filter((p) => p.roseId === photo.roseId), photoId).flatMap(({ id, main }) => starWrite(id, main));
+      if (writes.length) apply(writes);
+      return true;
     },
     deletePhoto: (photoId) => deleteWithUndo(PHOTOS, photoId),
     exportData() {

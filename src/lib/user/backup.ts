@@ -104,7 +104,7 @@ function schemaFor(uid: string) {
       createdAt: time,
       updatedAt: time,
     })),
-    photos: z.array(withRose({ id: docId, path, width: size, height: size, addedAt: time })),
+    photos: z.array(withRose({ id: docId, path, width: size, height: size, addedAt: time, main: z.boolean().optional() })),
     settings: z.strictObject({
       place: z.strictObject({
         name: z.string().min(1).max(PLACE_LIMITS.name),

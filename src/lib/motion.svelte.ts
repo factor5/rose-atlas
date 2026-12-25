@@ -17,8 +17,8 @@ export function duration(token: '--motion-short' | '--motion-medium'): number {
 }
 
 /**
- * The picture that moves between a rose's card and its page: the catalogue photo the card showed when she opened
- * the rose (none when the card showed her own photo), kept while that rose's page is open (so going back moves it
+ * The picture that moves between a rose's card and its page: the picture the card showed when she opened the rose,
+ * its catalogue photo or her own rose's main photo (none when a catalogue rose's card showed her own photo), kept while that rose's page is open (so going back moves it
  * back to the card), and forgotten after any other move. A card and a rose page's shown photo carry the `morph`
  * class (`view-transition-name: rose-photo`) only while they show this picture (`movesPhoto` in `photo-move.ts`).
  */
