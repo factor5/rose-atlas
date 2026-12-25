@@ -68,7 +68,6 @@ From top to bottom:
   - a star „Основна снимка“ that makes it the main photo.
 - The first photo picked is the main one until she stars another.
   - On a rose that already has photos („Редактирай“), the main photo she has stays; a picked photo becomes the main one only if she stars it in the sheet (the author's choice during PR 3).
-- Photos picked together show, and are kept, in the order she picked them.
 - **Saving.** Photos are resized in the browser (longest side 1600 px, WebP) and saved on „Запази“ through the existing upload queue. They show „чака връзка“ while offline, as „Мои снимки“ do today.
 - „Откажи“ with picked photos asks first, as with any other change.
 
